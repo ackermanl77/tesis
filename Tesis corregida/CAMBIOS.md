@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v14) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v15) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V15](#v15-cambios-de-la-v15-respecto-a-la-v14): Cambios de la v15 respecto a la v14
 - [V14](#v14-cambios-de-la-v14-respecto-a-la-v13): Cambios de la v14 respecto a la v13
 - [V13](#v13-cambios-de-la-v13-respecto-a-la-v12): Cambios de la v13 respecto a la v12
 - [V12](#v12-cambios-de-la-v12-respecto-a-la-v11): Cambios de la v12 respecto a la v11
@@ -16,6 +17,54 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V15: Cambios de la v15 respecto a la v14
+
+Dos cambios de mantenimiento de las fuentes LaTeX. El PDF no cambia: el texto extraído de
+`TesisLic.pdf` es idéntico al de la v14, con la misma paginación (170 y 126 páginas).
+
+### Archivos de los capítulos
+
+Las carpetas `Kap0`…`Kap7` se renombraron según la numeración de capítulos vigente desde la
+v10, y `Kap7.tex`, que tenía dos capítulos, se separó en dos archivos.
+
+| Antes | Ahora | Contenido |
+| --- | --- | --- |
+| `Kap0/Introduccion.tex` | `Cap1_Introduccion/Introduccion.tex` | Cap. 1 |
+| `Kap1/Kap1.tex` | `Cap2_Fundamentacion/Sec2_1_1_FormasCuadraticas.tex` | 2.1.1 |
+| `Kap2/Kap2.tex` | `Cap2_Fundamentacion/Sec2_1_2_Inflaciones.tex` | 2.1.2 |
+| `Kap3/Kap3.tex` | `Cap2_Fundamentacion/Sec2_2_1_ComponentesTriconexas.tex` | 2.2.1 |
+| `Kap4/Kap4.tex` | `Cap2_Fundamentacion/Sec2_2_2_TriconexasDn.tex` | 2.2.2 |
+| `Kap5/Kap5.tex` | `Cap3_Metodologia/Metodologia.tex` | Cap. 3 |
+| `Kap6/Kap6.tex` | `Cap4_Resultados/Resultados.tex` | Cap. 4 |
+| `Kap7/Kap7.tex` (1.ª parte) | `Cap5_Conclusiones/Conclusiones.tex` | Cap. 5 |
+| `Kap7/Kap7.tex` (2.ª parte) | `Cap6_Discusion/Discusion.tex` | Cap. 6 |
+
+`TesisLic.tex` incluye los archivos nuevos; las etiquetas `\label` no cambian.
+
+### Líneas largas
+
+Se partieron 115 líneas de más de 500 caracteres en los capítulos, el anexo y el resumen,
+cortando entre oraciones (un salto de línea dentro de un párrafo equivale a un espacio). La
+línea más larga pasó de 2097 caracteres a 926 (una sola oración en la Discusión). No se
+tocaron líneas con comentarios ni entornos de código.
+
+### Coordenadas de TikZ
+
+Las 90 coordenadas con cinco o más decimales se redondearon a dos: 22 en la sección 2.1.1,
+66 en la 2.1.2 y 2 en `Figuras/dynkindiagrams.tex`. La diferencia es menor que 0.005 cm y
+no se distingue en las figuras.
+
+### Comprobaciones
+
+- `TesisLic` (170 páginas) y `TesisLic_sin_codigo` (126) compilan sin errores ni
+  referencias indefinidas.
+- El texto de ambos PDF es idéntico al de la v14 página por página, así que siguen sin
+  enunciados partidos.
+- Se compararon por imagen las páginas 13 a 75. Solo cambian, a nivel de píxel, las cuatro
+  páginas con figuras redondeadas.
 
 ---
 

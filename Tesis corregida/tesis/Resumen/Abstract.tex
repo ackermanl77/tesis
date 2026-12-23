@@ -2,7 +2,13 @@
 \addcontentsline{toc}{chapter}{\numberline{}Abstract}
 
 \begin{otherlanguage}{english}
-Every connected positive definite unit quadratic form is equivalent to the form of a Dynkin diagram $\DynA_{n}$, $\DynD_{n}$ or $\DynE_{6,7,8}$. This thesis designs, proves correct and implements an algorithm that decides whether a bigraph, the graphical representation of a unit form, is of type $\DynD_{n}$. The problem matters because the classical inflation method performs $O(n^{6})$ operations and the best algebraic algorithms, $O(n^{2})$ or $O(n^{3})$. Starting from the $\DynD$-core gluing of Abarca and Rivera, for which a new proof with vectors of $\mathbb{Z}^{n}$ is given, it is shown that it suffices to examine the blocks of the bigraph and the tree of triconnected components of a single block. The resulting algorithm is linear in the size of the bigraph and also decides the positivity of the form. It was implemented in Python, it produces a verifiable certificate for each answer, and it agreed with an exact algebraic test on every bigraph with at most seven vertices and on 60\,000 test cases. The connectivity structure of a bigraph therefore suffices to recognize type $\DynD_{n}$, which on sparse bigraphs is much faster than the algebraic methods.
+Every connected positive definite unit quadratic form is equivalent to the form of a Dynkin diagram $\DynA_{n}$, $\DynD_{n}$ or $\DynE_{6,7,8}$.
+This thesis designs, proves correct and implements an algorithm that decides whether a bigraph, the graphical representation of a unit form, is of type $\DynD_{n}$.
+The problem matters because the classical inflation method performs $O(n^{6})$ operations and the best algebraic algorithms, $O(n^{2})$ or $O(n^{3})$.
+Starting from the $\DynD$-core gluing of Abarca and Rivera, for which a new proof with vectors of $\mathbb{Z}^{n}$ is given, it is shown that it suffices to examine the blocks of the bigraph and the tree of triconnected components of a single block.
+The resulting algorithm is linear in the size of the bigraph and also decides the positivity of the form.
+It was implemented in Python, it produces a verifiable certificate for each answer, and it agreed with an exact algebraic test on every bigraph with at most seven vertices and on 60\,000 test cases.
+The connectivity structure of a bigraph therefore suffices to recognize type $\DynD_{n}$, which on sparse bigraphs is much faster than the algebraic methods.
 
 \medskip\noindent\textbf{Keywords:} unit quadratic forms, Dynkin diagrams, bigraphs, SPQR tree, triconnected components, linear-time algorithms, root systems.
 \end{otherlanguage}

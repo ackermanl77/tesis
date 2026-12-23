@@ -1,6 +1,12 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{\numberline{}Resumen}
 
-Toda forma cuadrática unitaria conexa y definida positiva equivale a la de un diagrama de Dynkin $\DynA_{n}$, $\DynD_{n}$ o $\DynE_{6,7,8}$. En esta tesis se diseñó, demostró e implementó un algoritmo que decide si una bigráfica, la representación gráfica de una forma unitaria, es de tipo $\DynD_{n}$. El problema importa porque el método clásico de inflaciones hace $O(n^{6})$ operaciones y los mejores algoritmos algebraicos, $O(n^{2})$ u $O(n^{3})$. A partir del pegado de $\DynD$-núcleo de Abarca y Rivera, del que se da una demostración nueva con vectores de $\mathbb{Z}^{n}$, se probó que basta examinar los bloques de la bigráfica y el árbol de componentes triconexas de uno solo de ellos. El algoritmo resultante es lineal en el tamaño de la bigráfica y decide también la positividad de la forma. Se implementó en Python, da un certificado verificable de cada respuesta y coincidió con una prueba algebraica exacta en todas las bigráficas de hasta siete vértices y en 60\,000 casos de prueba. Se aprendió que la estructura de conectividad de una bigráfica basta para reconocer el tipo $\DynD_{n}$, lo que en bigráficas dispersas resulta mucho más rápido que los métodos algebraicos.
+Toda forma cuadrática unitaria conexa y definida positiva equivale a la de un diagrama de Dynkin $\DynA_{n}$, $\DynD_{n}$ o $\DynE_{6,7,8}$.
+En esta tesis se diseñó, demostró e implementó un algoritmo que decide si una bigráfica, la representación gráfica de una forma unitaria, es de tipo $\DynD_{n}$.
+El problema importa porque el método clásico de inflaciones hace $O(n^{6})$ operaciones y los mejores algoritmos algebraicos, $O(n^{2})$ u $O(n^{3})$.
+A partir del pegado de $\DynD$-núcleo de Abarca y Rivera, del que se da una demostración nueva con vectores de $\mathbb{Z}^{n}$, se probó que basta examinar los bloques de la bigráfica y el árbol de componentes triconexas de uno solo de ellos.
+El algoritmo resultante es lineal en el tamaño de la bigráfica y decide también la positividad de la forma.
+Se implementó en Python, da un certificado verificable de cada respuesta y coincidió con una prueba algebraica exacta en todas las bigráficas de hasta siete vértices y en 60\,000 casos de prueba.
+Se aprendió que la estructura de conectividad de una bigráfica basta para reconocer el tipo $\DynD_{n}$, lo que en bigráficas dispersas resulta mucho más rápido que los métodos algebraicos.
 
 \medskip\noindent\textbf{Palabras clave:} formas cuadráticas unitarias, diagramas de Dynkin, bigráficas, árbol SPQR, componentes triconexas, algoritmos lineales, sistemas de raíces.

@@ -1,0 +1,15 @@
+\chapter{Conclusiones}\label{cap:conclusiones}
+
+Se obtuvo un algoritmo que decide si una bigráfica es de tipo Dynkin $\DynD_{n}$ usando solo su estructura de bloques y la descomposición en componentes triconexas de uno de sus bloques. Sus resultados principales son:
+
+\begin{enumerate}
+  \item Una caracterización (\hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}}) de las bigráficas de tipo $\DynD_{n}$ en tres casos: núcleo poligonal, núcleo espejo y espejo degenerado.
+  Se demuestra a partir del teorema de pegado de $\DynD$-núcleo de Abarca y Rivera \citep{AbarcaRivera2016}, del que esta tesis da una demostración propia (\hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}}) basada en representar cada vértice por un vector $\pm\mathbf{e}_{a} \pm \mathbf{e}_{b}$ de $\mathbb{Z}^{n}$.
+  \item Una regla para dar estilo a las aristas virtuales: heredan el estilo de la arista real del enlace o, si no lo hay, las dos copias llevan estilos opuestos. Se mostró que la regla, más natural, basada en la paridad del camino restante hace que la condición de ciclo nunca falle y produce falsos positivos.
+  \item Un algoritmo lineal en el tamaño de la bigráfica (\hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}, \hyperref[prop:complejidad]{proposición~\ref*{prop:complejidad}}), implementado en Python y verificado sin discrepancias contra un oráculo algebraico exacto en todas las bigráficas con $n \leq 7$ (con $n = 6$ y $n = 7$, salvo isomorfismo y conmutación), en 50\,000 casos aleatorios con $n \leq 30$ y en 10\,000 negativos difíciles.
+  \item Una implementación iterativa de la primera fase del algoritmo de Hopcroft y Tarjan, que reproduce los ejemplos de las subsecciones \ref{cap:triconexas} y \ref{cap:clasificacion}.
+  \item Una demostración nueva del teorema de pegado de $\DynD$-núcleo (\hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}}): las bigráficas de tipo $\DynA$ son las bigráficas de línea de árboles y las de tipo $\DynD_{n}$ las de gráficas signadas con un solo ciclo desbalanceado. De ella sale también una demostración completa del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}.
+  \item Certificados verificables de cada respuesta: una matriz $P$ con $P^{T}A_{\DynD_{n}}P = A_{G}$ cuando la bigráfica es de tipo $\DynD_{n}$, y un testigo cuando no lo es (\hyperref[sec:certificados]{sección~\ref*{sec:certificados}}).
+\end{enumerate}
+
+La hipótesis planteada en la introducción se confirma: las bigráficas de tipo $\DynD_{n}$ se reconocen en tiempo $O(n + m)$ a partir de sus bloques y de las componentes triconexas de su marco, y el reconocimiento decide también la positividad. La ventaja práctica sobre los métodos algebraicos se observa en las bigráficas dispersas; en las densas, ambos enfoques son cuadráticos en $n$.

@@ -2,11 +2,16 @@
 
 \subsection{Componentes triconexas}\label{cap:triconexas}
 
-Esta subsección resume las ideas del algoritmo de Hopcroft y Tarjan \citep{HopcroftTarjan1973} para descomponer una gráfica biconexa en componentes triconexas, en la medida en que se usan en la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} y en el \hyperref[cap:algoritmo]{capítulo~\ref*{cap:algoritmo}}. No se reproducen las demostraciones, que pueden consultarse en el artículo original y en \citep{HopcroftTarjan1972}; los ejemplos y las figuras son propios. Gutwenger y Mutzel \citep{Gutwenger2000ALT} mostraron que el algoritmo, tal como fue publicado, falla en algunos casos, dieron una versión corregida de tiempo lineal y explicaron cómo obtener con ella el árbol SPQR. La implementación que se usa en esta tesis, \texttt{TriconnectivitySPQR} de SageMath \citep{SageTriconexidad}, sigue esa versión corregida.
+Esta subsección resume las ideas del algoritmo de Hopcroft y Tarjan \citep{HopcroftTarjan1973} para descomponer una gráfica biconexa en componentes triconexas, en la medida en que se usan en la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} y en el \hyperref[cap:algoritmo]{capítulo~\ref*{cap:algoritmo}}.
+No se reproducen las demostraciones, que pueden consultarse en el artículo original y en \citep{HopcroftTarjan1972}; los ejemplos y las figuras son propios.
+Gutwenger y Mutzel \citep{Gutwenger2000ALT} mostraron que el algoritmo, tal como fue publicado, falla en algunos casos, dieron una versión corregida de tiempo lineal y explicaron cómo obtener con ella el árbol SPQR.
+La implementación que se usa en esta tesis, \texttt{TriconnectivitySPQR} de SageMath \citep{SageTriconexidad}, sigue esa versión corregida.
 
 \subsubsection{Pares de separación y componentes triconexas}
 
-En este capítulo las gráficas pueden tener aristas múltiples. Una gráfica conexa es \textbf{biconexa} si no tiene \textbf{puntos de articulación}, es decir, vértices cuya eliminación la desconecta. Sus subgráficas biconexas maximales son sus \textbf{bloques} o componentes biconexas; cada arista pertenece a exactamente un bloque, y dos bloques comparten a lo más un vértice, que es un punto de articulación \citep{harary1971graph}. Los bloques y los puntos de articulación se calculan en tiempo $O(V + E)$ con una búsqueda en profundidad \citep{Tarjan1971DFS,HopcroftTarjan1973Alg447}.
+En este capítulo las gráficas pueden tener aristas múltiples. Una gráfica conexa es \textbf{biconexa} si no tiene \textbf{puntos de articulación}, es decir, vértices cuya eliminación la desconecta.
+Sus subgráficas biconexas maximales son sus \textbf{bloques} o componentes biconexas; cada arista pertenece a exactamente un bloque, y dos bloques comparten a lo más un vértice, que es un punto de articulación \citep{harary1971graph}.
+Los bloques y los puntos de articulación se calculan en tiempo $O(V + E)$ con una búsqueda en profundidad \citep{Tarjan1971DFS,HopcroftTarjan1973Alg447}.
 
 \begin{definition}
 Sea $G = (V, E)$ biconexa y sean $a, b \in V$. Dos aristas están en la misma \textbf{clase de separación} respecto a $\{a, b\}$ si existe un camino que las contiene a ambas y que no pasa por $a$ ni por $b$ salvo, a lo más, en sus extremos.
@@ -41,7 +46,9 @@ El par $\{a, b\}$ es un \textbf{par de separación} de $G$ si tiene al menos dos
 
 En el ejemplo anterior, los grupos $S_{1} \cup S_{3}$ y $S_{2}$ muestran que $\{2, 3\}$ es un par de separación.
 
-Si $\{a, b\}$ es un par de separación con grupos de aristas $E_{1}$ y $E_{2}$, \textbf{separar} $G$ en $\{a, b\}$ consiste en formar dos gráficas, una con las aristas de $E_{1}$ y otra con las de $E_{2}$, y agregar a cada una una nueva arista $ab$, llamada \textbf{arista virtual}, que recuerda el lado que se quitó. Las dos copias de la arista virtual llevan la misma etiqueta. Al separar repetidamente hasta que ya no sea posible, se obtienen las \textbf{componentes de separación}, que son de tres tipos (\hyperref[figura:triconexasEjemplo]{figura~\ref*{figura:triconexasEjemplo}}): enlaces triples (dos vértices con tres aristas paralelas), triángulos y gráficas triconexas.
+Si $\{a, b\}$ es un par de separación con grupos de aristas $E_{1}$ y $E_{2}$, \textbf{separar} $G$ en $\{a, b\}$ consiste en formar dos gráficas, una con las aristas de $E_{1}$ y otra con las de $E_{2}$, y agregar a cada una una nueva arista $ab$, llamada \textbf{arista virtual}, que recuerda el lado que se quitó.
+Las dos copias de la arista virtual llevan la misma etiqueta.
+Al separar repetidamente hasta que ya no sea posible, se obtienen las \textbf{componentes de separación}, que son de tres tipos (\hyperref[figura:triconexasEjemplo]{figura~\ref*{figura:triconexasEjemplo}}): enlaces triples (dos vértices con tres aristas paralelas), triángulos y gráficas triconexas.
 
 \begin{figure}[!htbp]
       \begin{subfigure}[b]{0.3\textwidth}
@@ -114,7 +121,9 @@ Las componentes que resultan de mezclar al máximo los enlaces y los polígonos,
 \label{lema:3.2}
 \end{lemma}
 
-\paragraph{Árbol SPQR.} Si se toma un nodo por cada componente triconexa y se unen dos nodos cuando sus componentes comparten una arista virtual, se obtiene un árbol, el \textbf{árbol SPQR} de $G$ \citep{DiBattistaTamassia1996}. Sus nodos son de tipo S (polígono), P (enlace, del inglés \emph{parallel}) o R (componente triconexa, del inglés \emph{rigid}); por construcción, no hay dos nodos S ni dos nodos P adyacentes. El árbol SPQR describe todos los pares de separación de $G$ y se construye en tiempo lineal \citep{Gutwenger2000ALT}.
+\paragraph{Árbol SPQR.} Si se toma un nodo por cada componente triconexa y se unen dos nodos cuando sus componentes comparten una arista virtual, se obtiene un árbol, el \textbf{árbol SPQR} de $G$ \citep{DiBattistaTamassia1996}.
+Sus nodos son de tipo S (polígono), P (enlace, del inglés \emph{parallel}) o R (componente triconexa, del inglés \emph{rigid}); por construcción, no hay dos nodos S ni dos nodos P adyacentes.
+El árbol SPQR describe todos los pares de separación de $G$ y se construye en tiempo lineal \citep{Gutwenger2000ALT}.
 
 \paragraph{Ejemplo.} La gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}} tiene, entre otros, los pares de separación $\{1, 4\}$, $\{4, 5\}$, $\{1, 8\}$ y $\{8, 12\}$. La \hyperref[figura:3.2]{figura~\ref*{figura:3.2}} muestra sus componentes de separación; las aristas virtuales aparecen en rojo con su etiqueta.
 
@@ -364,7 +373,9 @@ Las componentes que resultan de mezclar al máximo los enlaces y los polígonos,
 
 \subsubsection{Búsqueda en profundidad y valores lowpt}
 
-Una \textbf{búsqueda en profundidad} recorre la gráfica avanzando siempre que puede a un vértice no visitado y regresando cuando ya no hay vecinos nuevos. Numera los vértices en el orden en que los visita y orienta cada arista: las que llevan a un vértice nuevo son \textbf{arcos} del árbol de recorrido ($v \rightarrow w$) y las demás son \textbf{frondas} ($v \hookrightarrow w$), que siempre van de un vértice a uno de sus ancestros \citep{Tarjan1971DFS}. El \hyperref[alg:busqueda en profundidad]{algoritmo~\ref*{alg:busqueda en profundidad}} es la versión de Hopcroft y Tarjan; la variable FLAG sirve para no confundir con una fronda el regreso por una arista del árbol cuando hay aristas múltiples.
+Una \textbf{búsqueda en profundidad} recorre la gráfica avanzando siempre que puede a un vértice no visitado y regresando cuando ya no hay vecinos nuevos.
+Numera los vértices en el orden en que los visita y orienta cada arista: las que llevan a un vértice nuevo son \textbf{arcos} del árbol de recorrido ($v \rightarrow w$) y las demás son \textbf{frondas} ($v \hookrightarrow w$), que siempre van de un vértice a uno de sus ancestros \citep{Tarjan1971DFS}.
+El \hyperref[alg:busqueda en profundidad]{algoritmo~\ref*{alg:busqueda en profundidad}} es la versión de Hopcroft y Tarjan; la variable FLAG sirve para no confundir con una fronda el regreso por una arista del árbol cuando hay aristas múltiples.
 
 \begin{algorithm}[!ht]
 \DontPrintSemicolon
@@ -404,7 +415,9 @@ Identificando cada vértice con su número de recorrido, se definen
 \begin{equation*}
 \mathrm{lowpt1}(v) = \min\big(\{v\} \cup \{w : v \overset{\ast}{\rightarrow} u \hookrightarrow w\}\big),
 \end{equation*}
-el vértice más bajo al que se llega desde $v$ bajando por el árbol y subiendo por una fronda, y $\mathrm{lowpt2}(v)$, el segundo más bajo en ese mismo conjunto (o $v$ si no hay otro). Ambos se calculan durante la misma búsqueda, porque los de $v$ dependen solo de los de sus hijos y de las frondas que salen de $v$. Para la gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}} se obtiene la \hyperref[tab:lowpt-HT]{tabla~\ref*{tab:lowpt-HT}}; en este ejemplo los números de recorrido coinciden con las etiquetas.
+el vértice más bajo al que se llega desde $v$ bajando por el árbol y subiendo por una fronda, y $\mathrm{lowpt2}(v)$, el segundo más bajo en ese mismo conjunto (o $v$ si no hay otro).
+Ambos se calculan durante la misma búsqueda, porque los de $v$ dependen solo de los de sus hijos y de las frondas que salen de $v$.
+Para la gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}} se obtiene la \hyperref[tab:lowpt-HT]{tabla~\ref*{tab:lowpt-HT}}; en este ejemplo los números de recorrido coinciden con las etiquetas.
 
 \begin{table}[H]
 \begin{center}
@@ -436,7 +449,9 @@ vértice & lowpt1 & lowpt2 \\
 
 \subsubsection{Cómo se encuentran los pares de separación}
 
-La idea del algoritmo viene de las pruebas de planaridad de Auslander, Parter y Goldstein \citep{auslander-1961,goldstein1963efficient}: si se elige un ciclo $c$ de $G$ y se quitan sus aristas, lo que queda se divide en \emph{segmentos}, y todo par de separación está o bien dentro de un segmento, o bien sobre el ciclo. En el segundo caso hay dos posibilidades: algún segmento toca al ciclo solo en $a$ y $b$ (par de \textbf{tipo 1}), o ningún segmento une los dos arcos del ciclo determinados por $a$ y $b$ (par de \textbf{tipo 2}) \citep[Lema 6]{HopcroftTarjan1973}. Aplicando esta idea recursivamente a los segmentos se encuentran todos los pares.
+La idea del algoritmo viene de las pruebas de planaridad de Auslander, Parter y Goldstein \citep{auslander-1961,goldstein1963efficient}: si se elige un ciclo $c$ de $G$ y se quitan sus aristas, lo que queda se divide en \emph{segmentos}, y todo par de separación está o bien dentro de un segmento, o bien sobre el ciclo.
+En el segundo caso hay dos posibilidades: algún segmento toca al ciclo solo en $a$ y $b$ (par de \textbf{tipo 1}), o ningún segmento une los dos arcos del ciclo determinados por $a$ y $b$ (par de \textbf{tipo 2}) \citep[Lema 6]{HopcroftTarjan1973}.
+Aplicando esta idea recursivamente a los segmentos se encuentran todos los pares.
 
 Para hacerlo en tiempo lineal, Hopcroft y Tarjan ordenan las listas de adyacencia con la función
 \begin{equation*}
@@ -468,11 +483,15 @@ y los caminos generados son
 \end{tabular}\\
 \end{center}
 
-Con los vértices renumerados según el orden de esta segunda búsqueda, los pares de separación se reconocen con condiciones locales sobre lowpt1, lowpt2, el número de descendientes y el primer vértice de cada lista de adyacencia \citep[Lema 13]{HopcroftTarjan1973}. En el ejemplo, $\{1, 4\}$, $\{1, 5\}$, $\{1, 8\}$ y $\{4, 5\}$ son pares de tipo 1 y $\{8, 12\}$ es de tipo 2. La gráfica tiene además los pares $\{1, 3\}$, que separa a $\{2, 13\}$ del resto, y $\{4, 8\}$, que no aparece por separado porque es un par de vértices no consecutivos del polígono $1$-$4$-$5$-$8$ que se forma al mezclar los triángulos $(1, 4, 5)$ y $(1, 5, 8)$; en total, los pares de separación son siete.
+Con los vértices renumerados según el orden de esta segunda búsqueda, los pares de separación se reconocen con condiciones locales sobre lowpt1, lowpt2, el número de descendientes y el primer vértice de cada lista de adyacencia \citep[Lema 13]{HopcroftTarjan1973}.
+En el ejemplo, $\{1, 4\}$, $\{1, 5\}$, $\{1, 8\}$ y $\{4, 5\}$ son pares de tipo 1 y $\{8, 12\}$ es de tipo 2.
+La gráfica tiene además los pares $\{1, 3\}$, que separa a $\{2, 13\}$ del resto, y $\{4, 8\}$, que no aparece por separado porque es un par de vértices no consecutivos del polígono $1$-$4$-$5$-$8$ que se forma al mezclar los triángulos $(1, 4, 5)$ y $(1, 5, 8)$; en total, los pares de separación son siete.
 
 \subsubsection{Construcción de las componentes y complejidad}
 
-Durante la búsqueda de caminos se mantienen dos pilas: una de aristas, de la que se extrae una componente cada vez que se detecta un par de separación, y otra de ternas $(h, a, b)$ con los candidatos a pares de tipo 2, donde $h$ es el vértice más alto de la posible componente. Cada componente extraída se cierra con una arista virtual que se devuelve a la pila. Al final se mezclan los enlaces y los polígonos adyacentes, lo que produce las componentes triconexas de la \hyperref[figura:3.6]{figura~\ref*{figura:3.6}}. La descripción completa, con las correcciones necesarias, está en \citep{Gutwenger2000ALT}.
+Durante la búsqueda de caminos se mantienen dos pilas: una de aristas, de la que se extrae una componente cada vez que se detecta un par de separación, y otra de ternas $(h, a, b)$ con los candidatos a pares de tipo 2, donde $h$ es el vértice más alto de la posible componente.
+Cada componente extraída se cierra con una arista virtual que se devuelve a la pila. Al final se mezclan los enlaces y los polígonos adyacentes, lo que produce las componentes triconexas de la \hyperref[figura:3.6]{figura~\ref*{figura:3.6}}.
+La descripción completa, con las correcciones necesarias, está en \citep{Gutwenger2000ALT}.
 
 
 

@@ -1,0 +1,20 @@
+\chapter{Discusión}\label{cap:discusion}
+
+\section{Alcance}\label{sec:alcance}
+El algoritmo responde una pregunta más estrecha que los algoritmos de Pérez, Abarca y Rivera \citep{PerezAbarcaRivera2018} y de Makuracki y Mróz \citep{MakurackiMroz2021}, que calculan cualquier tipo Dynkin de una matriz cuasi-Cartan.
+A cambio, es lineal en el tamaño de la bigráfica, $O(n + m)$, en lugar de cúbico o cuadrático en el número de vértices.
+En la comparación experimental, con cinco instancias y tres repeticiones por tamaño, fue 272 veces más rápido que una implementación del algoritmo cúbico de Pérez, Abarca y Rivera con $n = 2\,560$ en bigráficas dispersas, y dos veces más rápido en la familia densa con $n = 640$.
+La ventaja frente a todos los métodos es real solo cuando la bigráfica es dispersa: como una bigráfica de tipo $\DynD_{n}$ puede tener $\Theta(n^{2})$ aristas, en el peor caso ambos enfoques son cuadráticos en $n$, y la \hyperref[fig:tiempos-densas]{figura~\ref*{fig:tiempos-densas}} muestra que en esa familia una factorización en código compilado es más rápida que la implementación en Python.
+Junto con el reconocimiento lineal del tipo $\DynA_{n}$ \citep{AbarcaRivera2014,AbarcaRivera2016}, el tipo Dynkin de una bigráfica conexa queda determinado en tiempo lineal salvo cuando tiene a lo más ocho vértices, en cuyo caso cualquier método termina en tiempo constante.
+
+\section{Dependencias}\label{sec:dependencias}
+La demostración del \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}} se apoya en el teorema de pegado de $\DynD$-núcleo, demostrado en la \hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}} con la representación por vectores de $\mathbb{Z}^{n}$, y en la unicidad de las componentes triconexas.
+La parte $(\Leftarrow)$ es constructiva; la parte $(\Rightarrow)$ describe el árbol SPQR del bloque que contiene al núcleo.
+Las pruebas exhaustivas y aleatorias del \hyperref[cap:resultados]{capítulo~\ref*{cap:resultados}} son una comprobación independiente de ambas direcciones, pero no sustituyen a la demostración.
+
+\section{Otras caracterizaciones}\label{sec:otras-caracterizaciones}
+Barot \citep{Barot2001} caracterizó el tipo $\DynD_{n}$ con la condición de ciclo y las extensiones espejo, y Jiménez González y Mróz \citep{JimenezMroz2023} mostraron que las formas unitarias conexas no negativas de tipo $\DynA$ o $\DynD$ son exactamente las formas de incidencia de gráficas bidirigidas, y que las de tipo $\DynD$ corresponden a las no balanceadas.
+Esta última caracterización sugiere otro algoritmo de reconocimiento, a través del reconocimiento de gráficas de líneas, que valdría la pena comparar con el de esta tesis.
+
+\section{Trabajo futuro}\label{sec:trabajo-futuro}
+Quedan abiertas cuatro direcciones: extender el método a formas no negativas de corrango positivo, donde aparecen los diagramas extendidos; obtener una implementación propia del árbol SPQR, sin depender de SageMath, por ejemplo con el algoritmo estructural reciente para la descomposición de Tutte \citep{BourneufPlanken2025}; un segundo algoritmo basado en la \hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}}, que reconstruya directamente la gráfica signada $\Gamma$ con los algoritmos lineales de reconocimiento de gráficas de línea \citep{Roussopoulos1973,Lehot1974}, para lo cual habría que tratar el caso de las aristas paralelas que se cancelan ($h = 2$); y mantener la clasificación cuando la bigráfica cambia, sin recalcular todo, aprovechando estructuras dinámicas para el árbol SPQR como la de Fink y Rutter, que lo actualiza cuando un vértice se expande en una gráfica biconexa \citep{FinkRutter2024}.

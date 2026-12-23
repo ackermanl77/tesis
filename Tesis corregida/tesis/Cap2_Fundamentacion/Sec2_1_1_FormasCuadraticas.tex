@@ -1,6 +1,7 @@
 \chapter{Fundamentación teórica}\label{cap:fundamentacion}
 
-Este capítulo reúne la teoría en que se apoya el trabajo. La \hyperref[sec:antecedentes]{sección~\ref*{sec:antecedentes}} presenta los antecedentes: las formas cuadráticas y unitarias, su clasificación por diagramas de Dynkin, el método de inflaciones y la caracterización del tipo $\DynA_{n}$. La \hyperref[sec:marco]{sección~\ref*{sec:marco}} presenta el marco teórico del algoritmo: las componentes triconexas y el teorema de pegado de $\DynD$-núcleo, que caracteriza las bigráficas de tipo $\DynD_{n}$.
+Este capítulo reúne la teoría en que se apoya el trabajo. La \hyperref[sec:antecedentes]{sección~\ref*{sec:antecedentes}} presenta los antecedentes: las formas cuadráticas y unitarias, su clasificación por diagramas de Dynkin, el método de inflaciones y la caracterización del tipo $\DynA_{n}$.
+La \hyperref[sec:marco]{sección~\ref*{sec:marco}} presenta el marco teórico del algoritmo: las componentes triconexas y el teorema de pegado de $\DynD$-núcleo, que caracteriza las bigráficas de tipo $\DynD_{n}$.
 
 \section{Antecedentes}\label{sec:antecedentes}
 
@@ -218,7 +219,9 @@ Si dos formas cuadráticas $q(\mathbf{x})$ y $q'(\mathbf{y})$ son equivalentes m
 \end{lemma}
 
 \begin{proof}
-Supongamos que $q(\mathbf{x})$ es definida positiva y definimos la transformación lineal $L(\mathbf{x}) = P\mathbf{x}$, entonces $L(\mathbf{0}) = L(\mathbf{0}+ \mathbf{0}) = L(\mathbf{0}) + L(\mathbf{0})$, de donde $L(\mathbf{0}) = \mathbf{0}$. Como $P$ es una matriz invertible entonces $L^{-1}(\mathbf{x}) = P^{-1}x$. En particular, $L$ debe ser inyectiva y, por lo tanto, $L(\mathbf{x})=\mathbf{0}$ implica que $\mathbf{x}=\mathbf{0}$. Si $q$ es definida positiva, entonces $q(\mathbf{x}) = q'(\mathbf{y}) > 0$ para todo $\mathbf{y} \neq \mathbf{0}$ y se cumple que $\mathbf{x} \neq \mathbf{0} \Leftrightarrow \mathbf{y} = P^{-1}\mathbf{x} \neq \mathbf{0}$; por lo tanto $q'$ es definida positiva, entonces aplicando el mismo razonamiento con $L(\mathbf{y}) = P^{-1}\mathbf{y}$ y suponiendo que $q'$ es definida positiva se llega a la conclusión de que $q$ también es definida positiva. 
+Supongamos que $q(\mathbf{x})$ es definida positiva y definimos la transformación lineal $L(\mathbf{x}) = P\mathbf{x}$, entonces $L(\mathbf{0}) = L(\mathbf{0}+ \mathbf{0}) = L(\mathbf{0}) + L(\mathbf{0})$, de donde $L(\mathbf{0}) = \mathbf{0}$.
+Como $P$ es una matriz invertible entonces $L^{-1}(\mathbf{x}) = P^{-1}x$. En particular, $L$ debe ser inyectiva y, por lo tanto, $L(\mathbf{x})=\mathbf{0}$ implica que $\mathbf{x}=\mathbf{0}$.
+Si $q$ es definida positiva, entonces $q(\mathbf{x}) = q'(\mathbf{y}) > 0$ para todo $\mathbf{y} \neq \mathbf{0}$ y se cumple que $\mathbf{x} \neq \mathbf{0} \Leftrightarrow \mathbf{y} = P^{-1}\mathbf{x} \neq \mathbf{0}$; por lo tanto $q'$ es definida positiva, entonces aplicando el mismo razonamiento con $L(\mathbf{y}) = P^{-1}\mathbf{y}$ y suponiendo que $q'$ es definida positiva se llega a la conclusión de que $q$ también es definida positiva.
 \end{proof}
 \begin{theorem}
 Sea $q$ una forma cuadrática y supongamos que 
@@ -229,7 +232,8 @@ entonces $q$ es definida positiva si y solo si todos los $\lambda_{i} > 0$.
 \label{teorema:1.4}
 \end{theorem}
 \begin{proof}
-Por el lema anterior $q$ es definida positiva si y solo si $q'$ es definida positiva, así que basta probar la afirmación para $q'$.\\ $(\Leftarrow)$ Si todos los $\lambda_{i} > 0$ y $\mathbf{y} \neq \mathbf{0}$, entonces algún $y_{k} \neq 0$ y $q'(\mathbf{y}) = \sum_{i}\lambda_{i}y_{i}^{2} \geq \lambda_{k}y_{k}^{2} > 0$.\\ $(\Rightarrow)$ Por contrapositiva, supongamos que existe $i \in \{1, 2, \ldots, n\}$ tal que $\lambda_{i} \leq 0$ y definimos $\mathbf{y} = (y_{1}, y_{2}, \ldots, y_{n})$ con todos los $y_{k}=0$ excepto $y_{i} = 1$. Claramente $\mathbf{y} \neq \mathbf{0}$ pero $q'(\mathbf{y}) = \lambda_{i} \leq 0$; por lo tanto $q'$ no es definida positiva.
+Por el lema anterior $q$ es definida positiva si y solo si $q'$ es definida positiva, así que basta probar la afirmación para $q'$.\\ $(\Leftarrow)$ Si todos los $\lambda_{i} > 0$ y $\mathbf{y} \neq \mathbf{0}$, entonces algún $y_{k} \neq 0$ y $q'(\mathbf{y}) = \sum_{i}\lambda_{i}y_{i}^{2} \geq \lambda_{k}y_{k}^{2} > 0$.\\ $(\Rightarrow)$ Por contrapositiva, supongamos que existe $i \in \{1, 2, \ldots, n\}$ tal que $\lambda_{i} \leq 0$ y definimos $\mathbf{y} = (y_{1}, y_{2}, \ldots, y_{n})$ con todos los $y_{k}=0$ excepto $y_{i} = 1$.
+Claramente $\mathbf{y} \neq \mathbf{0}$ pero $q'(\mathbf{y}) = \lambda_{i} \leq 0$; por lo tanto $q'$ no es definida positiva.
 \end{proof}
 \paragraph{}
 Como las matrices simétricas se pueden representar mediante formas cuadráticas entonces podemos decir que una matriz $A$ es definida positiva si su forma cuadrática asociada $q(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}A\mathbf{x}$ es definida positiva.
@@ -247,7 +251,9 @@ Si además exigimos que $q_{ii} = 1$ para $i = 1, 2, \ldots, n$, entonces las ll
 \needspace{5\baselineskip}
 \textbf{Cambio de variable entero}
 \paragraph*{}
-Una \textbf{matriz entera $M$} es una matriz tal que todas sus entradas son números enteros, y es $\mathbb{Z}$\textbf{-invertible} si además su matriz inversa $M^{-1}$ también es una matriz entera.\\ Un \textbf{cambio de variable entero} es un cambio de variable $\mathbf{y} = P\mathbf{x}$ donde $P$ es una matriz $\mathbb{Z}$-invertible. Los cambios de variables enteros tienen la propiedad de que transforman formas cuadráticas enteras en formas cuadráticas enteras (demostración: sean $A$ y $P$ matrices enteras, entonces $P^{T}~A~P$ es una matriz entera). Cuando $q(\mathbf{x}) = q'(\mathbf{y})$ mediante el cambio de variable entero $\mathbf{y} = P\mathbf{x}$ diremos que $q$ y $q'$ son $\mathbb{Z}$-\textbf{equivalentes} mediante la matriz $\mathbb{Z}$-invertible $P$.
+Una \textbf{matriz entera $M$} es una matriz tal que todas sus entradas son números enteros, y es $\mathbb{Z}$\textbf{-invertible} si además su matriz inversa $M^{-1}$ también es una matriz entera.\\ Un \textbf{cambio de variable entero} es un cambio de variable $\mathbf{y} = P\mathbf{x}$ donde $P$ es una matriz $\mathbb{Z}$-invertible.
+Los cambios de variables enteros tienen la propiedad de que transforman formas cuadráticas enteras en formas cuadráticas enteras (demostración: sean $A$ y $P$ matrices enteras, entonces $P^{T}~A~P$ es una matriz entera).
+Cuando $q(\mathbf{x}) = q'(\mathbf{y})$ mediante el cambio de variable entero $\mathbf{y} = P\mathbf{x}$ diremos que $q$ y $q'$ son $\mathbb{Z}$-\textbf{equivalentes} mediante la matriz $\mathbb{Z}$-invertible $P$.
 \paragraph*{}
 \needspace{5\baselineskip}
 \textbf{Bigráficas asociadas a formas unitarias}
@@ -277,7 +283,9 @@ Si $q$ es una forma unitaria, entonces le asociaremos una bigráfica \textbf{$B$
 \end{center}
 \end{figure}
 \paragraph*{}
-Este proceso se puede revertir y asociar a toda bigráfica $G$ (posiblemente con aristas punteadas) una forma unitaria que denotaremos por \textbf{$q_{G}$}. Ahora, toda la información de $q_{G}$ está codificada en $G$: la existencia de un vértice $x$ nos dice que la forma cuadrática está definida sobre una variable $x$ y que contiene el término $x^{2}$ (porque $q$ es una forma cuadrática unitaria). Más aún, cabe recalcar que nosotros estamos descartando gráficas con lazos, por lo que cualquier bigráfica sin lazos en verdad define a una forma cuadrática unitaria.\\
+Este proceso se puede revertir y asociar a toda bigráfica $G$ (posiblemente con aristas punteadas) una forma unitaria que denotaremos por \textbf{$q_{G}$}.
+Ahora, toda la información de $q_{G}$ está codificada en $G$: la existencia de un vértice $x$ nos dice que la forma cuadrática está definida sobre una variable $x$ y que contiene el término $x^{2}$ (porque $q$ es una forma cuadrática unitaria).
+Más aún, cabe recalcar que nosotros estamos descartando gráficas con lazos, por lo que cualquier bigráfica sin lazos en verdad define a una forma cuadrática unitaria.\\
 Los diagramas de Dynkin se presentan en la \hyperref[figura:1.2]{figura~\ref*{figura:1.2}}. Hay que resaltar que las gráficas $\DynD_{n}$ están definidas para $n \geq 4$ mientras que las gráficas $\DynE_{n}$ solo se definen para $n = 6, 7, 8$. Lo importante de estas gráficas radica en que permiten dar una caracterización elegante de las formas unitarias que son definidas positivas tal como se explica a continuación.
 
 \begin{figure}[!htbp]
@@ -370,7 +378,9 @@ Sea $q$ una forma unitaria y conexa. Entonces $q$ es definida positiva si y solo
 \label{teorema:1.6}
 \end{theorem}
 \paragraph{}
-Para poder hacer la demostración hay que comprender el teorema. El teorema dice que la forma unitaria y conexa $q(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}A\mathbf{x}$ es definida positiva si y solo si se puede llevar, mediante un cambio de variable entero $\mathbf{y} = P\mathbf{x}$, a la forma $q'(\mathbf{y}) = \frac{1}{2}\mathbf{y}^{T}\left(P^{T}~A~P\right)\mathbf{y}$ donde $\textbf{B}_{q'}$ es un diagrama de Dynkin. A dicho diagrama $\textbf{B}_{q'}$ se le llama el \textbf{tipo Dynkin} de $q$. Para que esta definición tenga sentido hay que ver que el diagrama es único; esto se prueba en el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}} de la \hyperref[sec:2.1]{sección~\ref*{sec:2.1}}.
+Para poder hacer la demostración hay que comprender el teorema.
+El teorema dice que la forma unitaria y conexa $q(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}A\mathbf{x}$ es definida positiva si y solo si se puede llevar, mediante un cambio de variable entero $\mathbf{y} = P\mathbf{x}$, a la forma $q'(\mathbf{y}) = \frac{1}{2}\mathbf{y}^{T}\left(P^{T}~A~P\right)\mathbf{y}$ donde $\textbf{B}_{q'}$ es un diagrama de Dynkin.
+A dicho diagrama $\textbf{B}_{q'}$ se le llama el \textbf{tipo Dynkin} de $q$. Para que esta definición tenga sentido hay que ver que el diagrama es único; esto se prueba en el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}} de la \hyperref[sec:2.1]{sección~\ref*{sec:2.1}}.
 \begin{example}\citep{AbarcaSoteloMarioAlberto2011Apds}
 La forma unitaria
 \begin{equation}
@@ -380,10 +390,10 @@ La forma unitaria
 tiene asociada la bigráfica
 \begin{center}
 \begin{tikzpicture}[scale=1.7]
-    \node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
-    \node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
-    \node (v3) at (0.0, 0.9512105498862511) {$3$};
-    \node (v4) at (0.26505088954607003, 0.0) {$4$};
+    \node (v1) at (1.99, 0.99) {$1$};
+    \node (v2) at (0.99, 0.71) {$2$};
+    \node (v3) at (0.0, 0.95) {$3$};
+    \node (v4) at (0.27, 0.0) {$4$};
     \draw (v1) -- (v2);
     \draw[dotted] (v2) -- (v3);
     \draw (v2) -- (v4);
@@ -516,7 +526,8 @@ de tal forma que
  &  =  & \frac{1}{2}\left[\left(x_{3} - x_{2} - x_{1}\right)^{2} + \left(x_{2} - x_{1}\right)^{2} + \sum_{i=3}^{n-1}\left(x_{i} - x_{i+1}\right)^{2}  + x_{n}^{2}\right]
 \end{eqnarray*}
 \paragraph{}
-Esta expresión no es un cambio de variable diagonal, así que el \hyperref[teorema:1.4]{teorema~\ref*{teorema:1.4}} no se aplica directamente; pero es una suma de cuadrados, de modo que $q_{\DynD_{n}}(\mathbf{x}) \geq 0$, y si vale cero, entonces cada cuadrado es cero: $x_{n} = 0$, luego $x_{n-1} = x_{n} = 0$, y así sucesivamente hasta $x_{3} = 0$; después $x_{2} = x_{1}$ y $x_{3} - x_{2} - x_{1} = -2x_{1} = 0$. Por lo tanto, $q_{\DynD_{n}}(\mathbf{x}) = 0$ solo si $\mathbf{x} = \mathbf{0}$, es decir, $q_{\DynD_{n}}$ es definida positiva.
+Esta expresión no es un cambio de variable diagonal, así que el \hyperref[teorema:1.4]{teorema~\ref*{teorema:1.4}} no se aplica directamente; pero es una suma de cuadrados, de modo que $q_{\DynD_{n}}(\mathbf{x}) \geq 0$, y si vale cero, entonces cada cuadrado es cero:
+$x_{n} = 0$, luego $x_{n-1} = x_{n} = 0$, y así sucesivamente hasta $x_{3} = 0$; después $x_{2} = x_{1}$ y $x_{3} - x_{2} - x_{1} = -2x_{1} = 0$. Por lo tanto, $q_{\DynD_{n}}(\mathbf{x}) = 0$ solo si $\mathbf{x} = \mathbf{0}$, es decir, $q_{\DynD_{n}}$ es definida positiva.
 \paragraph{}
 Para las gráficas $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$ usaremos el siguiente razonamiento:\\
 Supongamos que $A_{\Delta}$ es la matriz asociada a la gráfica $\Delta$ (con $\Delta = \DynE_{6},\DynE_{7},\DynE_{8}$); si existe una matriz $R_{\Delta}$ triangular superior, con entradas positivas en la diagonal principal, tal que $A_{\Delta} = R_{\Delta}^{T}R_{\Delta}$, entonces, por el \hyperref[teorema:1.5]{teorema~\ref*{teorema:1.5}}, se sigue que $\Delta$ define una forma unitaria definida positiva.\\
@@ -587,7 +598,9 @@ Si la forma unitaria $q(\mathbf{x})$ es definida positiva, entonces $q_{ij} \in 
 \label{lema:1.8}
 \end{lemma}
 \begin{proof}
-Denotemos con $ \mathbf{e}_{k} = \left(d_{1},d_{2}, \ldots , d_{n}\right)$ al vector dado por $d_{k} = 1$ y $d_{i} = 0$ para todo $i\neq k$. Sean $i \neq j$. Como $q_{ii} = q_{jj} = 1$, se tiene $q(\mathbf{e}_{i} + \mathbf{e}_{j}) = 2 + q_{ij}$ y $q(\mathbf{e}_{i} - \mathbf{e}_{j}) = 2 - q_{ij}$. Si $q_{ij} \geq 2$, entonces $q(\mathbf{e}_{i} - \mathbf{e}_{j}) \leq 0$ con $\mathbf{e}_{i} - \mathbf{e}_{j} \neq \mathbf{0}$. Si $q_{ij} \leq -2$, entonces $q(\mathbf{e}_{i} + \mathbf{e}_{j}) \leq 0$ con $\mathbf{e}_{i} + \mathbf{e}_{j} \neq \mathbf{0}$. En ambos casos $q$ no sería definida positiva; por lo tanto, $|q_{ij}| < 2$ para todo $1 \leq i < j \leq n$.
+Denotemos con $ \mathbf{e}_{k} = \left(d_{1},d_{2}, \ldots , d_{n}\right)$ al vector dado por $d_{k} = 1$ y $d_{i} = 0$ para todo $i\neq k$. Sean $i \neq j$. Como $q_{ii} = q_{jj} = 1$, se tiene $q(\mathbf{e}_{i} + \mathbf{e}_{j}) = 2 + q_{ij}$ y $q(\mathbf{e}_{i} - \mathbf{e}_{j}) = 2 - q_{ij}$.
+Si $q_{ij} \geq 2$, entonces $q(\mathbf{e}_{i} - \mathbf{e}_{j}) \leq 0$ con $\mathbf{e}_{i} - \mathbf{e}_{j} \neq \mathbf{0}$. Si $q_{ij} \leq -2$, entonces $q(\mathbf{e}_{i} + \mathbf{e}_{j}) \leq 0$ con $\mathbf{e}_{i} + \mathbf{e}_{j} \neq \mathbf{0}$.
+En ambos casos $q$ no sería definida positiva; por lo tanto, $|q_{ij}| < 2$ para todo $1 \leq i < j \leq n$.
 \end{proof}
 \paragraph{}
 Cada $|q_{ij}|$ nos dice el peso de las aristas que hay entre los vértices $i$ y $j$ de la gráfica $\textbf{B}_{q}$; por lo tanto, si $|q_{ij}| \leq 1$, tenemos que $\textbf{B}_{q}$ es una bigráfica simple. Es decir que el \hyperref[lema:1.8]{lema~\ref*{lema:1.8}} se puede reescribir como sigue:
@@ -701,13 +714,15 @@ Ahora que hemos descartado a las bigráficas de aristas con peso mayor que uno, 
     \item Demostraremos que toda bigráfica con solo aristas sólidas que no sea un diagrama de Dynkin necesariamente contiene una subbigráfica euclidiana.
 \end{enumerate}
 \paragraph{}
-Sea $A$ la matriz asociada a $q$. Los elementos $z \in \mathbb{Z}^{n}$ que satisfacen $Az = 0$ se llaman \textbf{vectores radicales}. El conjunto de los vectores radicales es un subgrupo de $\mathbb{Z}^{n}$ (es el núcleo de $A$), que se llama \textbf{radical} de $q$ y se denota $\textit{rad}(q)$. Todo vector radical cumple $q(z) = \frac{1}{2}z^{T}Az = 0$. En el caso de una forma unitaria $q_\Delta$ asociada a un diagrama de Dynkin extendido $\Delta$, es sencillo encontrar un vector radical $z$ para $q_\Delta$. Una forma de representar un vector radical $z \in \mathbb{Z}^{n}$ en el diagrama de Dynkin extendido es como sigue: si tenemos la forma unitaria $q_\Delta$ asociada al diagrama 
+Sea $A$ la matriz asociada a $q$. Los elementos $z \in \mathbb{Z}^{n}$ que satisfacen $Az = 0$ se llaman \textbf{vectores radicales}. El conjunto de los vectores radicales es un subgrupo de $\mathbb{Z}^{n}$ (es el núcleo de $A$), que se llama \textbf{radical} de $q$ y se denota $\textit{rad}(q)$.
+Todo vector radical cumple $q(z) = \frac{1}{2}z^{T}Az = 0$. En el caso de una forma unitaria $q_\Delta$ asociada a un diagrama de Dynkin extendido $\Delta$, es sencillo encontrar un vector radical $z$ para $q_\Delta$.
+Una forma de representar un vector radical $z \in \mathbb{Z}^{n}$ en el diagrama de Dynkin extendido es como sigue: si tenemos la forma unitaria $q_\Delta$ asociada al diagrama
 \begin{center}
 	\begin{tikzpicture}[scale = 1.0, every node/.style={circle, inner sep=1pt}]
-		\node (v0) at (-0.044839085221793896, 0.4632272127228023) {$1$};
-		\node (v1) at (-0.08006171038491386, 1.6090752405056135) {$2$};
-		\node (v2) at (1.0646815899500133, 1.6090752405056135) {$3$};
-		\node (v3) at (1.099903772464685, 0.4632272127228023) {$4$};
+		\node (v0) at (-0.04, 0.46) {$1$};
+		\node (v1) at (-0.08, 1.61) {$2$};
+		\node (v2) at (1.06, 1.61) {$3$};
+		\node (v3) at (1.10, 0.46) {$4$};
 		\foreach \from/\to in {v1/v0, v3/v0, v2/v1, v3/v2}
 		\draw (\from) -- (\to);
 		\foreach \from/\to in {}
@@ -723,10 +738,10 @@ sabemos que $q_{\Delta}(x_{1}, x_{2}, x_{3}, x_{4}) = 0$ cuando $x_{1} = x_{2} =
 Representamos este vector en el diagrama $\Delta$ como sigue:
 \begin{center}
 	\begin{tikzpicture}[scale = 1.0, every node/.style={circle, inner sep=1pt}]
-		\node (v0) at (-0.044839085221793896, 0.4632272127228023) {$1$};
-		\node (v1) at (-0.08006171038491386, 1.6090752405056135) {$1$};
-		\node (v2) at (1.0646815899500133, 1.6090752405056135) {$1$};
-		\node (v3) at (1.099903772464685, 0.4632272127228023) {$1$};
+		\node (v0) at (-0.04, 0.46) {$1$};
+		\node (v1) at (-0.08, 1.61) {$1$};
+		\node (v2) at (1.06, 1.61) {$1$};
+		\node (v3) at (1.10, 0.46) {$1$};
 		\foreach \from/\to in {v1/v0, v3/v0, v2/v1, v3/v2}
 		\draw (\from) -- (\to);
 		\foreach \from/\to in {}
@@ -890,7 +905,9 @@ Solamente falta demostrar que toda gráfica que no sea de Dynkin necesariamente 
 \begin{enumerate}
     \item Si algún vértice tiene grado al menos 4, ese vértice junto con cuatro de sus vecinos forma $\widetilde{\DynD}_{4}$.
     \item Si hay dos vértices distintos $v$ y $w$ de grado 3, el camino de $v$ a $w$ junto con dos vecinos de $v$ y dos vecinos de $w$ fuera de ese camino forma $\widetilde{\DynD}_{m}$ para algún $m < n$.
-    \item Si hay exactamente un vértice $v$ de grado 3 y los demás tienen grado a lo más 2, entonces $G$ consta de $v$ y de tres caminos (brazos) que salen de $v$, con $p \leq q \leq r$ vértices, donde $p + q + r + 1 = n$. Si $p = q = 1$, $G = \DynD_{n}$, que está excluido. Si $p \geq 2$, $G$ contiene a $\widetilde{\DynE}_{6}$ (brazos $2, 2, 2$). Si $p = 1$ y $q \geq 3$, $G$ contiene a $\widetilde{\DynE}_{7}$ (brazos $1, 3, 3$). Si $p = 1$, $q = 2$ y $r \geq 5$, $G$ contiene a $\widetilde{\DynE}_{8}$ (brazos $1, 2, 5$). En el caso restante, $p = 1$, $q = 2$ y $r \in \{2, 3, 4\}$, $G$ es $\DynE_{6}$, $\DynE_{7}$ o $\DynE_{8}$, que también están excluidos.
+    \item Si hay exactamente un vértice $v$ de grado 3 y los demás tienen grado a lo más 2, entonces $G$ consta de $v$ y de tres caminos (brazos) que salen de $v$, con $p \leq q \leq r$ vértices, donde $p + q + r + 1 = n$. Si $p = q = 1$, $G = \DynD_{n}$, que está excluido.
+    Si $p \geq 2$, $G$ contiene a $\widetilde{\DynE}_{6}$ (brazos $2, 2, 2$). Si $p = 1$ y $q \geq 3$, $G$ contiene a $\widetilde{\DynE}_{7}$ (brazos $1, 3, 3$). Si $p = 1$, $q = 2$ y $r \geq 5$, $G$ contiene a $\widetilde{\DynE}_{8}$ (brazos $1, 2, 5$).
+    En el caso restante, $p = 1$, $q = 2$ y $r \in \{2, 3, 4\}$, $G$ es $\DynE_{6}$, $\DynE_{7}$ o $\DynE_{8}$, que también están excluidos.
 \end{enumerate}
 \paragraph{}
 Resumiendo, las gráficas de Dynkin definen formas unitarias positivas, y cualquier otra gráfica conexa y de aristas sólidas que no sea un diagrama de Dynkin necesariamente contiene una gráfica euclidiana que la vuelve no positiva: por lo tanto las gráficas de Dynkin son las únicas gráficas conexas de aristas sólidas que definen formas unitarias definidas positivas.
