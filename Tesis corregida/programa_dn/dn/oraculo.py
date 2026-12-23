@@ -12,23 +12,46 @@ import networkx as nx
 import numpy as np
 
 
-def bareiss_pivotes(A):
-    """Menores principales líderes d_1, ..., d_n de A con eliminación de Bareiss.
+def _bareiss(A, pivotear):
+    """Eliminación de Bareiss con aritmética entera exacta.
 
-    Devuelve la lista de menores; se detiene en el primero <= 0."""
-    M = [list(map(int, fila)) for fila in np.asarray(A)]
+    Sin pivoteo devuelve los menores principales líderes d_1, ..., d_k y se
+    detiene en el primero <= 0 (criterio de Sylvester). Con pivoteo devuelve
+    det(A), intercambiando filas cuando un pivote es cero."""
+    M = [[int(x) for x in fila] for fila in A]
     n = len(M)
-    menores, prev = [], 1
+    if n == 0:
+        return [] if not pivotear else 1
+    menores, prev, signo = [], 1, 1
     for k in range(n):
+        if pivotear and M[k][k] == 0:
+            for i in range(k + 1, n):
+                if M[i][k] != 0:
+                    M[k], M[i] = M[i], M[k]
+                    signo = -signo
+                    break
+            else:
+                return 0
         piv = M[k][k]
-        menores.append(piv)
-        if piv <= 0:
-            return menores
+        if not pivotear:
+            menores.append(piv)
+            if piv <= 0:
+                return menores
         for i in range(k + 1, n):
             for j in range(k + 1, n):
                 M[i][j] = (M[i][j] * piv - M[i][k] * M[k][j]) // prev
         prev = piv
-    return menores
+    return menores if not pivotear else signo * M[n - 1][n - 1]
+
+
+def bareiss_pivotes(A):
+    """Menores principales líderes d_1, ..., d_n de A; se detiene en el primero <= 0."""
+    return _bareiss(np.asarray(A).tolist(), pivotear=False)
+
+
+def det_entero(A):
+    """Determinante exacto de una matriz entera cuadrada."""
+    return _bareiss(np.asarray(A).tolist(), pivotear=True)
 
 
 def es_definida_positiva(A) -> bool:

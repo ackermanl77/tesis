@@ -41,8 +41,8 @@ Linux / macOS / WSL:
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt      # o bien, como paquete:
-pip install -e ".[pruebas]"          # usa pyproject.toml
+pip install -e ".[pruebas,notebook]"   # programa, pruebas y cuadernos
+# solo el programa: pip install -r requirements.txt
 ```
 
 `passagemath-graphs` es la parte de SageMath que contiene

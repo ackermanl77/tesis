@@ -17,7 +17,7 @@ from math import lcm
 import networkx as nx
 
 from .clasificador import clasificar_D
-from .oraculo import es_definida_positiva
+from .oraculo import det_entero, es_definida_positiva
 
 
 # ---------------------------------------------------------------------------
@@ -48,27 +48,6 @@ def _matmul(X, Y):
 
 def _T(X):
     return [list(r) for r in zip(*X)]
-
-
-def _det_entero(M):
-    """Determinante exacto (Bareiss) de una matriz entera cuadrada."""
-    M = [list(r) for r in M]
-    n = len(M)
-    signo, prev = 1, 1
-    for k in range(n - 1):
-        if M[k][k] == 0:
-            for i in range(k + 1, n):
-                if M[i][k] != 0:
-                    M[k], M[i] = M[i], M[k]
-                    signo = -signo
-                    break
-            else:
-                return 0
-        for i in range(k + 1, n):
-            for j in range(k + 1, n):
-                M[i][j] = (M[i][j] * M[k][k] - M[i][k] * M[k][j]) // prev
-        prev = M[k][k]
-    return signo * M[n - 1][n - 1]
 
 
 # ---------------------------------------------------------------------------
@@ -247,7 +226,7 @@ def certificado_positivo(bg, res=None):
 def verificar_positivo(bg, P) -> bool:
     A = [list(map(int, r)) for r in bg.matriz()]
     D = matriz_Dn(len(A))
-    return abs(_det_entero(P)) == 1 and _matmul(_matmul(_T(P), D), P) == A
+    return abs(det_entero(P)) == 1 and _matmul(_matmul(_T(P), D), P) == A
 
 
 # ---------------------------------------------------------------------------
@@ -292,7 +271,7 @@ def certificado(bg):
     x = vector_no_positivo(A)
     if x is not None:
         return {"tipo_D": False, "razon": "no positiva", "x": x}
-    det = _det_entero(A)
+    det = det_entero(A)
     if det == 4:
         raise AssertionError("positiva con det 4 y el algoritmo dijo que no: contradice el teorema 3.2.2")
     return {"tipo_D": False, "razon": "positiva con det != 4", "det": det}
@@ -313,5 +292,5 @@ def verificar(bg, cert) -> bool:
         x = cert["x"]
         return any(x) and sum(x[i] * A[i][j] * x[j] for i in range(n) for j in range(n)) <= 0
     if r == "positiva con det != 4":
-        return es_definida_positiva(A) and _det_entero(A) == cert["det"] != 4
+        return es_definida_positiva(A) and det_entero(A) == cert["det"] != 4
     return False

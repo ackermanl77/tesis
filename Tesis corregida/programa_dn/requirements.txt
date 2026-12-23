@@ -1,9 +1,6 @@
-# Python >= 3.10
+# Python >= 3.10. Dependencias para ejecutar el programa.
+# Para las pruebas y los cuadernos, usar los extras de pyproject.toml:
+#   pip install -e ".[pruebas,notebook]"
 numpy>=1.24,<3
 networkx>=3.0,<4
 passagemath-graphs==10.8.17   # versión probada; TriconnectivitySPQR de SageMath sin Sage completo
-pytest>=7.0
-# Para el cuaderno Ejemplos_DN.ipynb y las figuras
-matplotlib>=3.7
-ipywidgets>=8.0
-jupyterlab>=4.0

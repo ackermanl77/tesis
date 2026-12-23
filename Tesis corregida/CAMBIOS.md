@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v13) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v14) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V14](#v14-cambios-de-la-v14-respecto-a-la-v13): Cambios de la v14 respecto a la v13
 - [V13](#v13-cambios-de-la-v13-respecto-a-la-v12): Cambios de la v13 respecto a la v12
 - [V12](#v12-cambios-de-la-v12-respecto-a-la-v11): Cambios de la v12 respecto a la v11
 - [V11](#v11-cambios-de-la-v11-respecto-a-la-v10): Cambios de la v11 respecto a la v10
@@ -15,6 +16,83 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V14: Cambios de la v14 respecto a la v13
+
+Aplica la propuesta del documento «Revisión de «Sugerencias de mejora» (v13)».
+
+### Tesis
+
+- **Número de pruebas.** La tabla de verificación del capítulo 4 decía 35 pruebas
+  unitarias; son 39.
+- **Bibliografía** (`BibliLic.bib`). Las claves quedan con el formato autor y año; las citas
+  de los capítulos se actualizaron y no cambia lo que se imprime.
+
+  | Antes | Ahora |
+  | --- | --- |
+  | `article123` | `BarotPena1999` |
+  | `Ringel1985TameAA` | `Ringel1984` |
+  | `Tutte2025` | `BourneufPlanken2025` |
+  | `mac-lane-1937` | `MacLane1937` |
+  | `tarjan-1972` | `HopcroftTarjan1972` |
+  | `TricLinTimAlg` | `SageTriconexidad` |
+  | `4569669` | `Tarjan1971DFS` |
+  | `efalgm` | `HopcroftTarjan1973Alg447` |
+  | `ept` | `HopcroftTarjan1974` |
+  | `hopcroft1973` | `HopcroftTarjan1973` |
+  | `10.3233/FI-2018-1653` | `PerezAbarcaRivera2018` |
+  | `alma991031505829703276` | `GabrielRoiter1997` |
+  | `BarotMichaelJesusJose` | `BarotJimenezPena2019` |
+  | `1083313`, `10893101`, `1082941`, `jEdmonds`, `tarjan1971efficient`, `cook1970linear` | `Ariyoshi1971`, `Bruno1970`, `Kleitman1969`, `EdmondsCunningham1973`, `Tarjan1971Planarity`, `Cook1970` (no se citan) |
+
+  Además:
+  - Barot y de la Peña: nombres completos y acento en «Peña».
+  - Hopcroft y Tarjan (1972) pasa a `@techreport`: autores en el orden y la forma correctos,
+    Cornell University, número TR 72-140 (antes aparecía como «páginas 72–140»).
+  - Lederberg (1964) pasa a `@techreport`: NASA Contractor Report CR-57029.
+  - La documentación de SageMath se atribuye a «The Sage Developers».
+  - Se quitaron las 14 líneas vacías.
+- **Capítulo 1, ejemplo 2:** `\mathbb{A}_{4}` pasa a `\DynA_{4}`, como en el resto del texto.
+- **Capítulo 6 (Discusión).** Alcance, Dependencias, Otras caracterizaciones y Trabajo futuro
+  pasan de párrafos a secciones (6.1 a 6.4) y aparecen en el índice.
+- **Capítulo 3, nueva subsección 3.3.1 «Un ejemplo paso a paso».** Sigue el algoritmo 3.1
+  sobre G₁: bloques, `EsABloque`, caso (II), árbol SPQR σ₁ − π₁ − σ₂ − π₂ − ρ con la regla
+  de estilos, núcleo poligonal {1, 2, 3, 4} y respuesta verdadera. Después muestra cómo
+  rechaza la bigráfica de la observación sobre la regla de paridad (ahora con etiqueta
+  `obs:paridad`). Todos los datos se comprobaron con el programa.
+- **Anexo:** la instrucción de instalación es `pip install -e .[pruebas,notebook]`.
+
+### Programa
+
+- **Bareiss en una sola función.** `oraculo._bareiss` hace la eliminación; `bareiss_pivotes`
+  (menores principales, sin pivoteo) y la nueva `det_entero` (determinante, con pivoteo) la
+  usan. `certificado._det_entero` se eliminó y `certificado` importa `det_entero`.
+- **`requirements.txt`** contiene solo numpy, networkx y passagemath-graphs. Las pruebas y
+  los cuadernos se instalan con los extras de `pyproject.toml`.
+- **`instalar_windows.bat`** instala con `pip install -e ".[pruebas,notebook]"`.
+- `README.md`, `LEEME.md` y la celda inicial de `Ejemplos_DN.ipynb` (y su `.html`) dicen lo
+  mismo.
+- `LEEME.md` separa las 39 pruebas de pytest de la verificación exhaustiva contra el
+  oráculo.
+
+### Comprobaciones
+
+- `TesisLic` (170 páginas) y `TesisLic_sin_codigo` (126) compilan sin errores ni
+  referencias indefinidas.
+- Las 44 entradas de la bibliografía tienen su «Citado en…».
+- Ninguno de los 46 teoremas, lemas, proposiciones, corolarios y definiciones queda partido
+  entre dos páginas.
+- Las 39 pruebas del programa pasan.
+- `verificar_certificados.py` da los mismos resultados que en la v13.
+- `det_entero` coincide con el determinante de numpy en 3 000 matrices enteras aleatorias.
+
+### Pendiente
+
+Sin cambios: la fecha de la portada, el logo del IICBA en alta resolución, la comparación con
+Makuracki y Mróz, la variante de PDF/A y el DOI de Zenodo. Opcionales: renombrar `Kap0`…`Kap7`,
+partir las líneas largas, redondear coordenadas TikZ, `historico/` y etiquetas de Git.
 
 ---
 
