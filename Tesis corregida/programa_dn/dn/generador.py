@@ -15,7 +15,7 @@ def cartan_dynkin(tipo: str, n: int):
         aristas = [(i, i + 1) for i in range(n - 1)]
     elif tipo == "D":  # vértices 0 y 1 unidos a 2; cadena 2-3-...-(n-1)
         aristas = [(0, 2), (1, 2)] + [(i, i + 1) for i in range(2, n - 1)]
-    elif tipo == "E":  # rama corta en el vértice 2 (numeración de la Fig. 1.2)
+    elif tipo == "E":  # rama corta en el vértice 2 (numeración de la figura 2.2)
         aristas = [(0, 3), (1, 2), (2, 3)] + [(i, i + 1) for i in range(3, n - 1)]
     else:
         raise ValueError(tipo)

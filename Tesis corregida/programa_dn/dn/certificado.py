@@ -278,7 +278,7 @@ def vector_no_positivo(A):
 
 
 def certificado(bg):
-    """Certificado de la respuesta del algoritmo 6.1 para la bigráfica bg."""
+    """Certificado de la respuesta del algoritmo 3.1 para la bigráfica bg."""
     res = clasificar_D(bg)
     if res.es_D:
         return {"tipo_D": True, "P": certificado_positivo(bg, res)}
@@ -294,7 +294,7 @@ def certificado(bg):
         return {"tipo_D": False, "razon": "no positiva", "x": x}
     det = _det_entero(A)
     if det == 4:
-        raise AssertionError("positiva con det 4 y el algoritmo dijo que no: contradice el teorema 6.2")
+        raise AssertionError("positiva con det 4 y el algoritmo dijo que no: contradice el teorema 3.2.2")
     return {"tipo_D": False, "razon": "positiva con det != 4", "det": det}
 
 

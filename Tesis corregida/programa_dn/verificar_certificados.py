@@ -3,7 +3,7 @@ isomorfismo y conmutación, con los mismos representantes que
 exhaustivo_conmutacion.py.
 
 Para cada representante se calcula el certificado de la respuesta del
-algoritmo 6.1 (dn/certificado.py) y se verifica con aritmética entera:
+algoritmo 3.1 (dn/certificado.py) y se verifica con aritmética entera:
 
 * si la respuesta es «tipo D_n», una matriz P con det P = ±1 y
   P^T A_{D_n} P = A_G, construida con la demostración del teorema de pegado

@@ -17,9 +17,9 @@ La versión vigente está en [`Tesis corregida/`](Tesis%20corregida/):
   `Ejemplos_DN.ipynb` (los ejemplos de la tesis) y `Casos_representativos.ipynb` (galería de
   casos, certificados, comparación de métodos y explorador interactivo).
 - `LEEME.md`: cómo compilar y cómo correr el programa.
-- `CAMBIOS.md`: historial de cambios de todas las versiones (v1 a v12).
+- `CAMBIOS.md`: historial de cambios de todas las versiones (v1 a v13).
 
-Es la v12, que sigue el formato de la guía de la Facultad de Ciencias (Arial 12, doble
+Es la v13, que sigue el formato de la guía de la Facultad de Ciencias (Arial 12, doble
 espacio, márgenes de 3 cm, seis capítulos). Las versiones anteriores quedan en el historial
 de Git.
 

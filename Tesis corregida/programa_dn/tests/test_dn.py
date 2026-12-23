@@ -82,7 +82,7 @@ def _c4_con_hojas(hojas):
 
 def test_cuatro_ciclo():
     """El árbol SPQR de un 4-ciclo es un solo polígono; los núcleos espejo {a, b} y
-    {z1, z2} se buscan aparte (observación 6.1)."""
+    {z1, z2} se buscan aparte (observación 3.2.1)."""
     casos = {(): ("poligono", "D4"), ("z1",): ("espejo", "D5"),
              ("a",): ("espejo", "D5"), ("z1", "a"): (None, "E6")}
     for hojas, (caso, tipo) in casos.items():

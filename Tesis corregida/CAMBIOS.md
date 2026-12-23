@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v12) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v13) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V13](#v13-cambios-de-la-v13-respecto-a-la-v12): Cambios de la v13 respecto a la v12
 - [V12](#v12-cambios-de-la-v12-respecto-a-la-v11): Cambios de la v12 respecto a la v11
 - [V11](#v11-cambios-de-la-v11-respecto-a-la-v10): Cambios de la v11 respecto a la v10
 - [V10](#v10-cambios-de-la-v10-respecto-a-la-v9): Cambios de la v10 respecto a la v9
@@ -14,6 +15,30 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V13: Cambios de la v13 respecto a la v12
+
+Se corrigieron las referencias a la numeración vieja de la tesis (anterior a la v10) que
+quedaban en el cuaderno `Ejemplos_DN.ipynb` y en el código:
+
+| Archivo | Antes | Ahora |
+| --- | --- | --- |
+| `Ejemplos_DN.ipynb` | teorema 6.1 | teorema 3.2.2 |
+| `Ejemplos_DN.ipynb` | algoritmo 6.1 | algoritmo 3.1 |
+| `Ejemplos_DN.ipynb` | fig. 5.1 (título de una figura) | fig. 2.20 |
+| `dn/__main__.py` | teorema 6.2 | teorema 3.2.2 |
+| `dn/certificado.py` | algoritmo 6.1, teorema 6.2 | algoritmo 3.1, teorema 3.2.2 |
+| `verificar_certificados.py` | algoritmo 6.1 | algoritmo 3.1 |
+| `dn/generador.py` | Fig. 1.2 | figura 2.2 |
+| `tests/test_dn.py` | observación 6.1 | observación 3.2.1 |
+
+- `Ejemplos_DN.ipynb` se volvió a ejecutar y `Ejemplos_DN.html` se regeneró.
+- Como el apéndice de la tesis incluye estos archivos, la tesis se recompiló:
+  - las dos versiones compilan sin errores, con 168 y 124 páginas;
+  - el PDF ya no contiene ninguna de las referencias viejas.
+- Las 39 pruebas del programa pasan.
 
 ---
 

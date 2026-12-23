@@ -7,7 +7,7 @@ El archivo describe una bigráfica, una arista por renglón:
     2 3 P        arista punteada entre 2 y 3
     7            vértice aislado (opcional)
 
-Imprime si la bigráfica es de tipo D_n, el caso del teorema 6.2 y, con
+Imprime si la bigráfica es de tipo D_n, el caso del teorema 3.2.2 y, con
 --certificado, el certificado verificable de la respuesta.
 """
 import argparse, sys
