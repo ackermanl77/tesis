@@ -1,0 +1,22 @@
+# Archivos auxiliares de LaTeX
+*.aux
+*.bbl
+*.blg
+*.brf
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.run.xml
+*.synctex.gz
+*.xmpi
+*.pytxcode
+*~
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage

@@ -1,0 +1,182 @@
+\chapter{Implementación y resultados}\label{cap:resultados}
+
+El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} se implementó en Python en el paquete \texttt{programa\_dn}, que se entrega junto con esta tesis\ifdefined\sincodigo\ en formato electrónico\else\ y se reproduce completo en el \hyperref[ap:codigo]{apéndice~\ref*{ap:codigo}}\fi. En este capítulo se describe la implementación, la forma en que se verificó y su desempeño.
+
+\section{Implementación}
+
+La implementación usa la biblioteca \texttt{networkx} para los bloques y los vértices de corte, y la clase \texttt{TriconnectivitySPQR} de SageMath \citep{TricLinTimAlg} para el árbol SPQR; esta clase implementa el algoritmo de Hopcroft y Tarjan con las correcciones de Gutwenger y Mutzel \citep{hopcroft1973,Gutwenger2000ALT}. Para no depender de una instalación completa de SageMath se usa el paquete modular \texttt{passagemath-graphs}, que se instala con \texttt{pip}. Los módulos son:
+
+\begin{center}
+\begin{tabular}{p{4.2cm}p{10cm}}
+\toprule
+Módulo & Contenido \\
+\midrule
+\texttt{bigrafica.py} & Bigráficas, matriz de Cartan y marco $\Phi(G)$. \\
+\texttt{abloques.py} & \textsc{EsABloque} y la prueba de tipo $\DynA$ (\hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}). \\
+\texttt{clasificador.py} & El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}: bloques, árbol SPQR, regla de estilos y núcleos. \\
+\texttt{oraculo.py} & Prueba algebraica independiente (\hyperref[sec:oraculo]{sección~\ref*{sec:oraculo}}). \\
+\texttt{generador.py} & Bigráficas aleatorias por flaciones y la familia densa \texttt{espejo\_denso}. \\
+\texttt{hopcroft\_tarjan.py} & Búsqueda en profundidad, lowpt, orden $\phi$ y caminos del \hyperref[cap:clasificacion]{capítulo~\ref*{cap:clasificacion}}. \\
+\texttt{inflaciones.py} & El \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}, para comparar tiempos. \\
+\texttt{cubico.py} & El algoritmo cúbico de Pérez, Abarca y Rivera, caso simétrico, para comparar tiempos. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+El módulo \texttt{hopcroft\_tarjan.py} implementa la primera fase del algoritmo de Hopcroft y Tarjan cuidando dos detalles que es fácil pasar por alto: el orden $\phi$ se calcula con los números de recorrido de los vértices y no con sus etiquetas, y el número 1 se asigna al vértice en el que empieza el recorrido, cualquiera que sea. La búsqueda es además iterativa, para que no falle por el límite de recursión de Python en gráficas grandes. Así, el módulo reproduce las tablas de lowpt, el orden $\phi$ y los caminos de $G_{1,1}$ del \hyperref[cap:clasificacion]{capítulo~\ref*{cap:clasificacion}}.
+
+\section{Un oráculo independiente}\label{sec:oraculo}
+
+Para comprobar el algoritmo hace falta una prueba que no comparta ninguna idea con él. Se usa el siguiente hecho: la matriz de Cartan $A$ de una forma unitaria cambia a $P^{T}AP$ con $\det P = \pm 1$ bajo un cambio de variable entero, así que $\det A$ es un invariante de $\mathbb{Z}$-equivalencia. Para los diagramas de Dynkin vale $n + 1$ para $\DynA_{n}$, $4$ para $\DynD_{n}$ y $3$, $2$ y $1$ para $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$. Por el \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}}, una bigráfica conexa con $n \geq 4$ vértices es de tipo $\DynD_{n}$ si y solo si su matriz de Cartan es definida positiva y tiene determinante $4$. El oráculo calcula los menores principales con la eliminación de Bareiss, que usa solo aritmética entera exacta; la matriz es definida positiva si y solo si todos son positivos (criterio de Sylvester).
+
+\section{Verificación}
+
+\subsection{Casos aleatorios}
+
+Los casos de prueba aleatorios se generan partiendo de $\DynA_{n}$, $\DynD_{n}$ o $\DynE_{n}$, aplicando entre 5 y 120 flaciones al azar (descartando las que producen aristas dobles) y permutando los vértices; las flaciones preservan el tipo Dynkin. Para obtener casos negativos se cambia el valor de una o dos entradas de la matriz. En cada caso se compara la respuesta del algoritmo con la del oráculo.
+
+En las pruebas aleatorias aparecen los tres casos del \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}}. De las 7\,786 bigráficas de tipo $\DynD$ con $4 \leq n \leq 30$, 3\,746 se reconocieron por un núcleo poligonal, 2\,302 por un núcleo espejo y 1\,738 (22\,\%) por el espejo degenerado, un caso que no aparece en los dos ejemplos del \hyperref[cap:clasificacion]{capítulo~\ref*{cap:clasificacion}} y que es fácil pasar por alto. Los rechazos son 2\,701 bigráficas de tipo $\DynA$, 375 de tipo $\DynE$, 337 no conexas y 8\,801 conexas que no son definidas positivas. Las pruebas unitarias incluyen también los ejemplos $G_{1}$ y $G_{2}$, los diagramas $\DynD_{n}$ con $4 \leq n \leq 12$, el contraejemplo de la observación del \hyperref[cap:clasificacion]{capítulo~\ref*{cap:clasificacion}}, la familia densa de la \hyperref[sec:tiempos]{sección~\ref*{sec:tiempos}}, los casos del 4-ciclo de la \hyperref[obs:c4]{observación~\ref*{obs:c4}} (sin hojas, con una hoja en $z_{1}$, con una hoja en $a$ y con hojas en ambos) y una prueba de que la respuesta no cambia al conmutar signos y permutar vértices.
+
+\subsection{Comprobación exhaustiva hasta siete vértices}
+
+Con $n = 4$ y $n = 5$ se recorrieron todas las bigráficas con vértices etiquetados: $3^{6} = 729$ y $3^{10} = 59\,049$. Con $n = 6$ ya hay $3^{15}$, más de 14 millones, y con $n = 7$ hay más de $10^{10}$, de modo que se usan dos simetrías que no cambian el tipo Dynkin:
+\begin{itemize}
+  \item \emph{Isomorfismo.} Basta una gráfica conexa de cada clase de isomorfismo: hay 112 con seis vértices y 853 con siete (se toman del atlas de gráficas de \texttt{networkx}). Las bigráficas no conexas no son de tipo $\DynD_{n}$.
+  \item \emph{Conmutación.} Cambiar el estilo de todas las aristas que inciden en un vértice $v$ es el cambio de variable $x_{v} \mapsto -x_{v}$, una $\mathbb{Z}$-equivalencia. Fijado un árbol generador de la gráfica subyacente, toda bigráfica se conmuta a una en la que las aristas del árbol son punteadas, así que basta recorrer los $2^{m - n + 1}$ estilos de las aristas fuera del árbol.
+\end{itemize}
+Con estas dos reducciones quedan 4\,316 representantes con $n = 6$ y 192\,817 con $n = 7$, que cubren todas las bigráficas de esos tamaños salvo isomorfismo y conmutación (programa \texttt{exhaustivo\_conmutacion.py}).
+
+La reducción es válida porque la respuesta del \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} no cambia bajo isomorfismo ni bajo conmutación. Lo primero es claro. Para lo segundo, las condiciones del \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}} solo dependen de la gráfica subyacente, que la conmutación no cambia, y de tres propiedades de los estilos que la conmutación en un vértice $v$ preserva: ser $\DynA$-bloque (el vértice $v$ pasa de $X$ a $Y$ o al revés); la paridad del número de aristas punteadas del polígono $\sigma$, porque cambian de estilo exactamente las dos aristas de $\sigma$ que inciden en $v$, si $v \in V(\sigma)$, incluidas las virtuales, que heredan el estilo de la arista real de su enlace; y que la arista $ab$ tenga estilos opuestos en $K_{1}$ y $K_{2}$, porque una conmutación en $a$ o en $b$ cambia las dos copias. Como comprobación adicional, a cada representante se le aplicó una conmutación en un conjunto aleatorio de vértices y una permutación aleatoria, y la respuesta no cambió en ningún caso.
+
+\subsection{Negativos difíciles}
+
+Las bigráficas aleatorias que no son de tipo $\DynD$ suelen rechazarse en los primeros pasos del algoritmo, por ejemplo porque tienen dos bloques que no son $\DynA$-bloques. Para someter a prueba la parte más delicada, el análisis del árbol SPQR, se generaron 2\,000 casos de cada una de cinco familias de bigráficas que no son de tipo $\DynD$ pero se le parecen (programa \texttt{negativos.py}): positivas de tipo $\DynA_{n}$ con $4 \leq n \leq 30$; positivas de tipo $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$; bigráficas de tipo $\DynD_{n}$ con una sola entrada cambiada; bigráficas de la familia densa con una sola entrada cambiada; y bigráficas que no son definidas positivas pero tienen determinante 4, igual que $\DynD_{n}$, y que por lo tanto engañarían a una prueba que solo mirara el determinante. La \hyperref[tab:negativos]{tabla~\ref*{tab:negativos}} muestra en qué paso las rechaza el algoritmo.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Paso en que se rechaza & $\DynA_{n}$ & $\DynE_{n}$ & $\DynD_{n}$ + 1 & densa + 1 & det $= 4$ \\
+\midrule
+todos los bloques son $\DynA$-bloques, ningún vértice en tres & 2\,000 & -- & 56 & -- & -- \\
+algún vértice en cuatro o más bloques & -- & -- & 1 & -- & 1 \\
+dos o más bloques que no son $\DynA$-bloques & -- & -- & 527 & -- & 315 \\
+un vértice en tres bloques (caso II) & -- & -- & 275 & -- & 203 \\
+varios vértices en tres bloques & -- & -- & 10 & -- & -- \\
+vértice en tres bloques sin dos hojas (caso I) & -- & 151 & 6 & -- & -- \\
+el bloque especial no tiene núcleo válido & -- & 1\,849 & 1\,125 & 2\,000 & 1\,481 \\
+\midrule
+falsos positivos & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Rechazo de 10\,000 negativos difíciles, 2\,000 por familia.}
+\label{tab:negativos}
+\end{table}
+
+En 6\,455 de los 10\,000 casos la decisión se toma en el último paso, a partir del árbol SPQR y de la regla de estilos, y no hubo ningún falso positivo.
+
+\subsection{Resumen}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Prueba & Casos & De tipo $\DynD$ & Discrepancias \\
+\midrule
+Todas las bigráficas, $n = 4$ & 729 & 104 & 0 \\
+Todas las bigráficas, $n = 5$ & 59\,049 & 7\,552 & 0 \\
+Representantes, $n = 6$ (isomorfismo y conmutación) & 4\,316 & 29 & 0 \\
+Representantes, $n = 7$ (isomorfismo y conmutación) & 192\,817 & 70 & 0 \\
+Aleatorias, $4 \leq n \leq 30$ & 20\,000 & 7\,786 & 0 \\
+Aleatorias, $4 \leq n \leq 9$ & 30\,000 & 11\,914 & 0 \\
+Negativos difíciles, $4 \leq n \leq 30$ & 10\,000 & 0 & 0 \\
+Pruebas unitarias (\texttt{pytest}) & 35 & -- & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Comparación del algoritmo con el oráculo algebraico.}
+\label{tab:verificacion}
+\end{table}
+
+\section{Certificados}\label{sec:certificados}
+
+Además de responder sí o no, el programa puede justificar su respuesta con un \textbf{certificado}, que se comprueba con aritmética entera sin repetir el algoritmo (módulo \texttt{dn/certificado.py}).
+\begin{itemize}
+\item Si la respuesta es ``tipo $\DynD_{n}$'', el certificado es una matriz entera $P$ con $\det P = \pm 1$ y $P^{T}A_{\DynD_{n}}P = A_{G}$. Se construye con la demostración del \hyperref[teo:pegado]{teorema~\ref*{teo:pegado}} (\hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}}): a partir del núcleo que encuentra el algoritmo se obtienen el ciclo $H$ y las bigráficas $F_{i}$, cada $F_{i}$ se representa por un árbol (\hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}), los árboles se pegan en la gráfica signada $\Gamma$, y $P = R^{-1}W$ se calcula resolviendo un sistema triangular.
+\item Si la respuesta es ``no'', el certificado depende de la causa: las componentes conexas, si $G$ no es conexa; un vector entero $\mathbf{x} \neq \mathbf{0}$ con $q_{G}(\mathbf{x}) \leq 0$, obtenido por eliminación simétrica, si $q_{G}$ no es positiva; o el determinante de $A_{G}$, si $q_{G}$ es positiva y $\det A_{G} \neq 4$, lo que por el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}} excluye el tipo $\DynD_{n}$.
+\end{itemize}
+Se calcularon y verificaron los certificados de todos los representantes módulo isomorfismo y conmutación con $4 \leq n \leq 7$ (18, 193, 4\,316 y 192\,817 bigráficas; programa \texttt{verificar\_certificados.py}): todos se verifican, y los positivos son exactamente los 3, 11, 29 y 70 representantes de tipo $\DynD_{n}$. Así, el criterio de la \hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}} funciona como un tercer oráculo, distinto del clasificador combinatorio y del de Cholesky y determinante. Las pruebas automáticas verifican además 400 certificados de bigráficas aleatorias con hasta 14 vértices y los de la familia densa. Construir el certificado positivo cuesta $O(n^{2})$ operaciones, por el sistema triangular; verificarlo con el producto de matrices cuesta $O(n^{3})$, así que el certificado sirve para dar confianza en una respuesta, no para acelerarla.
+
+\section{Tiempo de ejecución}\label{sec:tiempos}
+
+Se comparan cuatro métodos: el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}; el algoritmo cúbico de Pérez, Abarca y Rivera \citep{10.3233/FI-2018-1653}, en una implementación propia de su caso simétrico (módulo \texttt{cubico.py}: inflaciones con búsqueda de aristas punteadas en $O(n)$, a lo más $\ell(n)$ iteraciones y reconocimiento final del diagrama de Dynkin); la factorización de Cholesky en punto flotante seguida del determinante, que es lo que haría en la práctica una prueba algebraica rápida; y el algoritmo de inflaciones ingenuo. La implementación del algoritmo cúbico se comprobó contra el oráculo: da el mismo tipo Dynkin que el oráculo en todos los representantes con $4 \leq n \leq 6$ y en todas las bigráficas conexas de una muestra aleatoria de 5\,000 con $4 \leq n \leq 30$. Los tres primeros métodos están escritos en Python con \texttt{numpy}; la factorización de Cholesky se ejecuta en código compilado (LAPACK).
+
+Para cada tamaño $n$ se generaron cinco bigráficas distintas y cada método se ejecutó tres veces sobre cada una; las figuras muestran la media de las quince mediciones y, como barras, su desviación estándar. El algoritmo de inflaciones se ejecutó una sola vez sobre tres bigráficas y solo hasta $n = 160$. Todas las mediciones se hicieron en una sola máquina (Linux, x86\_64) con Python 3.13, numpy 2.5.3, networkx 3.7 y passagemath-graphs 10.8.17; el programa guarda estas versiones en \texttt{resultados/entorno\_tiempos.json}, junto a los tiempos, en la carpeta \texttt{programa\_dn/resultados/}.
+
+\paragraph{Bigráficas dispersas.} La \hyperref[fig:tiempos]{figura~\ref*{fig:tiempos}} usa bigráficas de tipo $\DynD_{n}$ generadas con $4n$ flaciones, que tienen alrededor de $1.5\,n$ aristas.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={}]
+\begin{loglogaxis}[
+  width=0.88\textwidth, height=0.5\textwidth,
+  xlabel={número de vértices $n$}, ylabel={tiempo (s)},
+  legend cell align=left, legend columns=2, legend style={font=\small, at={(0.5,-0.2)}, anchor=north},
+  grid=major, unbounded coords=jump, log basis x=2,
+  error bars/y dir=both, error bars/y explicit]
+\addplot+[mark=*, thick] table[x=n, y=spqr, y error=spqr_de, col sep=comma] {../programa_dn/resultados/tiempos.csv};
+\addlegendentry{\hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} (SPQR)}
+\addplot+[mark=diamond*, thick] table[x=n, y=cubico, y error=cubico_de, col sep=comma] {../programa_dn/resultados/tiempos.csv};
+\addlegendentry{cúbico de Pérez, Abarca y Rivera}
+\addplot+[mark=square*, thick] table[x=n, y=cholesky, y error=cholesky_de, col sep=comma] {../programa_dn/resultados/tiempos.csv};
+\addlegendentry{Cholesky y determinante}
+\addplot+[mark=triangle*, thick] table[x=n, y=inflaciones, y error=inflaciones_de, col sep=comma] {../programa_dn/resultados/tiempos.csv};
+\addlegendentry{inflaciones}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Tiempo de ejecución sobre bigráficas dispersas (media de 15 mediciones y desviación estándar).}
+\label{fig:tiempos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $m$ & SPQR (ms) & cúbico (ms) & Cholesky (ms) \\
+\midrule
+10 & 14 & $0.30 \pm 0.07$ & $0.15 \pm 0.02$ & $0.008 \pm 0.007$ \\
+160 & 234 & $0.83 \pm 0.06$ & $9.6 \pm 0.6$ & $0.09 \pm 0.01$ \\
+640 & 960 & $2.66 \pm 0.09$ & $139 \pm 25$ & $5.2 \pm 0.2$ \\
+2\,560 & 3\,811 & $10.2 \pm 0.6$ & $2\,772 \pm 144$ & $272 \pm 2$ \\
+\bottomrule
+\end{tabular}
+\caption{Tiempos sobre bigráficas dispersas: media $\pm$ desviación estándar de 15 mediciones.}
+\label{tab:tiempos}
+\end{table}
+
+Entre $n = 640$ y $n = 2\,560$, la pendiente en escala logarítmica es 0.97 para el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}, lo que corresponde a un crecimiento lineal; 2.16 para el algoritmo cúbico, que en estas bigráficas hace bastante menos que el peor caso de $\ell(n) = n(n-1)$ inflaciones; y 2.85 para la factorización de Cholesky. Con $n = 2\,560$, el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} es 27 veces más rápido que Cholesky y 272 veces más rápido que el algoritmo cúbico. La factorización de Cholesky es más rápida para $n \leq 320$ porque corre en código compilado, y el algoritmo cúbico es más rápido solo con $n = 10$. Las desviaciones estándar son pequeñas frente a estas diferencias, salvo para los tiempos menores de un milisegundo, que dependen más del sistema. El algoritmo de inflaciones ingenuo tarda $7.4 \pm 0.5$\,s con $n = 160$.
+
+\paragraph{Bigráficas densas.} Una bigráfica de tipo $\DynD_{n}$ puede tener $\Theta(n^{2})$ aristas. Por ejemplo, el núcleo espejo $B = (K_{1} \cup K_{2}) - ab$ en el que $K_{1}$ y $K_{2}$ son gráficas completas con $n/2 + 1$ vértices, todas sus aristas son punteadas salvo las de $K_{2}$ que inciden en $a$, que son sólidas, tiene $n(n+2)/4 - 2$ aristas y es de tipo $\DynD_{n}$ por el \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}} (función \texttt{espejo\_denso} del módulo \texttt{generador}); en las mediciones se permutaron sus vértices al azar. En esta familia el tamaño de la entrada ya es cuadrático en $n$, de modo que un algoritmo lineal en $n + m$ no tiene ventaja asintótica sobre uno de $O(n^{2})$ operaciones en el número de vértices. La \hyperref[fig:tiempos-densas]{figura~\ref*{fig:tiempos-densas}} lo confirma: con $n = 640$ y $m = 102\,718$, el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} tarda $0.85 \pm 0.03$\,s, el algoritmo cúbico $1.70 \pm 0.27$\,s y la factorización de Cholesky, que corre en código compilado, $4.7 \pm 0.4$\,ms. Entre $n = 160$ y $n = 640$, el tiempo del \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} crece como $m^{1.18}$, algo más que linealmente, probablemente por el manejo de memoria de las estructuras de Python con cien mil aristas.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[every node/.style={}]
+\begin{loglogaxis}[
+  width=0.88\textwidth, height=0.45\textwidth,
+  xlabel={número de vértices $n$}, ylabel={tiempo (s)},
+  legend cell align=left, legend columns=2, legend style={font=\small, at={(0.5,-0.2)}, anchor=north},
+  grid=major, log basis x=2,
+  error bars/y dir=both, error bars/y explicit]
+\addplot+[mark=*, thick] table[x=n, y=spqr, y error=spqr_de, col sep=comma] {../programa_dn/resultados/tiempos_densas.csv};
+\addlegendentry{\hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} (SPQR)}
+\addplot+[mark=diamond*, thick] table[x=n, y=cubico, y error=cubico_de, col sep=comma] {../programa_dn/resultados/tiempos_densas.csv};
+\addlegendentry{cúbico de Pérez, Abarca y Rivera}
+\addplot+[mark=square*, thick] table[x=n, y=cholesky, y error=cholesky_de, col sep=comma] {../programa_dn/resultados/tiempos_densas.csv};
+\addlegendentry{Cholesky y determinante}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Tiempo de ejecución sobre la familia densa de núcleos espejo, con $m \approx n^{2}/4$ aristas (media de 15 mediciones y desviación estándar).}
+\label{fig:tiempos-densas}
+\end{figure}
+
+La ventaja del algoritmo combinatorio es, por lo tanto, para bigráficas dispersas, con $m = o(n^{2})$. Frente al algoritmo cúbico, escrito también en Python, es más rápido en ambas familias a partir de $n = 20$, aunque en la densa solo por un factor de dos. En cualquier caso ofrece una prueba exacta, sin aritmética, que además produce un certificado: el núcleo encontrado.

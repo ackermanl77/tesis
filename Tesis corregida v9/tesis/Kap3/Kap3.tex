@@ -1,0 +1,713 @@
+\chapter{Componentes triconexas}\label{cap:triconexas}
+
+Este capítulo resume las ideas del algoritmo de Hopcroft y Tarjan \citep{hopcroft1973} para descomponer una gráfica biconexa en componentes triconexas, en la medida en que se usan en los capítulos \ref{cap:clasificacion} y \ref{cap:algoritmo}. No se reproducen las demostraciones, que pueden consultarse en el artículo original y en \citep{tarjan-1972}; los ejemplos y las figuras son propios. Gutwenger y Mutzel \citep{Gutwenger2000ALT} mostraron que el algoritmo, tal como fue publicado, falla en algunos casos, dieron una versión corregida de tiempo lineal y explicaron cómo obtener con ella el árbol SPQR. La implementación que se usa en esta tesis, \texttt{TriconnectivitySPQR} de SageMath \citep{TricLinTimAlg}, sigue esa versión corregida.
+
+\section{Pares de separación y componentes triconexas}
+
+En este capítulo las gráficas pueden tener aristas múltiples. Una gráfica conexa es \textbf{biconexa} si no tiene \textbf{puntos de articulación}, es decir, vértices cuya eliminación la desconecta. Sus subgráficas biconexas maximales son sus \textbf{bloques} o componentes biconexas; cada arista pertenece a exactamente un bloque, y dos bloques comparten a lo más un vértice, que es un punto de articulación \citep{harary1971graph}. Los bloques y los puntos de articulación se calculan en tiempo $O(V + E)$ con una búsqueda en profundidad \citep{4569669,efalgm}.
+
+\begin{definition}
+Sea $G = (V, E)$ biconexa y sean $a, b \in V$. Dos aristas están en la misma \textbf{clase de separación} respecto a $\{a, b\}$ si existe un camino que las contiene a ambas y que no pasa por $a$ ni por $b$ salvo, a lo más, en sus extremos.
+\end{definition}
+
+\begin{example}
+Consideremos el marco de la bigráfica de la \hyperref[fig:clases-separacion]{figura~\ref*{fig:clases-separacion}} y el par $\{2, 3\}$. Sus clases de separación son $S_{1} = \{25, 53\}$, $S_{2} = \{21, 14, 43\}$ y $S_{3} = \{23\}$: la arista $23$ forma una clase por sí sola porque no hay forma de prolongarla sin pasar por $2$ o por $3$.
+\begin{figure}[!htbp]
+\centering
+  \centering
+  \begin{tikzpicture}
+  \node (v0) at (1.15, 0.21) {1};
+  \node (v1) at (0.08, 0.69) {2};
+  \node (v2) at (-0.41, -0.29) {3};
+  \node (v3) at (0.62, -0.85) {4};
+  \node (v4) at (-0.97, 0.6) {5};
+  \draw (v0) -- (v1);
+  \draw (v0) -- (v3);
+  \draw (v1) -- (v4);
+  \draw (v1) -- (v2);
+  \draw (v2) -- (v4);
+  \draw (v2) -- (v3);
+  \end{tikzpicture}
+\caption{Bigráfica para ilustrar las clases de separación respecto a $\{2, 3\}$.}
+\label{fig:clases-separacion}
+\end{figure}
+\end{example}
+
+\begin{definition}
+El par $\{a, b\}$ es un \textbf{par de separación} de $G$ si tiene al menos dos clases de separación, salvo en dos casos triviales: cuando hay exactamente dos clases y una de ellas es una sola arista, y cuando hay exactamente tres clases y cada una es una sola arista \citep{hopcroft1973}. Equivalentemente, las clases pueden repartirse en dos grupos con al menos dos aristas cada uno. Una gráfica biconexa sin pares de separación es \textbf{triconexa}.
+\end{definition}
+
+En el ejemplo anterior, los grupos $S_{1} \cup S_{3}$ y $S_{2}$ muestran que $\{2, 3\}$ es un par de separación.
+
+Si $\{a, b\}$ es un par de separación con grupos de aristas $E_{1}$ y $E_{2}$, \textbf{separar} $G$ en $\{a, b\}$ consiste en formar dos gráficas, una con las aristas de $E_{1}$ y otra con las de $E_{2}$, y agregar a cada una una nueva arista $ab$, llamada \textbf{arista virtual}, que recuerda el lado que se quitó. Las dos copias de la arista virtual llevan la misma etiqueta. Al separar repetidamente hasta que ya no sea posible, se obtienen las \textbf{componentes de separación}, que son de tres tipos (\hyperref[figura:triconexasEjemplo]{figura~\ref*{figura:triconexasEjemplo}}): enlaces triples (dos vértices con tres aristas paralelas), triángulos y gráficas triconexas.
+
+\begin{figure}[!htbp]
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{5cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}
+            \node (v0) at (1, 0) {};
+            \node (v1) at (-1, 0) {};
+            \node (v2) at (0.0, 1) {};
+            \draw (v0) -- (v1);
+            \draw (v0) -- (v2);
+            \draw (v2) -- (v1);
+            \end{tikzpicture}
+        \end{minipage}
+        \caption{Triángulo}
+        \label{figura:Triangulos}
+        \end{subfigure}
+        \begin{subfigure}[b]{0.3\textwidth}
+            \begin{minipage}{5cm}
+                \centering% El subgrafo está centrado
+                \begin{tikzpicture}
+                \node(v0) at (0,0) {};
+                \node(v1) at (1,0) {};
+                \draw (v0) to (v1);
+                \draw (v0) to[bend right] (v1);
+                \draw (v1) to[bend right] (v0);
+            \end{tikzpicture}
+        \end{minipage}
+        \caption{Enlace}
+        \label{figura:Enlaces}
+        \end{subfigure}
+        \begin{subfigure}[b]{0.3\textwidth}
+            \begin{minipage}{5cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}
+            \node (v0) at (1, 0.) {};
+            \node (v1) at (-1, 0) {};
+            \node (v2) at (0.0, -1) {};
+            \node (v3) at (0.0, 1) {};
+            \draw (v0) -- (v1);
+            \draw (v0) -- (v2);
+            \draw (v0) -- (v3);
+            \draw (v1) -- (v0);
+            \draw (v1) -- (v2);
+            \draw (v1) -- (v3);
+            \draw (v2) -- (v1);
+            \draw (v2) -- (v0);
+            \draw (v2) -- (v3);
+            \draw (v3) -- (v2);
+            \draw (v3) -- (v1);
+            \draw (v3) -- (v0);
+            \end{tikzpicture}
+            \end{minipage}
+            \caption{Triconexa}
+            \label{figura:Poligonos}
+            \end{subfigure}
+    \caption{Ejemplos de componentes triconexas.}
+    \label{figura:triconexasEjemplo}
+\end{figure}
+
+\begin{lemma}[{\citep{hopcroft1973}}]
+Si $G$ tiene $|E| \geq 3$ aristas, el número total de aristas en sus componentes de separación es a lo más $3|E| - 6$.
+\label{lema:3.1}
+\end{lemma}
+
+Las componentes de separación no son únicas, porque dependen del orden en que se separa. Para obtener una descomposición única se \textbf{mezclan} las componentes que comparten una arista virtual: los enlaces adyacentes se mezclan en enlaces con más aristas paralelas, y los triángulos adyacentes se mezclan en polígonos.
+
+\begin{lemma}[{\citep{mac-lane-1937,hopcroft1973}}]
+Las componentes que resultan de mezclar al máximo los enlaces y los polígonos, llamadas \textbf{componentes triconexas} de $G$, son únicas.
+\label{lema:3.2}
+\end{lemma}
+
+\paragraph{Árbol SPQR.} Si se toma un nodo por cada componente triconexa y se unen dos nodos cuando sus componentes comparten una arista virtual, se obtiene un árbol, el \textbf{árbol SPQR} de $G$ \citep{DiBattistaTamassia1996}. Sus nodos son de tipo S (polígono), P (enlace, del inglés \emph{parallel}) o R (componente triconexa, del inglés \emph{rigid}); por construcción, no hay dos nodos S ni dos nodos P adyacentes. El árbol SPQR describe todos los pares de separación de $G$ y se construye en tiempo lineal \citep{Gutwenger2000ALT}.
+
+\paragraph{Ejemplo.} La gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}} tiene, entre otros, los pares de separación $\{1, 4\}$, $\{4, 5\}$, $\{1, 8\}$ y $\{8, 12\}$. La \hyperref[figura:3.2]{figura~\ref*{figura:3.2}} muestra sus componentes de separación; las aristas virtuales aparecen en rojo con su etiqueta.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=10cm]{Figuras/plotgraph.png}
+\caption{Una gráfica biconexa $G$ con pares de separación $\{1, 4\}$, $\{4, 5\}$, $\{1, 8\}$ y $\{8, 12\}$.}
+\label{figura:3.1}
+\end{figure}
+
+\begin{figure}[!htbp]
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$10$},x=2.4209cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$11$},x=5.0cm,y=2.5701cm]{v1}
+            \Vertex[L=\hbox{$12$},x=0.0cm,y=2.4362cm]{v2}
+            \Vertex[L=\hbox{$8$},x=2.574cm,y=0.0cm]{v3}
+            \Vertex[L=\hbox{$9$},x=2.4254cm,y=2.4944cm]{v4}
+            %
+            \Edge[](v0)(v1)
+            \Edge[](v0)(v2)
+            \Edge[](v4)(v0)
+            \Edge[](v3)(v1)
+            \Edge[](v4)(v1)
+            \Edge[](v4)(v2)
+            \Edge[](v3)(v4)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$A$](v3)(v2)
+            %
+            \end{tikzpicture}
+        \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$12$},x=5.0cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$8$},x=0.0cm,y=0.0cm]{v1}
+            %
+            \Edge[](v1)(v0)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$A$, style={bend left}](v1)(v0)
+            \Edge[label=$B$, style={bend right}](v1)(v0)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$12$},x=5.0cm,y=2.1281cm]{v0}
+            \Vertex[L=\hbox{$1$},x=0.0cm,y=0.0cm]{v1}
+            \Vertex[L=\hbox{$8$},x=0.51cm,y=5.0cm]{v2}
+            %
+            \Edge[](v1)(v0)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$C$](v1)(v2)
+            \Edge[label=$B$](v2)(v0)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$1$},x=0.0cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$8$},x=5.0cm,y=0.0cm]{v1}
+            %
+            \Edge[](v0)(v1)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$C$, style={bend left}](v1)(v0)
+            \Edge[label=$D$, style={bend right}](v1)(v0)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$1$},x=0.0cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$5$},x=1.4425cm,y=0.0cm]{v1}
+            \Vertex[L=\hbox{$8$},x=5.0cm,y=3.8666cm]{v2}
+            %
+            \Edge[](v1)(v2)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$E$](v0)(v1)
+            \Edge[label=$D$](v0)(v2)
+            
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$4$},x=2.2676cm,y=0.0cm]{v0}
+            \Vertex[L=\hbox{$5$},x=0.0cm,y=2.8922cm]{v1}
+            \Vertex[L=\hbox{$6$},x=2.7386cm,y=5.0cm]{v2}
+            \Vertex[L=\hbox{$7$},x=5.0cm,y=2.1171cm]{v3}
+            %
+            \Edge[](v0)(v2)
+            \Edge[](v0)(v3)
+            \Edge[](v1)(v2)
+            \Edge[](v1)(v3)
+            \Edge[](v2)(v3)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$F$](v0)(v1)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$4$},x=0.0cm,y=0.0cm]{v0}
+            \Vertex[L=\hbox{$5$},x=5.0cm,y=5.0cm]{v1}
+            %
+            \Edge[](v0)(v1)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$F$, style={bend left}](v0)(v1)
+            \Edge[label=$G$, style={bend right}](v0)(v1)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$1$},x=0.0cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$4$},x=2.0511cm,y=0.0cm]{v1}
+            \Vertex[L=\hbox{$5$},x=5.0cm,y=4.3924cm]{v2}
+            %
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$H$](v0)(v1)
+            \Edge[label=$E$](v0)(v2)
+            \Edge[label=$G$](v1)(v2)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$1$},x=5.0cm,y=5.0cm]{v0}
+            \Vertex[L=\hbox{$4$},x=0.0cm,y=0.0cm]{v1}
+            %
+            \Edge[](v0)(v1)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$I$, style={bend left}](v0)(v1)
+            \Edge[label=$H$, style={bend right}](v0)(v1)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.5\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$1$},x=5.0cm,y=0.202cm]{v0}
+            \Vertex[L=\hbox{$3$},x=0.0cm,y=0.0cm]{v1}
+            \Vertex[L=\hbox{$4$},x=2.3629cm,y=5.0cm]{v2}
+            %
+            \Edge[](v1)(v2)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$J$](v0)(v1)
+            \Edge[label=$I$](v0)(v2)
+            
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.5\textwidth}
+       \begin{minipage}{7cm}
+            \centering% El subgrafo está centrado
+            \begin{tikzpicture}[scale=.4]
+            \GraphInit[vstyle=Normal]
+            %
+            \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+            \Vertex[L=\hbox{$13$},x=0.0cm,y=1.6413cm]{v0}
+            \Vertex[L=\hbox{$1$},x=5.0cm,y=3.3643cm]{v1}
+            \Vertex[L=\hbox{$2$},x=3.4414cm,y=0.0cm]{v2}
+            \Vertex[L=\hbox{$3$},x=1.556cm,y=5.0cm]{v3}
+            %
+            \Edge[](v1)(v0)
+            \Edge[](v2)(v0)
+            \Edge[](v3)(v0)
+            \Edge[](v1)(v2)
+            \Edge[](v2)(v3)
+            \tikzstyle{EdgeStyle}=[color=red]
+            \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+            \Edge[label=$J$](v1)(v3)
+            %
+            \end{tikzpicture}
+       \end{minipage}
+      \end{subfigure}
+\caption{Componentes de separación de $G$. Las componentes triconexas se obtienen al mezclar los triángulos $(1, 4, 5)$ y $(1, 5, 8)$.}
+\label{figura:3.2}
+\end{figure}
+
+\section{Búsqueda en profundidad y valores lowpt}
+
+Una \textbf{búsqueda en profundidad} recorre la gráfica avanzando siempre que puede a un vértice no visitado y regresando cuando ya no hay vecinos nuevos. Numera los vértices en el orden en que los visita y orienta cada arista: las que llevan a un vértice nuevo son \textbf{arcos} del árbol de recorrido ($v \rightarrow w$) y las demás son \textbf{frondas} ($v \hookrightarrow w$), que siempre van de un vértice a uno de sus ancestros \citep{4569669}. El \hyperref[alg:busqueda en profundidad]{algoritmo~\ref*{alg:busqueda en profundidad}} es la versión de Hopcroft y Tarjan; la variable FLAG sirve para no confundir con una fronda el regreso por una arista del árbol cuando hay aristas múltiples.
+
+\begin{algorithm}[!ht]
+\DontPrintSemicolon
+\tcp{a: declaración vacía}\;
+\For{cada $w$ in $A\left(v\right)$}{
+ 	\If{$NUMBER(w)$ = 0}{
+ 		marcamos $(v, w)$ como arco del árbol\;
+ 		$DFS(w, v)$\;
+ 		\tcp{b: declaración vacía}\;
+ 	}
+ 	\ElseIf{($NUMBER(w) < NUMBER(v))$ y (($w \neq u$) o $\neg FLAG(v)$)}{
+        marcamos $(v, w)$ como arista de retroceso\;
+        \tcp{b: declaración vacía}\;
+ 	}
+ 	\If{w=u}{
+        $FLAG(v) = false$\:
+ 	}
+}
+\DontPrintSemicolon
+$n=0$\;
+\For{$i=1$ to $V$:}{
+    $NUMBER(i) = 0$\;
+    $FLAG(i) = True$\;
+    }
+$DFS(1, 0)$\;
+\caption{DFS($v, u$)}\label{alg:busqueda en profundidad}
+\end{algorithm}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=6cm]{Figuras/G2.png}
+\caption{Árbol de recorrido generado por la búsqueda en profundidad de la gráfica de la figura \ref{figura:3.1}.}
+\label{figura:3.3}
+\end{figure}
+
+Identificando cada vértice con su número de recorrido, se definen
+\begin{equation*}
+\mathrm{lowpt1}(v) = \min\big(\{v\} \cup \{w : v \overset{\ast}{\rightarrow} u \hookrightarrow w\}\big),
+\end{equation*}
+el vértice más bajo al que se llega desde $v$ bajando por el árbol y subiendo por una fronda, y $\mathrm{lowpt2}(v)$, el segundo más bajo en ese mismo conjunto (o $v$ si no hay otro). Ambos se calculan durante la misma búsqueda, porque los de $v$ dependen solo de los de sus hijos y de las frondas que salen de $v$. Para la gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}} se obtiene la \hyperref[tab:lowpt-HT]{tabla~\ref*{tab:lowpt-HT}}; en este ejemplo los números de recorrido coinciden con las etiquetas.
+
+\begin{table}[H]
+\begin{center}
+
+\begin{tabular}{lll}
+\toprule
+vértice & lowpt1 & lowpt2 \\
+\midrule
+      1 &      1 &      1 \\
+      2 &      1 &      2 \\
+      3 &      1 &      2 \\
+      4 &      1 &      4 \\
+      5 &      1 &      4 \\
+      6 &      4 &      5 \\
+      7 &      4 &      5 \\
+      8 &      1 &      8 \\
+      9 &      1 &      8 \\
+     10 &      1 &      8 \\
+     11 &      8 &      9 \\
+     12 &      1 &      8 \\
+     13 &      1 &      2 \\
+\bottomrule
+\end{tabular}
+
+\end{center}
+\caption{Valores lowpt de la gráfica de la figura \ref{figura:3.1}.}
+\label{tab:lowpt-HT}
+\end{table}
+
+\section{Cómo se encuentran los pares de separación}
+
+La idea del algoritmo viene de las pruebas de planaridad de Auslander, Parter y Goldstein \citep{auslander-1961,goldstein1963efficient}: si se elige un ciclo $c$ de $G$ y se quitan sus aristas, lo que queda se divide en \emph{segmentos}, y todo par de separación está o bien dentro de un segmento, o bien sobre el ciclo. En el segundo caso hay dos posibilidades: algún segmento toca al ciclo solo en $a$ y $b$ (par de \textbf{tipo 1}), o ningún segmento une los dos arcos del ciclo determinados por $a$ y $b$ (par de \textbf{tipo 2}) \citep[Lema 6]{hopcroft1973}. Aplicando esta idea recursivamente a los segmentos se encuentran todos los pares.
+
+Para hacerlo en tiempo lineal, Hopcroft y Tarjan ordenan las listas de adyacencia con la función
+\begin{equation*}
+\phi(e) =
+\begin{cases}
+3\,\mathrm{lowpt1}(w) & \text{si } e = v \rightarrow w \text{ y } \mathrm{lowpt2}(w) < v,\\
+3\,w + 1 & \text{si } e = v \hookrightarrow w,\\
+3\,\mathrm{lowpt1}(w) + 2 & \text{si } e = v \rightarrow w \text{ y } \mathrm{lowpt2}(w) \geq v,
+\end{cases}
+\end{equation*}
+y hacen una segunda búsqueda que parte las aristas en caminos disjuntos; cada camino, cerrado con el camino del árbol que regresa a su origen, es el ciclo que la idea anterior necesita. Para la gráfica de la \hyperref[figura:3.1]{figura~\ref*{figura:3.1}}, el orden $\phi$ de las listas de adyacencia es
+\begin{center}
+\begin{tabular}{llll}
+$1$: $[2]$ & $2$: $[3]$ & $3$: $[13, 4]$ & $4$: $[1, 5]$ \\
+$5$: $[8, 6]$ & $6$: $[7, 4]$ & $7$: $[4, 5]$ & $8$: $[1, 9]$ \\
+$9$: $[10]$ & $10$: $[12, 11]$ & $11$: $[8, 9]$ & $12$: $[1, 8, 9]$ \\
+$13$: $[1, 2]$ &  &  &  \\
+\end{tabular}
+\end{center}
+y los caminos generados son
+\begin{center}
+\begin{tabular}[t]{ll}
+1: $1 \rightarrow 2 \rightarrow 3 \rightarrow 13 \hookrightarrow 1$ & 2: $13 \hookrightarrow 2$ \\
+3: $3 \rightarrow 4 \hookrightarrow 1$ & 4: $4 \rightarrow 5 \rightarrow 8 \hookrightarrow 1$\\
+5: $8 \rightarrow 9 \rightarrow 10 \rightarrow 12 \hookrightarrow 1$ & 6: $12 \hookrightarrow 8$\\
+7: $12 \hookrightarrow 9$ & 8: $10 \rightarrow 11 \hookrightarrow 8$\\
+9: $11 \hookrightarrow 9$ & 10: $5 \rightarrow 6 \rightarrow 7 \hookrightarrow 4$\\
+11: $7 \hookrightarrow 5$ & 12: $6 \hookrightarrow 4$
+\end{tabular}\\
+\end{center}
+
+Con los vértices renumerados según el orden de esta segunda búsqueda, los pares de separación se reconocen con condiciones locales sobre lowpt1, lowpt2, el número de descendientes y el primer vértice de cada lista de adyacencia \citep[Lema 13]{hopcroft1973}. En el ejemplo, $\{1, 4\}$, $\{1, 5\}$, $\{1, 8\}$ y $\{4, 5\}$ son pares de tipo 1 y $\{8, 12\}$ es de tipo 2. La gráfica tiene además los pares $\{1, 3\}$, que separa a $\{2, 13\}$ del resto, y $\{4, 8\}$, que no aparece por separado porque es un par de vértices no consecutivos del polígono $1$-$4$-$5$-$8$ que se forma al mezclar los triángulos $(1, 4, 5)$ y $(1, 5, 8)$; en total, los pares de separación son siete.
+
+\section{Construcción de las componentes y complejidad}
+
+Durante la búsqueda de caminos se mantienen dos pilas: una de aristas, de la que se extrae una componente cada vez que se detecta un par de separación, y otra de ternas $(h, a, b)$ con los candidatos a pares de tipo 2, donde $h$ es el vértice más alto de la posible componente. Cada componente extraída se cierra con una arista virtual que se devuelve a la pila. Al final se mezclan los enlaces y los polígonos adyacentes, lo que produce las componentes triconexas de la \hyperref[figura:3.6]{figura~\ref*{figura:3.6}}. La descripción completa, con las correcciones necesarias, está en \citep{Gutwenger2000ALT}.
+
+
+
+\begin{theorem}[{\citep{hopcroft1973,Gutwenger2000ALT}}]
+Las componentes triconexas y el árbol SPQR de una gráfica biconexa con $V$ vértices y $E$ aristas se calculan en tiempo $O(V + E)$.
+\label{lema:3.15}
+\end{theorem}
+
+La cota se debe a que cada búsqueda es lineal y, por el \hyperref[lema:3.1]{lema~\ref*{lema:3.1}}, el número total de aristas en todas las componentes es $O(E)$.
+
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$10$},x=5.0cm,y=2.2221cm]{v0}
+        \Vertex[L=\hbox{$11$},x=1.757cm,y=0.0cm]{v1}
+        \Vertex[L=\hbox{$12$},x=2.869cm,y=5.0cm]{v2}
+        \Vertex[L=\hbox{$8$},x=0.0cm,y=3.0519cm]{v3}
+        \Vertex[L=\hbox{$9$},x=2.5067cm,y=2.5599cm]{v4}
+        %
+        \Edge[](v0)(v2)
+        \Edge[](v4)(v0)
+        \Edge[](v3)(v1)
+        \Edge[](v4)(v1)
+        \Edge[](v3)(v2)
+        \Edge[](v4)(v2)
+        \Edge[](v3)(v4)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$A$](v0)(v1)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$12$},x=5.0cm,y=5.0cm]{v0}
+        \Vertex[L=\hbox{$8$},x=0.0cm,y=0.0cm]{v1}
+        %
+        \Edge[](v1)(v0)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$A$,style={bend left}](v1)(v0)
+        \Edge[label=$B$,style={bend right}](v1)(v0)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$12$},x=1.3848cm,y=0.0cm]{v0}
+        \Vertex[L=\hbox{$1$},x=5.0cm,y=3.6303cm]{v1}
+        \Vertex[L=\hbox{$8$},x=0.0cm,y=5.0cm]{v2}
+        %
+        \Edge[](v1)(v0)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$B$](v2)(v0)
+        \Edge[label=$C$](v1)(v2)
+        %
+        \end{tikzpicture}
+      \end{minipage}
+      \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$1$},x=5.0cm,y=0.0cm]{v0}
+        \Vertex[L=\hbox{$8$},x=0.0cm,y=5.0cm]{v1}
+        %
+        \Edge[](v1)(v0)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$D$,style={bend left}](v1)(v0)
+        \Edge[label=$C$,style={bend right}](v1)(v0)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-1}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$1$},x=0.2007cm,y=5.0cm]{v0}
+        \Vertex[L=\hbox{$4$},x=0.0cm,y=0.8289cm]{v1}
+        \Vertex[L=\hbox{$5$},x=4.8222cm,y=0.0cm]{v2}
+        \Vertex[L=\hbox{$8$},x=5.0cm,y=4.2545cm]{v3}
+        %
+        \Edge[](v2)(v3)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$H$](v0)(v1)
+        \Edge[label=$D$](v0)(v3)
+        \Edge[label=$G$](v1)(v2)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-2}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$4$},x=1.7504cm,y=0.0cm]{v0}
+        \Vertex[L=\hbox{$5$},x=0.0cm,y=3.1911cm]{v1}
+        \Vertex[L=\hbox{$6$},x=5.0cm,y=1.862cm]{v2}
+        \Vertex[L=\hbox{$7$},x=3.1144cm,y=5.0cm]{v3}
+        %
+        \Edge[](v0)(v1)
+        \Edge[](v0)(v2)
+        \Edge[](v0)(v3)
+        \Edge[](v1)(v2)
+        \Edge[](v1)(v3)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$F$](v2)(v3)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-3}
+      \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$4$},x=5.0cm,y=0.0cm]{v0}
+        \Vertex[L=\hbox{$5$},x=0.0cm,y=5.0cm]{v1}
+        %
+        \Edge[](v1)(v0)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$F$,style={bend left}](v1)(v0)
+        \Edge[label=$G$,style={bend right}](v1)(v0)
+        %
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-4}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$1$},x=5.0cm,y=5.0cm]{v0}
+        \Vertex[L=\hbox{$4$},x=0.0cm,y=0.0cm]{v1}
+        %
+        \Edge[](v1)(v0)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$H$,style={bend left}](v1)(v0)
+        \Edge[label=$I$,style={bend right}](v1)(v0)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-5}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$1$},x=0.0cm,y=1.2008cm]{v0}
+        \Vertex[L=\hbox{$3$},x=3.4427cm,y=5.0cm]{v1}
+        \Vertex[L=\hbox{$4$},x=5.0cm,y=0.0cm]{v2}
+        %
+        \Edge[](v1)(v2)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$J$](v1)(v0)
+        \Edge[label=$I$](v2)(v0)
+        %
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{}
+        \label{fig:kap3-6}
+      \end{subfigure}
+      \begin{center}
+      \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=.4]
+        \GraphInit[vstyle=Normal]
+        %
+        \tikzset{VertexStyle/.append style={minimum size=1pt, inner sep=1pt}}
+        \Vertex[L=\hbox{$13$},x=0.8149cm,y=5.0cm]{v0}
+        \Vertex[L=\hbox{$1$},x=4.2027cm,y=0.0cm]{v1}
+        \Vertex[L=\hbox{$2$},x=5.0cm,y=4.2847cm]{v2}
+        \Vertex[L=\hbox{$3$},x=0.0cm,y=0.7423cm]{v3}
+        %
+        \Edge[](v1)(v0)
+        \Edge[](v2)(v0)
+        \Edge[](v3)(v0)
+        \Edge[](v1)(v2)
+        \Edge[](v2)(v3)
+        \tikzstyle{EdgeStyle}=[color=red]
+        \tikzset{LabelStyle/.style = {fill=white, scale=.6}}
+        \Edge[label=$J$](v3)(v1)
+        %
+        \end{tikzpicture}
+        \end{subfigure}
+        \end{center}
+     \caption{Componentes triconexas finales de la gráfica de la figura \ref{figura:3.1}.}
+    \label{figura:3.6}
+\end{figure}
