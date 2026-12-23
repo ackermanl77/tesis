@@ -1,0 +1,7 @@
+n=6: 4316 representantes, 0 discrepancias con el oráculo, 0 respuestas que cambian al conmutar y permutar, 2 s
+  oráculo A            clasificador rechazo      11
+  oráculo D            clasificador espejo       12
+  oráculo D            clasificador espejo degenerado 4
+  oráculo D            clasificador poligono     13
+  oráculo E            clasificador rechazo      32
+  oráculo no positiva  clasificador rechazo      4244

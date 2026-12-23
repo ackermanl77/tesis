@@ -1,0 +1,880 @@
+\subsection{Inflaciones y \texorpdfstring{$\DynA$}{A}-bloques}\label{cap:antecedentes}
+\paragraph{}
+Esta subsección está dedicada a presentar los resultados principales de \citep{alma991031505829703276} y \citep{Barot1999ACO} que permiten caracterizar a las formas de tipo $\DynA_{n}$. Esta caracterización es la base de la del tipo $\DynD_{n}$ \citep{Barot2001,AbarcaRivera2016}, que se usa en la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} y en el \hyperref[cap:algoritmo]{capítulo~\ref*{cap:algoritmo}}.
+\subsubsection{El método de las inflaciones}\label{sec:2.1}
+\paragraph{}
+La demostración del \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}} aparece en \citep{alma991031505829703276} y hace uso implícito de un algoritmo que describiremos aquí.\\
+\newline
+La idea intuitiva es pasar, mediante cambios de variable enteros, de la forma unitaria conexa $q$ a la forma unitaria $q'$, donde $\textbf{B}_{q'}$ no contiene aristas punteadas. Si $q$ es definida positiva, entonces, por el \hyperref[lema:1.3]{lema~\ref*{lema:1.3}}, $q'$ también es definida positiva; luego, como $q'$ solamente contiene aristas sólidas, por el \hyperref[lema:1.7]{lema~\ref*{lema:1.7}} se sigue que cada una de sus componentes conexas debe ser una gráfica de Dynkin (\hyperref[figura:1.2]{figura~\ref*{figura:1.2}}). El procedimiento para encontrar dicha forma cuadrática $q'$ es el \textit{método de las inflaciones} y es el tema de esta sección.\\
+\newline
+\textbf{Inflaciones y deflaciones}\\
+Sea $E_{sr}^{d} = I + d\,\mathbf{e}_{s}\mathbf{e}_{r}^{T}$ (la identidad con una $d$ en la posición $(s, r)$), donde $I$ representa la matriz identidad de tamaño $n \times n$ con columnas $e_{1}, e_{2}, \ldots, e_{n}$. La matriz elemental cuya transformación lineal es
+\begin{equation*}
+    T_{sr}^{d}\left(A\right) = E_{sr}^{d}A
+\end{equation*}
+equivale a sumar $d$ veces el renglón $r$ de $A$ al renglón $s$ de $A$. Dado que la matriz inversa de $E_{sr}^{d}$ es $E_{sr}^{-d}$, notamos que $E_{sr}^{d}$ es $\mathbb{Z}$-invertible si y solamente si $d$ es un número entero.
+\paragraph{}
+Consideremos el cambio de variable entero $\mathbf{y} = E_{sr}^{d}\mathbf{x}$, entonces
+\begin{equation*}
+    \begin{bmatrix}
+    y_{1}\\
+    \vdots\\
+    y_{s}\\
+    \vdots\\
+    y_{n}
+    \end{bmatrix} = E_{sr}^{d}\begin{bmatrix}
+    x_{1}\\
+    \vdots\\
+    x_{s}\\
+    \vdots\\
+    x_{n}
+    \end{bmatrix} = \begin{bmatrix}
+     x_{1}\\
+    \vdots\\
+    x_{s} + dx_{r}\\
+    \vdots\\
+    x_{n}
+    \end{bmatrix}
+\end{equation*}
+
+y por tanto podemos concluir que $T_{sr}^{d}$ como cambio de variable tiene el mismo efecto que sustituir $x_{s}$ por $x_{s} + dx_{r}$.\\ \textquestiondown Qué efecto tiene $T_{sr}^{d}$ sobre una forma unitaria $q$? Supongamos que $q$ tiene matriz asociada $A = \left[a_{ij}\right]$ y sea
+\begin{equation*}
+    q'(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}\left(E_{sr}^{d}\right)^{T} A E_{sr}^{d}\,\mathbf{x}
+\end{equation*}
+Dado que $E_{sr}^{d}$ es la matriz identidad salvo por la $d$ en la posición $(s, r)$, entonces $\left(E_{sr}^{d}\right)^{T} = E_{rs}^{d}$. Por lo tanto, multiplicar por $\left(E_{sr}^{d}\right)^{T}$ a la izquierda tiene el efecto de sumar $d$ veces el renglón $s$ al renglón $r$. Por otra parte, $E_{sr}^{d}$ multiplicado por la derecha tiene el efecto de sumar $d$ veces la columna $s$ a la columna $r$; por lo tanto, solo cambian el renglón y la columna $r$, y la matriz $C = \left(E_{sr}^{d}\right)^{T} A E_{sr}^{d}$ está dada por
+\begin{equation}
+c_{ij} = \left \{ 
+    \begin{matrix} 
+    a_{ij} & \mbox{si } i \neq r \mbox{ y } j \neq r\\
+    a_{rj} + da_{sj} & \mbox{si } i = r \mbox{ pero } j \neq r\\ 
+    a_{ir} + da_{is} & \mbox{si } j = r \mbox{ pero } i \neq r\\
+    d^{2}a_{ss} + d(a_{sr} + a_{rs}) + a_{rr} & \mbox{si } i = r \mbox{ y } j = r
+    \end{matrix}\right.
+    \label{ecuacion:2.1}
+\end{equation}
+$E_{sr}^{d}$ define un cambio de variable entero, por lo que $C$ es la matriz asociada a alguna forma cuadrática entera, aunque no necesariamente unitaria. Como $c_{rr}$ es la única entrada diagonal que cambia, $q'(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}C\mathbf{x}$ es una forma unitaria si y solo si $c_{rr} = 2$, o lo que es lo mismo (con $a_{rr} = a_{ss} = 2$ y $a_{rs} = a_{sr}$):
+\begin{equation*}
+    2d^{2} + 2da_{rs} + 2 = 2.
+\end{equation*}
+\paragraph{}
+Esta ecuación tiene dos soluciones: $d = 0$, lo que implica que $E_{sr}^{0}$ es la identidad o que $d = -a_{rs}$. Estas soluciones se resumen en el siguiente lema:
+\begin{lemma}
+Si $q$ es una forma unitaria y $d \neq 0$, entonces $q \circ T_{sr}^{d}$ es una forma unitaria si y solo si $q_{rs} = q_{sr} = -d$.
+\label{lema:2.1}
+\end{lemma}
+\begin{corollary}
+Si $q$ es una forma unitaria simple, entonces $q \circ T_{sr}^{d}$ es una forma unitaria para un $d \neq 0$ en cualquiera de estos dos casos y solamente estos dos:
+\label{corolario:2.2}
+\end{corollary}
+\begin{enumerate}
+    \item $d = 1$ y $\textbf{B}_{q}$ contiene una arista sólida entre los vértices $x_{r}$ y $x_{s}$.
+    \item $d = -1$ y $\textbf{B}_{q}$ contiene a una arista punteada entre los vértices $x_{r}$ y $x_{s}$.
+\end{enumerate}
+\paragraph{}
+\ul{Observación}: si $q$ es una forma unitaria, entonces $q' = q \circ T_{rs}^{-q_{rs}}$ es una forma unitaria
+\paragraph{}
+Con base en el corolario y la observación anterior, se justifica que definamos la transformación de \textbf{inflación} como
+\begin{equation*}
+    T_{sr}^{-} = T_{sr}^{-1}
+\end{equation*}
+y la transformación de la \textbf{deflación} como
+\begin{equation*}
+    T_{sr}^{+} = T_{sr}^{1}
+\end{equation*}
+
+\paragraph{}
+El corolario anterior dice que la inflación $T_{rs}^{-}$ se puede aplicar solamente cuando $\textbf{B}_{q}$ contiene a la arista punteada $x_{s} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{r}$ mientras que $T_{rs}^{+}$ solamente cuando $\textbf{B}_{q}$ contiene a la arista sólida $x_{s}  \rule[1mm]{5mm}{0.1mm} x_{r}$. A partir de la ecuación (\ref{ecuacion:2.1}), y del hecho de que la matriz es simétrica, podemos interpretar las inflaciones y deflaciones como un algoritmo de reconexión sobre la gráfica $\textbf{B}_{q}$ (bajo las condiciones del corolario anterior) que consiste en cuatro pasos:
+\begin{enumerate}
+    \item \textit{Duplicar}: se copia cada arista que une a $x_{s}$ con un vértice $x_{j} \neq x_{r}$.
+    \item \textit{Invertir}: la arista entre $x_{r}$ y $x_{s}$ cambia de estilo: en una inflación $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{s}$ se reemplaza por $x_{r} \rule[1mm]{5mm}{0.1mm} x_{s}$, y en una deflación $x_{r} \rule[1mm]{5mm}{0.1mm} x_{s}$ se reemplaza por $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{s}$. En una inflación, además, cada copia del paso anterior cambia de estilo; en una deflación las copias conservan su estilo.
+    \item \textit{Arrastrar}: cada copia de una arista $x_{s}x_{j}$ se desconecta de $x_{s}$ y se reconecta en $x_{r}$, de modo que queda una arista $x_{r}x_{j}$.
+    \item \textit{Simplificar}: si entre $x_{r}$ y algún $x_{j}$ quedan dos aristas de estilos opuestos, se borran ambas.
+\end{enumerate}
+\paragraph{}
+Por ejemplo, consideremos la forma cuadrática $q$ de la ecuación (\ref{ecuacion:1.5}) y ordenemos a las variables como $(x_{1},x_{2},x_{3},x_{4})$. Entonces para aplicar $T_{2,3}^{-}$ podemos calcular $\left(E_{2,3}^{-1}\right)^{T}~A~E_{2,3}^{-1}$ donde $A$ es la matriz asociada a $q$.\\
+\begin{equation*}
+    \begin{bmatrix}
+    1 &  0  & 0 & 0\\
+    0 &  1  & 0 & 0\\
+    0 & -1  & 1 & 0\\
+    0 &  0  & 0 & 1\\
+    \end{bmatrix} \begin{bmatrix}
+     2 & -1 &   0 &   0\\
+    -1 &  2 &   1 &  -1\\
+     0 &  1 &   2 &  -1\\
+     0 & -1 & -1 &    2\\
+    \end{bmatrix} \begin{bmatrix}
+    1 &  0  &    0 & 0\\
+    0 &  1  &  -1  & 0\\
+    0 &  0  &   1  & 0\\
+    0 &  0  &   0  & 1\\
+    \end{bmatrix} = 
+    \begin{bmatrix}
+     2 & -1 &  1 &    0\\
+    -1 &  2 & -1 &  -1\\
+     1 & -1 &  2 &    0\\
+     0 & -1 &  0 &   2\\
+    \end{bmatrix}
+\end{equation*}
+La matriz resultante nos describe la misma forma cuadrática que se hubiera obtenido reemplazando $y \rightarrow y - z $; en efecto:
+\begin{equation*}
+x_{1}^{2} + (x_{2} - x_{3})^{2} + x_{3}^{2} + x_{4}^{2} - x_{1}(x_{2} - x_{3}) + (x_{2} - x_{3})x_{3}  - (x_{2} - x_{3})x_{4} - x_{3}x_{4} = x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + x_{4}^{2} - x_{1}x_{2} + x_{1}x_{3} - x_{2}x_{3} - x_{2}x_{4}
+\end{equation*}
+También se puede hacer el cambio de variable de manera gráfica, como se ilustra en la \hyperref[figura:2.1]{figura~\ref*{figura:2.1}}.
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.3\textwidth}
+       \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+	    \node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	    \node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	    \node (v3) at (0.0, 0.9512105498862511) {$3$};
+	    \node (v4) at (0.26505088954607003, 0.0) {$4$};
+	    \draw (v1) -- (v2);
+	    \draw[dotted] (v2) -- (v3);
+	    \draw (v2) -- (v4);
+	    \draw (v3) -- (v4);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{Original}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+	\node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	\node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	\node (v3) at (0.0, 0.9512105498862511) {$3$};
+	\node (v4) at (0.26505088954607003, 0.0) {$4$};
+	 \draw[dotted] (v2) -- (v3);
+	 \draw[double, double distance = 0.5ex] (v1) -- (v2);
+	 \draw[double, double distance = 0.5ex] (v2) -- (v4);
+	 \draw (v3) -- (v4);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{Duplicar}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+	\node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	\node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	\node (v3) at (0.0, 0.9512105498862511) {$3$};
+	\node (v4) at (0.26505088954607003, 0.0) {$4$};
+	 \draw[dotted] (1.7914399682732804, 0.9921104441137079) to (1.1905576274421105, 0.8146057713195639);
+	\draw (1.7914399682732804, 0.8921104441137079) to (1.1905576274421105, 0.7146057713195639);
+	 \draw[dotted] (0.44505088954607003, 0.2) to (0.7705576274421105, 0.6146057713195639);
+	\draw (0.48505088954607003, 0.0) to (0.8705576274421105, 0.5146057713195639);
+	 \draw (v2) -- (v3);
+	 \draw (v3) -- (v4);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{Invertir}
+     \end{subfigure}
+     \vfill
+     \begin{subfigure}[b]{0.5\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+	\node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	\node (v2) at (1.1905576274421105, 0.5146057713195639) {$2$};
+	\node (v3) at (0.0, 0.9512105498862511) {$3$};
+	\node (v4) at (0.26505088954607003, 0.0) {$4$};
+	 \draw (v1) -- (v2);
+	 \draw[dotted] (v1) -- (v3);
+	 \draw (v2) -- (v3);
+	 \draw (v2) -- (v4);
+	 \draw (0.0, 0.7512105498862511) to (0.16505088954607003, 0.2);
+	 \draw[dotted] (0.1, 0.7512105498862511) to (0.26505088954607003, 0.2);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{Arrastrar}
+     \end{subfigure}
+      \begin{subfigure}[b]{0.5\textwidth}
+         \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+	\node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	\node (v2) at (1.1905576274421105, 0.5146057713195639) {$2$};
+	\node (v3) at (0.0, 0.9512105498862511) {$3$};
+	\node (v4) at (0.26505088954607003, 0.0) {$4$};
+	 \draw (v1) -- (v2);
+	 \draw (v2) -- (v3);
+	 \draw[dotted] (v1) -- (v3);
+	 \draw (v2) -- (v4);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{Simplificar}
+     \end{subfigure}
+     \caption{Ejemplo de una inflación.}
+    \label{figura:2.1}
+\end{figure}
+
+\textbf{Descripción y justificación}
+\paragraph{}
+Para la demostración del \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}} es necesario mostrar que si $q$ es una forma unitaria definida positiva, entonces este algoritmo termina. Esto lo podemos resumir de la siguiente manera.\\
+\begin{itemize}
+	\item Decimos que $\mathbf{x} \in \mathrm{Z}^{n}$ es una \textbf{raíz} de la forma unitaria $q$ si $q(\mathbf{x}) = 1$.
+	\item Primero mostramos que toda forma cuadrática definida positiva se puede poner en la forma
+	\begin{eqnarray*}
+		q({\mathbf{x}}) &  =  & \lambda_{1}y_{1}^{2} + \lambda_{2}y_{2}^{2} + \cdots + \lambda_{n}y_{n}^{2} \\
+		y_{i} &  =  & x_{i}+ \sum_{j=i+1}^{n}\rho_{ij}x_{j}
+	\end{eqnarray*}
+	\item Vamos a suponer que $q$ es una forma unitaria positiva, y usando la expresión anterior mostraremos que $q$ tiene una cantidad finita de raíces. Más específicamente mostraremos que cada $x_{i}$ está acotada en el intervalo $\left[-\sigma_{i}, \sigma_{i}\right]$ para alguna constante $\sigma_{i}$.
+	\item Encontraremos cierto subconjunto de raíces que crece con cada iteración del \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}. Como el conjunto de raíces es finito, la cantidad de iteraciones también.
+\end{itemize}
+Sea $|\mathcal{R}^{+}(q)|$ el número de raíces positivas de la forma cuadrática $q$. De acuerdo con el teorema 2.7 de \citep{10.3233/FI-2018-1653}, la siguiente tabla muestra el número de raíces positivas asociado a cada forma de Dynkin que nos interesa.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+	Diagrama de Dynkin & $\DynA_{n}$ & $\DynD_{n}$ & $\DynE_{6}$ & $\DynE_{7}$ & $\DynE_{8}$ \\ \hline
+	$|\mathcal{R}^{+}(q)|$ & $\frac{n}{2}$ ($n + 1$) & $n$($n-1$) & $36$ & $63$ & $120$ \\ 
+\end{tabular}
+\end{center}
+\paragraph{}
+El método que aparece en \citep{alma991031505829703276} consiste en aplicar sucesivamente inflaciones como se indica en el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} tanto como sea posible, es decir, hasta que no haya más aristas punteadas.
+\begin{algorithm}[!ht]
+\DontPrintSemicolon
+  $m =$ número de vértices de $\textbf{B}_{q}$\\
+  $t =$ máximo($\frac{m}{2}$ ($m + 1$), $m$($m-1$), $36$, $63$, $120$)\\
+  $k = 0$\\
+  \While{exista una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{s}$ con $r \le s$ en $\textbf{B}_{q}$ y $k < t$:}
+   {
+   		$q = q \circ T_{rs}^{-}$\;
+   		\If{para algún coeficiente $q_{ij}$ se tiene $\left|q_{ij}\right| \ge 2:$}{
+   			\Return no es positiva\;
+   		}
+   		$k = k + 1$
+   		
+   }
+   \For{cada componente conexa $\mathcal{C}$ de $\textbf{B}_{q}$}{
+   	$n =$ número de vértices que contiene $\mathcal{C}$\;
+   	\If{$\mathcal{C}$ no es isomorfa a $\DynA_{n}, \DynD_{n}, \DynE_{6}, \DynE_{7}, \DynE_{8}$}{
+   		\Return no es positiva\;
+   	}
+   }
+ \Return es positiva y es de tipo Dynkin $\textbf{B}_{q}$
+\caption{Inflaciones(q)}\label{alg:algoritmoInflaciones}
+\end{algorithm}
+
+Veamos cómo funciona este algoritmo sobre la forma cuadrática de la ecuación (\ref{ecuacion:1.5}).
+\begin{enumerate}
+\item Comenzamos con la forma unitaria
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+	    \node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	    \node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	    \node (v3) at (0.0, 0.9512105498862511) {$3$};
+	    \node (v4) at (0.26505088954607003, 0.0) {$4$};
+	    \draw (v1) -- (v2);
+	    \draw[dotted] (v2) -- (v3);
+	    \draw (v2) -- (v4);
+	    \draw (v3) -- (v4);
+\end{tikzpicture}
+\end{center}
+$x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + x_{4}^{2} - x_{1}x_{2} + x_{2}x_{3} - x_{2}x_{4} - x_{3}x_{4}$
+\item Tenemos a la arista  $x_{2} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{3}$ y aplicamos $T_{23}^{-}$ para obtener
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+	    \node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	    \node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	    \node (v3) at (0.0, 0.9512105498862511) {$3$};
+	    \node (v4) at (0.26505088954607003, 0.0) {$4$};
+	    \draw (v1) -- (v2);
+	    \draw[dotted] (v1) -- (v3);
+	    \draw (v2) -- (v4);
+	    \draw (v3) -- (v2);
+\end{tikzpicture}
+\end{center}
+$x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + x_{4}^{2} - x_{1}x_{2} + x_{1}x_{3} - x_{2}x_{3} - x_{2}x_{4}$
+\item Tenemos a la arista  $x_{1} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{3}$ y aplicamos $T_{13}^{-}$ para obtener
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+	    \node (v1) at (1.9914399682732804, 0.9921104441137079) {$1$};
+	    \node (v2) at (0.9905576274421105, 0.7146057713195639) {$2$};
+	    \node (v3) at (0.0, 0.9512105498862511) {$3$};
+	    \node (v4) at (0.26505088954607003, 0.0) {$4$};
+	    \draw (v1) -- (v2);
+	    \draw (v1) -- (v3);
+	    \draw (v2) -- (v4);
+\end{tikzpicture}
+\end{center}
+$x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + x_{4}^{2} - x_{1}x_{2} - x_{1}x_{3} - x_{2}x_{4}$
+\item Esta gráfica es el camino $3 - 1 - 2 - 4$, isomorfo a $\DynA_{4}$; por lo tanto, $\DynA_{4}$ es el tipo Dynkin de la forma cuadrática (\ref{ecuacion:1.5}).
+\end{enumerate}
+\paragraph{}
+
+Para ver que el número de iteraciones es finito, primero mostramos que una forma positiva tiene un número finito de raíces.
+\begin{lemma}
+Si $q$ es una forma unitaria positiva, entonces su conjunto de raíces es finito.
+\label{lema:2.4}
+\end{lemma}
+\begin{proof}
+Por el \hyperref[teorema:1.2]{teorema~\ref*{teorema:1.2}}, existe una matriz ortogonal $P$ tal que, con $\mathbf{y} = P^{T}\mathbf{x}$, se tiene $q(\mathbf{x}) = \lambda_{1}y_{1}^{2} + \cdots + \lambda_{n}y_{n}^{2}$, y por el \hyperref[teorema:1.4]{teorema~\ref*{teorema:1.4}} todos los $\lambda_{i}$ son positivos. Sea $\lambda > 0$ el menor de ellos. Como $P$ es ortogonal, $\|\mathbf{y}\| = \|\mathbf{x}\|$, y entonces $q(\mathbf{x}) \geq \lambda\|\mathbf{x}\|^{2}$. Si $\mathbf{x}$ es una raíz, $q(\mathbf{x}) = 1$ y, por lo tanto, $\|\mathbf{x}\|^{2} \leq 1/\lambda$. Así, todas las raíces son vectores enteros dentro de una bola de radio $1/\sqrt{\lambda}$, y solo hay un número finito de ellos.
+\end{proof}
+\paragraph{}
+En lo siguiente denotaremos por $S(q)$ al conjunto finito de raíces de $q$, y por $R(q)$ al conjunto de raíces no negativas de $q$, en otras palabras:
+\begin{equation*}
+\begin{split}
+S(q) & =\{ \mathbf{x} \in \mathbb{Z}^{n} | q\left(\mathbf{x}\right) = 1 \}\\
+R(q) & = \{ \mathbf{x} \in \mathbb{N}^{n} | q\left(\mathbf{x}\right) = 1 \}
+\end{split}
+\end{equation*}
+Claramente $R(q) \subseteq S(q)$.
+
+\paragraph{}
+Supongamos que $q$ es una forma unitaria definida positiva. Entonces $\textbf{B}_{q}$ es una gráfica simple y el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} busca valores de $r$ y $s$ tales que existe una arista punteada $x_{r}$ \rule[1mm]{.1cm}{0.4pt} \rule[1mm]{.1cm}{0.4pt} \rule[1mm]{.1cm}{0.4pt} \rule[1mm]{.1cm}{0.4pt} $x_{s}$. Esto es lo mismo que decir que $q_{rs} = 1$ (véase el \hyperref[corolario:1.9]{corolario~\ref*{corolario:1.9}}). Sea $q' = q \circ T_{rs}^{-} $. Como la transformación $T_{rs}^{-}: \mathbb{Z}^{n} \rightarrow \mathbb{Z}^{n}$ está definida por una matriz $\mathbb{Z}$-invertible, entonces $T_{rs}^{-}$ es invertible y su inversa es $T_{rs}^{+}$.
+\paragraph{}
+Supongamos que $\mathbf{x}$ es una raíz de $q$, entonces
+\begin{equation*}
+q'\left(T_{rs}^{+}\left(\mathbf{x}\right)\right) = q\left(T_{rs}^{-}\left(T_{rs}^{+} \left(\mathbf{x}\right)\right)\right) = q\left(\mathbf{x}\right) = 1
+\end{equation*}
+y por tanto $T_{rs}^{+}\left(\mathbf{x}\right)$ es una raíz de $q'$. Esto nos dice que de hecho $T_{rs}^{+}$ es una función biyectiva entre los conjuntos $S\left(q\right)$ y $S\left(q'\right)$, e inyectiva en los conjuntos $R\left(q\right)$ y $R\left(q'\right)$. De aquí concluimos que $\left|S\left(q\right)\right| =  \left|S\left(q'\right)\right|$ y que $\left|R\left(q\right)\right| \leq \left|R\left(q'\right)\right|$; mostraremos que esta desigualdad es estricta.
+\paragraph{}
+Denotamos con $\mathbf{e_{k}} = \left(d_{1}, d_{2},\dots,d_{n}\right)$ al vector canónico tal que $d_{k} = 1$ y $d_{i} = 0$ para todo $i \neq k$. Sea $\mathbf{z} = \mathbf{e_{s}} - \mathbf{e_{r}} $. Notamos que 
+\begin{equation*}
+q\left(\mathbf{z}\right) = \left(-1\right)^{2} + 1^{2} + q_{rs}(-1)(1) = 1
+\end{equation*}
+por lo que $\mathbf{z} \in S\left(q\right)$ pero $\mathbf{z} \notin R\left(q\right)$ (porque tiene un $-1$ en la entrada $r$-ésima). Sin embargo, $T_{rs}^{+}\left(\mathbf{z}\right) = \mathbf{e_{s}} \in R\left(q'\right)$. Como $T_{rs}^{+}$ es inyectiva y $\mathbf{z} \notin R\left(q\right)$, el vector $\mathbf{e_{s}}$ no está en la imagen $T_{rs}^{+}\left(R\left(q\right)\right)$; por lo tanto, $\left|R\left(q\right)\right| < \left|R\left(q'\right)\right|$.\\
+Finalmente, si denotamos por $q_{1}, q_{2},q_{3},\ldots$ a la sucesión de valores que toma la variable $q$ del \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}, entonces de lo anterior tenemos que\\
+\begin{equation*}
+\begin{split}
+\left|S(q_{1})\right| & = \left|S(q_{2})\right| = \left|S(q_{3})\right| = \cdots\\
+\left|R(q_{1})\right| & < \left|R\left(q_{2}\right)\right| < \left|R\left(q_{3}\right)\right| < \cdots 
+\end{split}
+\end{equation*}
+Si estas sucesiones fuesen infinitas, eventualmente contradiríamos que $R\left(q_{i}\right) \subseteq S\left(q_{i}\right)$; por lo tanto, el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} solamente puede hacer un número finito de iteraciones de ciclo \textbf{mientras}. Una breve vista al pseudocódigo nos muestra que esto ocurre cuando $\textbf{B}_{q}$ ya no contiene aristas punteadas, por lo que al término de este ciclo $\textbf{B}_{q}$ contiene solamente aristas sólidas. Como habíamos supuesto que $q$ es positiva y como cada $q_{i}$ es $\mathbb{Z}$-equivalente a $q$, por el \hyperref[lema:1.3]{lema~\ref*{lema:1.3}} la forma final $q'$ es positiva y, por el \hyperref[lema:1.7]{lema~\ref*{lema:1.7}}, cada componente conexa de $\textbf{B}_{q'}$ es un diagrama de Dynkin. Para terminar la demostración del \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}} falta ver que $\textbf{B}_{q'}$ es conexa y que el diagrama que se obtiene no depende del camino seguido. Escribimos $(\mathbf{x}, \mathbf{y})_{q} = \mathbf{x}^{T}A\mathbf{y}$, de modo que $(\mathbf{x}, \mathbf{x})_{q} = 2q(\mathbf{x})$; si $q' = q \circ P$, entonces $(P\mathbf{x}, P\mathbf{y})_{q} = (\mathbf{x}, \mathbf{y})_{q'}$.
+\begin{lemma}
+Si $q$ es una forma unitaria positiva y conexa, y $q'$ es una forma unitaria $\mathbb{Z}$-equivalente a $q$, entonces $q'$ también es conexa.
+\label{lema:conexidad}
+\end{lemma}
+\begin{proof}
+Supongamos que $\textbf{B}_{q'}$ no es conexa, y sea $\{1, \ldots, n\} = I \cup J$ una partición en dos conjuntos no vacíos sin aristas entre ellos. Para cada $\mathbf{x}$, sean $\mathbf{x}_{I}$ y $\mathbf{x}_{J}$ los vectores que coinciden con $\mathbf{x}$ en $I$ y en $J$, respectivamente, y valen cero en el resto. Entonces $q'(\mathbf{x}) = q'(\mathbf{x}_{I}) + q'(\mathbf{x}_{J})$. Como $q'$ es positiva y toma valores enteros, si $\mathbf{x}$ es una raíz, uno de los dos sumandos vale $1$ y el otro $0$, así que $\mathbf{x}_{I} = \mathbf{0}$ o $\mathbf{x}_{J} = \mathbf{0}$. Por lo tanto, $S(q') = S_{I} \cup S_{J}$, donde $S_{I}$ y $S_{J}$ son las raíces con soporte en $I$ y en $J$; estos conjuntos son disjuntos, no vacíos (contienen a los $\mathbf{e}_{i}$) y $(\mathbf{x}, \mathbf{y})_{q'} = 0$ si $\mathbf{x} \in S_{I}$ y $\mathbf{y} \in S_{J}$.
+
+Sea $P$ la matriz $\mathbb{Z}$-invertible con $q' = q \circ P$. Entonces $P$ manda $S(q')$ biyectivamente a $S(q)$ y conserva $(\cdot,\cdot)$, así que $S(q)$ es la unión disjunta de $P(S_{I})$ y $P(S_{J})$, y estos dos conjuntos son ortogonales entre sí. Cada $\mathbf{e}_{k}$ es una raíz de $q$; sean $K = \{k : \mathbf{e}_{k} \in P(S_{I})\}$ y $L = \{k : \mathbf{e}_{k} \in P(S_{J})\}$, que forman una partición de $\{1, \ldots, n\}$. Si $L$ fuera vacío, los $\mathbf{e}_{k}$ estarían todos en $P(S_{I})$ y todo elemento de $P(S_{J})$, que no es vacío, sería ortogonal a todo $\mathbb{R}^{n}$, lo cual es imposible porque $(\mathbf{y}, \mathbf{y})_{q} = 2 > 0$. Del mismo modo $K$ no es vacío. Finalmente, para $k \in K$ y $l \in L$ se tiene $q_{kl} = (\mathbf{e}_{k}, \mathbf{e}_{l})_{q} = 0$, de modo que en $\textbf{B}_{q}$ no hay aristas entre $K$ y $L$, y $\textbf{B}_{q}$ no es conexa. Esto contradice la hipótesis.
+\end{proof}
+\begin{lemma}
+Si una forma unitaria es $\mathbb{Z}$-equivalente a $q_{\Delta}$ y a $q_{\Delta'}$, donde $\Delta$ y $\Delta'$ son diagramas de Dynkin, entonces $\Delta = \Delta'$.
+\label{lema:tipo-unico}
+\end{lemma}
+\begin{proof}
+Si $A' = P^{T}AP$ con $P$ una matriz $\mathbb{Z}$-invertible, entonces $\det P = \pm 1$ y $\det A' = \det A$; además, $\Delta$ y $\Delta'$ tienen el mismo número $n$ de vértices. Así que basta ver que dos diagramas de Dynkin distintos con $n$ vértices tienen matrices de determinante distinto. Desarrollando el determinante por el vértice del extremo de un camino se obtiene la recurrencia $d(G) = 2\,d(G - v) - d(G - v - w)$, donde $v$ es el extremo y $w$ su vecino. Con ella, $\det A_{\DynA_{n}} = n + 1$, $\det A_{\DynD_{n}} = 4$ para todo $n \geq 4$ (con $\DynD_{3} = \DynA_{3}$ y $\DynD_{2} = \DynA_{1} \cup \DynA_{1}$, ambos de determinante $4$), $\det A_{\DynE_{6}} = 2 \cdot 4 - 5 = 3$, $\det A_{\DynE_{7}} = 2 \cdot 3 - 4 = 2$ y $\det A_{\DynE_{8}} = 2 \cdot 2 - 3 = 1$. Para un mismo $n$ estos valores son distintos: $\DynA_{n}$ y $\DynD_{n}$ difieren porque $n + 1 \neq 4$ cuando $n \geq 4$, y para $n \in \{6, 7, 8\}$ los valores $n + 1$, $4$ y $9 - n$ son distintos.
+\end{proof}
+Por el \hyperref[lema:conexidad]{lema~\ref*{lema:conexidad}}, la forma final $q'$ es conexa; por lo tanto, $\textbf{B}_{q'}$ es un solo diagrama de Dynkin $\Delta$ y $q$ es $\mathbb{Z}$-equivalente a $q_{\Delta}$. Por el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}}, $\Delta$ no depende de la sucesión de inflaciones elegida. Con esto concluye la demostración del \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}}.
+\paragraph{}
+\textbf{Cota del número de iteraciones.} El argumento anterior también justifica la cota $t$ del \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}. Supongamos que $q$ es positiva y conexa de tipo $\Delta$, con $m$ vértices. Al principio $\left|R(q_{1})\right| \geq m$, porque $\mathbf{e}_{1}, \ldots, \mathbf{e}_{m}$ son raíces no negativas, y cada iteración aumenta $\left|R(q_{i})\right|$ en al menos uno. Además, $\left|R(q_{i})\right| \leq \left|S(q_{i})\right|/2$, porque $\mathbf{x}$ y $-\mathbf{x}$ no pueden ser ambos no negativos, y $\left|S(q_{i})\right| = \left|S(q_{\Delta})\right| = 2\left|\mathcal{R}^{+}(q_{\Delta})\right|$ \citep{10.3233/FI-2018-1653}. Por lo tanto, el ciclo hace a lo más $\left|\mathcal{R}^{+}(q_{\Delta})\right| - m < t$ iteraciones: si $q$ es positiva, el ciclo termina porque ya no hay aristas punteadas, y no por la condición $k < t$. Así, la respuesta ``no es positiva'' después de $t$ iteraciones es correcta.
+\subsubsection{Ensamblaje por \texorpdfstring{$\DynA$}{A}-bloques}
+\textbf{Visión general de ensamble}
+En \citep{Barot1999ACO} se aborda el problema de caracterizar las formas de tipo $\DynA_{n}$; pero en lugar de basarse en transformaciones, se basa en la construcción de las gráficas $\Delta$ tales que $q_{\Delta}$ es de tipo  $\DynA_{n}$. La idea es ir ``pegando'' ciertas gráficas como si fueran bloques de construcción. La estructura de estos bloques es muy sencilla: se parte de dos conjuntos de vértices $V_{0}$ y $V_{1}$; entre los vértices $u$ y $v$ hay una arista punteada $u\tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); v$ si ambos $u, v \in V_{0}$ o ambos $u, v \in V_{1}$, y una arista sólida $u \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); v$ en otro caso. A las bigráficas así obtenidas las llamaremos $\DynA$-bloques y las denotaremos por $F_{m,m^{'}}$ donde $m = |V_{0}|$ y $m^{'} = |V_{1}|$ (pero acostumbramos a escribir $m \geq m^{'}$). La \hyperref[figura:2.3]{figura~\ref*{figura:2.3}} muestra cómo dibujar un $\DynA$-bloque \citep{AbarcaSoteloMarioAlberto2011Apds,Barot1999ACO}.
+
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (1.56, 0.14) {1};
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{1,0}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (0.17, -0.93) {1};
+        \node (v1) at (1.27, -0.93) {2};
+        \node (v2) at (0.80, 0.23) {3};
+        \draw[dotted] (v0) -- (v1);
+        \draw[dotted] (v1) -- (v2);
+        \draw[dotted] (v2) -- (v0);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{3,0}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (2.47, -0.93) {1};
+        \node (v1) at (1.27, -0.93) {2};
+        \draw (v0) -- (v1);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{1,1}$}
+     \end{subfigure}
+     \vfill
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (1.07, -0.93) {1};
+        \node (v1) at (-0.27, -0.93) {2};
+        \draw[dotted] (v0) -- (v1);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{2,0}$}
+     \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (0.37, 0.43) {1};
+        \node (v1) at (1.07, -0.73) {2};
+        \node (v2) at (-0.37, -0.73) {3};
+        \draw (v0) -- (v1);
+        \draw (v1) -- (v2);
+        \draw[dotted] (v2) -- (v0);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{2,1}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (1.27, 0.83) {1};
+        \node (v1) at (1.27, -0.73) {2};
+        \node (v2) at (2.57, 0.83) {3};
+        \node (v3) at (2.57, -0.73) {4};
+        \draw (v0) -- (v1);
+        \draw[dotted] (v1) -- (v2);
+        \draw (v2) -- (v3);
+        \draw[dotted] (v3) -- (v0);
+        \draw (v0) -- (v2);
+        \draw (v3) -- (v1);
+        \end{tikzpicture}
+        \end{minipage}
+        \caption{$F_{2,2}$}
+     \end{subfigure}
+     \begin{center}
+      \begin{subfigure}[b]{0.8\textwidth}
+        \centering% El subgrafo está centrado
+        \begin{tikzpicture}
+        \node (v0) at (1.27, 0.83) {1};
+        \node (v1) at (1.27, -0.73) {2};
+        \node (v2) at (2.57, 0.83) {3};
+        \node (v3) at (2.57, -0.73) {4};
+        \draw (v0) -- (v1);
+        \draw[dotted] (v1) -- (v2);
+        \draw[dotted] (v2) -- (v3);
+        \draw (v3) -- (v0);
+        \draw[dotted] (v0) -- (v2);
+        \draw (v3) -- (v1);
+        \end{tikzpicture}
+        \caption{$F_{3,1}$}
+     \end{subfigure}
+     \end{center}
+     \caption{Algunos ejemplos de $\DynA$-bloques.}
+    \label{figura:2.2}
+\end{figure}
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.5\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+         \includegraphics[height=.6\textwidth]{Figuras/A-bloque1}
+        \end{minipage}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.5\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+         \includegraphics[height=.6\textwidth]{Figuras/A-bloque2}
+        \end{minipage}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.5\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+         \includegraphics[height=.6\textwidth]{Figuras/A-bloque3}
+        \end{minipage}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.5\textwidth}
+        \begin{minipage}{7cm}
+        \centering% El subgrafo está centrado
+         \includegraphics[height=.6\textwidth]{Figuras/A-bloque}
+        \end{minipage}
+    \end{subfigure}
+    \caption{Cómo se construye un $\DynA$-bloque.}
+    \label{figura:2.3}
+\end{figure}
+El resultado principal de \citep{Barot1999ACO} es que todas las formas unitarias de tipo $\DynA_{n}$ se construyen pegando $\DynA$-bloques sobre un árbol como se explica a continuación:
+\begin{enumerate}
+\item Se comienza con un árbol $T$ de vértices $\{1, 2, \ldots, t\}$ y a cada vértice $i \in T$ se le asocia un $\DynA$-bloque $\mathcal{B}_{i}$.
+ \begin{center}
+    \centering% El subgrafo está centrado
+    \input{Figuras/tikz/graph}
+\end{center}
+\item A cada arista $i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j \in T$ se le asocian los vértices $\sigma_{i}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j\right) \in \mathcal{B}_{i}$ y $\sigma_{j}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j \right)$ de manera que cada función $\sigma_{k}$ sea inyectiva.
+ \begin{center}
+    \centering% El subgrafo está centrado
+    \input{Figuras/tikz/graph1}
+\end{center}
+\item Para cada arista $i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j \in T$ se identifican los vértices $\sigma_{i}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j\right)$ y $\sigma_{j}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j\right)$, es decir, se ``pegan'' para volverse uno solo. La \hyperref[figura:2.4]{figura~\ref*{figura:2.4}} muestra una bigráfica obtenida de esta manera.
+ \begin{figure}[!htbp]
+    \centering% El subgrafo está centrado
+    \input{Figuras/tikz/graph3}
+     \caption{Esta bigráfica define una forma de tipo $\DynA_{19}$.}
+    \label{figura:2.4}
+\end{figure}
+\end{enumerate}
+\textbf{Los $\DynA$-bloques}
+
+A continuación justificaremos el ensamble de $\DynA$-bloques. Para ello usaremos el siguiente resultado de \citep{article123}, que citamos sin demostración:
+\begin{theorem}
+Si $q_{G}$ es de tipo $\DynA_{n}$, y si $H$ es una subgráfica conexa inducida por $m$ vértices de $G$, entonces $q_{H}$ es de tipo $\DynA_{m}$.
+\label{teorema:2.5}
+\end{theorem}
+Comencemos con un caso especial de gráficas: las gráficas circulares son aquellas en las que cada vértice está conectado con exactamente otros dos vértices. Nos interesa saber cuáles gráficas circulares definen formas cuadráticas de tipo $\DynA_{n}$. Ciertamente $F_{3,0}$ y $F_{2,1}$ son dos de ellas (lo podemos comprobar con el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}).
+
+\textquestiondown Existen más?\\
+Trataremos de simplificar un poco el problema. Las gráficas circulares de la \hyperref[figura:2.5]{figura~\ref*{figura:2.5}} definen formas $\mathbb{Z}$-equivalentes: podemos pasar de una a otra mediante las matrices $E_{i}$ de tamaño $n$, iguales a la identidad salvo por un $-1$ en la posición $(i, i)$; es decir, mediante los cambios de variable $x_{i} \mapsto -x_{i}$. No es difícil comprobar que estas matrices tienen el efecto de intercambiar aristas sólidas con punteadas siempre que estas incidan en el vértice $x_{i}$. Como en un ciclo cada vértice incide en exactamente dos aristas del ciclo, estos cambios conservan la paridad del número de aristas punteadas del ciclo. De hecho, este mismo razonamiento muestra que toda gráfica circular es equivalente a otra gráfica circular ``estandarizada'', que consiste en aristas sólidas y posiblemente una sola arista punteada, según esa paridad sea par o impar.
+
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph4}
+	\caption{}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph5}
+        \caption{}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph6}
+        \caption{}
+     \end{subfigure}
+     \caption{Ejemplos de gráficas circulares.}
+    \label{figura:2.5}
+\end{figure}
+Podemos descartar a las gráficas que no tienen ninguna arista punteada porque son de tipo $\tilde{A}_{m}$, es decir, no son positivas. Denotemos con $C\left(n\right)$ a la gráfica circular de $n$ vértices que tiene exactamente una arista punteada $x_{n} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{1}$ y las demás sólidas:
+\begin{center}
+   \centering% El subgrafo está centrado
+   \input{Figuras/tikz/graph7}
+\end{center}
+Notemos que $C(3)$ es el triángulo con una sola arista punteada, es decir, $F_{2,1}$, que sí es de tipo $\DynA_{3}$. Con el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} podemos comprobar directamente que $C\left(4\right)$ tiene tipo Dynkin $\DynD_{4}$. Si $n > 4$, aplicando la inflación $T_{n 1}^{-}$ y borrando el vértice $x_{n}$ de $C\left(n\right)$ se obtiene $C\left(n - 1\right)$; así, si $C(n)$ fuera de tipo $\DynA_{n}$, por el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}} $C(n-1)$ sería de tipo $\DynA_{n-1}$. Por inducción, ninguna gráfica $C\left(n\right)$ con $n \ge 4$ es de tipo $\DynA_{n}$. Hemos mostrado el siguiente lema:\\
+\begin{lemma}
+Las únicas gráficas circulares $G$ tales que $q_{G}$ es de tipo $\DynA_{n}$ son $F_{3,0}$ y $F_{2,1}$.
+\label{lema:2.6}
+\end{lemma}
+Una gráfica es $k$-conexa si tiene al menos $k + 1$ vértices y no existe ningún subconjunto de $k - 1$ vértices tal que su borrado desconecte a la gráfica. Dicho de otro modo, si $\kappa$ denota la cantidad mínima de vértices que es necesario borrar para obtener una gráfica disconexa, entonces $\kappa \geq k$. Por ejemplo, toda gráfica conexa es automáticamente $1$-conexa y toda gráfica completa $K_{n}$ es $k$-conexa para todo $k \in \{1, 2, \dots, n - 1\}$. De hecho, por definición tenemos que si $G$ es una gráfica $k$-conexa, entonces también es $\left(k - 1\right)$-conexa, $\left(k - 2\right)$-conexa, etc. Otro ejemplo: las gráficas circulares son gráficas biconexas ($2$-conexas). Ahora supongamos que $\textbf{B}_{q}$ es biconexa y que $q$ es de tipo $\DynA_{n}$; mostraremos que $\textbf{B}_{q}$ es un $\DynA$-bloque.\\
+Primero mostraremos que $\textbf{B}_{q}$ debe ser una gráfica completa. Supongamos que no es así y sea $S$ el conjunto de vértices más pequeño tal que al borrarlos de $\textbf{B}_{q}$ la gráfica se vuelve disconexa y defínase $\kappa = |S|$. Sabemos que $\textbf{B}_{q}$ es $2$-conexa, y además que la ausencia de la arista $u \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); v$ porque $\textbf{B}_{q}$ no es completa) nos permite obtener una gráfica disconexa borrando todos los vértices excepto $u$ y $v$; por lo tanto tenemos que $2 \leq \kappa \leq n-2$. Seleccionamos cualesquiera $\kappa - 2$ vértices del conjunto $S$ y los borramos de la gráfica $\textbf{B}_{q}$ para obtener otra gráfica $\textbf{B}_{q}^{'}$. Por la definición de $S$ sabemos que $\textbf{B}_{q}^{'}$ es una gráfica biconexa pero no triconexa ($3$-conexa). Es decir, en $\textbf{B}_{q}^{'}$ existen dos vértices $x$ e $y$ tales que al borrarlos de $B_{q}^{'}$ se obtiene una gráfica con al menos dos componentes conexas; sean $\mathcal{B}_{0}$ y $\mathcal{B}_{1}$ dos de ellas. Consideremos el camino más corto $x \leadsto y$ que inicia en $x$, pasa solamente por vértices de $\mathcal{B}_{0}$ y termina en $y$, juntemos este camino con el camino más corto $y \leadsto x$ que inicia en $y$, pasa solamente por vértices de $\mathcal{B}_{1}$ y termina en $x$. Esta unión forma un ciclo $x \leadsto y \leadsto x$. Como los dos caminos son los más cortos y no hay aristas entre $\mathcal{B}_{0}$ y $\mathcal{B}_{1}$, la única cuerda posible de este ciclo es la arista $xy$. Si $x$ e $y$ no son adyacentes, el ciclo es inducido y tiene al menos cuatro vértices; por el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}} definiría una forma de tipo $\DynA$, lo que contradice el \hyperref[lema:2.6]{lema~\ref*{lema:2.6}}. Si $x$ e $y$ son adyacentes, cada camino forma con la arista $xy$ un ciclo inducido, que por el mismo argumento debe ser un triángulo; por lo tanto, $\textbf{B}_{q}^{'}$ contiene la siguiente subgráfica inducida (sin tomar en cuenta si las aristas son sólidas o punteadas):\\
+\begin{center}
+   \centering% El subgrafo está centrado
+   \begin{tikzpicture}
+   \node (v0) at (1.37, 0.63) {$x$};
+   \node (v1) at (1.37, -0.53) {$y$};
+   \node (v2) at (2.57, 0.63) {$z$};
+   \node (v3) at (2.57, -0.53) {$w$};
+   \draw (v0) -- (v1);
+   \draw (v1) -- (v2);
+   \draw (v0) -- (v3);
+   \draw (v0) -- (v2);
+   \draw (v3) -- (v1);
+   \end{tikzpicture}
+\end{center}
+Aquí $z \in \mathcal{B}_{0}$, $w \in \mathcal{B}_{1}$ y no existe la arista $z \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); w$ (en otro caso $\textbf{B}_{q}$ seguiría conectada después de quitar los vértices $x$ e $y$). Otra vez mediante el uso del \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} se puede demostrar que no importa cuáles aristas sean sólidas o punteadas, esta gráfica no es de tipo $\DynA_{4}$: en cada uno de los $2^{5}$ casos la forma es no positiva o tiene determinante $4$, es decir, es de tipo $\DynD_{4}$. Esto contradice el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}}; por lo tanto tenemos:\\
+\begin{lemma}
+Si $q:\mathbb{Z}^{n} \rightarrow \mathbb{Z}$ es una forma unitaria de tipo $\DynA_{n}$ y si $\textbf{B}_{q}$ es una bigráfica biconexa, entonces $\textbf{B}_{q}$ es una bigráfica completa.
+\label{lema:2.7}
+\end{lemma}
+El siguiente lema se puede leer \textit{entre líneas} en el artículo mencionado; aquí solamente se está recalcando su importancia porque haremos referencia a este lema en capítulos posteriores:
+\begin{lemma}
+Si toda subgráfica de $\textbf{B}_{q}$ inducida por tres vértices es $F_{3,0}$ o $F_{2,1}$, entonces $\textbf{B}_{q}$ es un $\DynA$-bloque.
+\label{lema:2.8}
+\end{lemma}
+\begin{proof}
+Si $\textbf{B}_{q}$ tiene a lo más dos vértices, es inmediato. Si tiene al menos tres, la hipótesis implica que $\textbf{B}_{q}$ es completa, porque $F_{3,0}$ y $F_{2,1}$ son triángulos. Fijemos un vértice $u$ y definamos los conjuntos
+\begin{equation*}
+\begin{split}
+V_{0} & = \{u\} \cup \{v |  \mbox{  existe una arista punteada } u \tikz[baseline=-0.1ex]\draw[dotted] (0,0.05) -- (1,0.05); v\}\\
+V_{1} & = \{v |  \mbox{ existe una arista sólida } u \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); v\}
+\end{split}
+\end{equation*}
+Considérense otros dos vértices distintos $v$ y $w$ en $\textbf{B}_{q}$. Por hipótesis tenemos que los vértices $u$, $v$ y $w$ inducen una subgráfica $F_{3,0}$ o $F_{2,1}$. Por la definición de $V_{0}$ y $V_{1}$ concluimos que si dos vértices $v, w$ están en el mismo $V_{i}$, entonces hay una arista punteada $v \tikz[baseline=-0.1ex]\draw[dotted](0,0.05) -- (1,0.05); w$; y en otro caso (están en conjuntos diferentes) hay una arista sólida $v \tikz[baseline=-0.1ex]\draw(0,0.05) -- (1,0.05); w$; por lo tanto, $\textbf{B}_{q}$ es un $\DynA$-bloque.
+\end{proof}
+Vamos a recapitular lo que hemos visto hasta ahora:\\
+\begin{enumerate}
+\item El \hyperref[lema:2.7]{lema~\ref*{lema:2.7}} nos dice que si $q$ es de tipo $\DynA_{n}$ y si $\textbf{B}_{q}$ es biconexa, entonces $\textbf{B}_{q}$ es, de hecho, completa.
+\item Pero por el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}} cada subgráfica inducida de $B_{q}$ debe definir otra forma de tipo $\DynA_{n}$.
+\item En particular, como $\textbf{B}_{q}$ es completa, el \hyperref[lema:2.6]{lema~\ref*{lema:2.6}} nos dice que toda subgráfica inducida por cada tres vértices de $B_{q}$ es $F_{3,0}$ o $F_{2,1}$.
+\item Entonces, por el \hyperref[lema:2.8]{lema~\ref*{lema:2.8}}, concluimos que $\textbf{B}_{q}$ es un $\DynA$-bloque.
+\end{enumerate}
+
+Ahora vamos a mostrar el recíproco: que todo $\DynA$-bloque es biconexo y que define una forma de tipo $\DynA_{n}$. La biconexidad es obvia, puesto que todo $\DynA$-bloque $F_{m, m^{'}}$ con al menos tres vértices es una gráfica completa. Ahora bien, renombremos a los vértices en $V_{0}$ como $x_{1}, x_{2}, \ldots, x_{m}$, y a los de $V_{1}$ como $x_{m+1}, x_{m+2}, \ldots, x_{n}$. Podemos ``deshilar'' a $\textbf{B}_{q}$ en dos etapas: en la primera quitamos todas las aristas punteadas que hay entre los vértices de $V_{1}$ usando las inflaciones $T_{i i+1}^{-}$ en orden $i = n-1, n-2, \ldots, m+1$, y en la segunda las punteadas que hay en $V_{0}$ usando las inflaciones $T_{i+1 i}^{-}$ en orden $i = 1, 2, \dots, m-1$.\\
+Para mostrar que este método de ``deshilado'' funciona, supongamos que $m \ge 0$ y $m^{'} \ge 0$ y sean $V_{0} = \{x_{1}, \ldots, x_{m}\}$ y $V_{1} = \{x_{m+1}, \ldots, x_{m+m'}\}$ los conjuntos que definen a $F_{m,m^{'}}$ . Sea $x_{r}$ incidente en $x_{n-1}$.
+\begin{itemize}
+\item Si $x_{r} = x_{n}$, entonces la arista $x_{n-1} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$ se sustituye por $x_{n-1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$.
+\item Para todos los $x_{r}$ tales que exista una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{1}$ y el arrastre forma una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$; por lo tanto luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista punteada.
+\item Para todos los $x_{r}$ tales que exista una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{0}$ y el arrastre forma una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$; por lo tanto luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista sólida.
+\end{itemize}
+De lo anterior concluimos que al aplicar $T_{n-1 n}^{-}$ a $F_{m, m^{'}}$ se obtiene $F_{m, m^{'}-1}$ unida con una arista sólida $x_{n-1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$; luego, por inducción, la sucesión de inflaciones $\left(T_{i i+1}^{-}\right)_{i=n-1}^{m+1}$ sobre la gráfica $F_{m,m^{'}}$ produce la gráfica $F_{m,1}$ unida con $x_{m+1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); \cdots \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05);  x_{n}$. Un razonamiento similar muestra que la sucesión de inflaciones $\left(T_{i+1 i}^{-}\right)_{i=1}^{m-1}$, aplicada a la bigráfica anterior, elimina las aristas punteadas entre los vértices de $V_{0}$ y deja un camino de aristas sólidas con los $m + m^{'}$ vértices. Por lo tanto, el método descrito transforma $F_{m,m^{'}}$ en $\DynA_{m+m^{'}}$.
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph8}
+	\caption{Original}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph9}
+        \caption{$T_{6 7}^{-}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph10}
+        \caption{$T_{5 6}^{-}$}
+     \end{subfigure}
+      \begin{subfigure}[b]{0.3\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph11}
+	\caption{$T_{2 1}^{-}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph12}
+        \caption{$T_{3 2}^{-}$}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph13}
+        \caption{$T_{4 3}^{-}$}
+     \end{subfigure}
+     \caption{Deshilando $F_{4, 3}$.}
+    \label{figura:2.6}
+\end{figure}
+Se ha demostrado lo siguiente:
+\begin{lemma}
+$q$ es una forma unitaria de tipo $\DynA_{n}$ con $\textbf{B}_{q}$ biconexa si y solamente si $\textbf{B}_{q}$ es un $\DynA$-bloque.
+\label{lemma:2.9}
+\end{lemma}
+
+\textbf{Ensamblaje de formas $\DynA_{n}$}
+
+Ahora sí tenemos las herramientas necesarias para justificar el ensamble de $\DynA$-bloques. Primero veamos que todo ensamble de $\DynA$-bloques en verdad define una forma unitaria de tipo $\DynA_{n}$.\\
+
+Supongamos que $T$ es el árbol que subyace en un pegado de $\DynA$-bloques. Si este árbol tiene un solo vértice, ya acabamos por el \hyperref[lemma:2.9]{lema~\ref*{lemma:2.9}} recién mostrado. En otro caso, como $T$ es un árbol, debe haber un vértice $t$ de grado $1$ (podría decirse que $t$ es una hoja del árbol). Entonces el $\DynA$-bloque asociado al vértice $t$, que es $\mathcal{B}_{t} = F_{m, m^{'}}$, comparte exactamente un vértice $v$ con algún otro $\DynA$-bloque $\mathcal{B}_{s}$. Ahora apliquemos la técnica de deshilado explicada justo antes del \hyperref[lemma:2.9]{lema~\ref*{lemma:2.9}}, pero renombrando al vértice $v$ como $x_{m + m^{'}}$, de manera que este deshilado no afecta en absoluto a ningún otro vértice de $\mathcal{B}_{s}$. Lo que veremos es que ahora del vértice $v$ ``cuelga'' la siguiente gráfica:
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.2\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph20}
+	 \caption{}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.2\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph21}
+        \caption{}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.2\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph22}
+        \caption{}
+     \end{subfigure}
+      \begin{subfigure}[b]{0.2\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph23}
+	 \caption{}
+     \end{subfigure}
+     \caption{Esquema de la fusión de dos $\DynA$-bloques.}
+    \label{figura:2.7}
+\end{figure}
+\begin{equation*}
+x_{m+m^{'}} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{m+m^{'}-1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); \cdots \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{3} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{2} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{1}
+\end{equation*}
+Esto se parece a lo que se obtiene durante los pasos intermedios para deshilar un $\DynA$-bloque; esto sugiere hacer el proceso inverso, es decir, utilizar las deflaciones.\\
+Podemos usar las deflaciones para ``tejer'' los vértices de $\mathcal{B}_{t}$ en $\mathcal{B}_{s}$ aplicando sucesivamente $T_{i+1, i}$ en orden $i = m + m^{'} - 1, m + m^{'} - 2, \ldots, 3, 2, 1$ (porque precisamente este es el proceso inverso al de deshilado). Cada vez que hacemos esto estamos, en cierto sentido, agregando $x_{i}$ a $\mathcal{B}_{s}$; de manera que al término de estas deflaciones tendremos todos los vértices de $\mathcal{B}_{s}$ y $\mathcal{B}_{t}$ en un mismo $\DynA$-bloque $\mathcal{B}_{s}^{'}$. Así hemos mostrado cómo fusionar dos $\DynA$-bloques del árbol en uno solo; repitiendo este proceso, podemos fusionarlos todos, mostrando así que todo ensamble de $\DynA$-bloques es equivalente a un solo $\DynA$-bloque.
+\begin{figure}[!htbp]
+    \centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[x=0.75pt,y=0.75pt,every node/.style={circle, draw, fill=white, inner sep=0.6pt, minimum size=13pt, font=\footnotesize}]
+            \coordinate (c1) at (94,0);
+            \coordinate (c2) at (24,20);
+            \coordinate (c3) at (76,66);
+            \coordinate (c4) at (122,114);
+            \coordinate (c5) at (76,160);
+            \coordinate (c6) at (24,114);
+            \draw (c4)--(c5) (c3)--(c5) (c4)--(c6) (c3)--(c6) (c1)--(c3) (c1)--(c2);
+            \draw[dotted, thick] (c5)--(c6) (c3)--(c4) (c2)--(c3);
+            \node at (c1) {$x_{1}$};
+            \node at (c2) {$x_{2}$};
+            \node at (c3) {$x_{3}$};
+            \node at (c4) {$x_{4}$};
+            \node at (c5) {$x_{5}$};
+            \node at (c6) {$x_{6}$};
+        \end{tikzpicture}
+        \caption{Original}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[x=0.75pt,y=0.75pt,every node/.style={circle, draw, fill=white, inner sep=0.6pt, minimum size=13pt, font=\footnotesize}]
+            \coordinate (c1) at (94,0);
+            \coordinate (c2) at (22,21);
+            \coordinate (c3) at (74,69);
+            \coordinate (c4) at (120,122);
+            \coordinate (c5) at (72,171);
+            \coordinate (c6) at (22,122);
+            \draw (c4)--(c5) (c3)--(c5) (c4)--(c6) (c3)--(c6) (c2)--(c3) (c1)--(c2);
+            \draw[dotted, thick] (c5)--(c6) (c3)--(c4);
+            \node at (c1) {$x_{1}$};
+            \node at (c2) {$x_{2}$};
+            \node at (c3) {$x_{3}$};
+            \node at (c4) {$x_{4}$};
+            \node at (c5) {$x_{5}$};
+            \node at (c6) {$x_{6}$};
+        \end{tikzpicture}
+        \caption{$T_{2 3}^{-}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[x=0.75pt,y=0.75pt,every node/.style={circle, draw, fill=white, inner sep=0.6pt, minimum size=13pt, font=\footnotesize}]
+            \coordinate (c1) at (100,0);
+            \coordinate (c2) at (34,66);
+            \coordinate (c3) at (100,56);
+            \coordinate (c4) at (134,120);
+            \coordinate (c5) at (90,172);
+            \coordinate (c6) at (24,136);
+            \draw (c1)--(c2) (c2)--(c5) (c2)--(c6) (c3)--(c5) (c3)--(c6) (c4)--(c5) (c4)--(c6);
+            \draw[dotted, thick] (c2)--(c3) (c2)--(c4) (c3)--(c4) (c5)--(c6);
+            \node at (c1) {$x_{1}$};
+            \node at (c2) {$x_{2}$};
+            \node at (c3) {$x_{3}$};
+            \node at (c4) {$x_{4}$};
+            \node at (c5) {$x_{5}$};
+            \node at (c6) {$x_{6}$};
+        \end{tikzpicture}
+        \caption{$T_{3 2}^{+}$}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[x=0.75pt,y=0.75pt,every node/.style={circle, draw, fill=white, inner sep=0.6pt, minimum size=13pt, font=\footnotesize}]
+            \coordinate (c1) at (14,50);
+            \coordinate (c2) at (66,0);
+            \coordinate (c3) at (136,14);
+            \coordinate (c4) at (156,90);
+            \coordinate (c5) at (120,136);
+            \coordinate (c6) at (40,115);
+            \draw (c1)--(c5) (c1)--(c6) (c2)--(c5) (c2)--(c6) (c3)--(c5) (c3)--(c6) (c4)--(c5) (c4)--(c6);
+            \draw[dotted, thick] (c1)--(c2) (c1)--(c3) (c1)--(c4) (c2)--(c3) (c2)--(c4) (c3)--(c4) (c5)--(c6);
+            \node at (c1) {$x_{1}$};
+            \node at (c2) {$x_{2}$};
+            \node at (c3) {$x_{3}$};
+            \node at (c4) {$x_{4}$};
+            \node at (c5) {$x_{5}$};
+            \node at (c6) {$x_{6}$};
+        \end{tikzpicture}
+        \caption{$T_{2 1}^{+}$}
+    \end{subfigure}
+    \caption{Ejemplo de fusión de dos $\DynA$-bloques.}
+    \label{figura:2.8}
+\end{figure}
+\begin{lemma}
+Si $G$ es una gráfica construida por un ensamble de árbol de $\DynA$-bloques, entonces $q_{G}$ es de tipo $\DynA_{n}$.
+\label{lemma:2.10}
+\end{lemma}
+Falta mostrar el recíproco: que si $G$ es una forma unitaria con tipo Dynkin $\DynA_{n}$, entonces se puede construir mediante un ensamble de árbol de $\DynA$-bloques. Una \textbf{componente biconexa} de una gráfica es una subgráfica biconexa maximal (no contenida propiamente en ninguna otra subgráfica biconexa). La manera más fácil de entender a las componentes biconexas es mediante los \textbf{puntos de articulación}, es decir, los vértices cuya eliminación deja desconectada la gráfica.\\
+
+\begin{figure}[!htbp]
+    \begin{subfigure}[b]{0.5\textwidth}
+      \centering
+	    \input{Figuras/tikz/graph18}
+	\caption{}
+     \end{subfigure}
+     \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+	    \input{Figuras/tikz/graph19}
+        \caption{}
+     \end{subfigure}
+     \caption{Una gráfica, sus puntos de articulación y sus componentes biconexas.}
+    \label{figura:2.9}
+\end{figure}
+\begin{lemma}
+Las componentes biconexas de una gráfica particionan al conjunto de aristas.
+\label{lemma:2.11}
+\end{lemma}
+\begin{proof}
+Cada arista es por sí misma una subgráfica biconexa, y por lo tanto pertenece a una subgráfica biconexa maximal; por otro lado, ninguna arista puede pertenecer a dos componentes biconexas, porque, si este fuera el caso, podríamos pegar ambas componentes por medio de la arista que tienen en común, mostrando así que no eran maximales.
+\end{proof}
+Del \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}} y del \hyperref[lemma:2.9]{lema~\ref*{lemma:2.9}} se concluye que si $q$ es de tipo $\DynA_{n}$, entonces las componentes biconexas de $\textbf{B}_{q}$ son $\DynA$-bloques. Supongamos que $\mathcal{B}_{1}, \mathcal{B}_{2}, \ldots, \mathcal{B}_{t}$ son las componentes biconexas de $\textbf{B}_{q}$, y formemos una nueva gráfica $T$ de vértices $\{1, 2, \ldots, t\}$, donde cada arista $i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j$ representa que $\mathcal{B}_{i}$ y $\mathcal{B}_{j}$, con $i \neq j$, tienen un vértice en común (este debe ser un punto de articulación de $\textbf{B}_{q}$). Más aún, si $\mathcal{B}_{i}$ y $\mathcal{B}_{j}$ comparten el vértice $v$ definiremos $\sigma_{i}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j\right) = \sigma_{j}\left(i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j\right) = v$.\\
+Debido a la manera en que construimos las funciones $\sigma_{k}$ y la gráfica $T$, tenemos que las siguientes tres afirmaciones son equivalentes:\\
+\begin{enumerate}
+\item Cada función $\sigma_{k}$ es inyectiva
+\item $T$ es un árbol
+\item Ningún punto de articulación pertenece a tres o más componentes biconexas
+\end{enumerate}
+Por lo tanto, basta mostrar cualquiera de estas afirmaciones. Mostraremos la tercera afirmación por inducción. Si $\textbf{B}_{q}$ no tiene puntos de articulación, por vacuidad ningún punto de articulación pertenece a tres o más componentes biconexas. Ahora supongamos que $\textbf{B}_{q}$ tiene al menos un punto de articulación $v$; entonces $\textbf{B}_{q} - v$ tiene componentes conexas $\mathcal{C}_{1}, \mathcal{C}_{2}, \ldots, \mathcal{C}_{\ell}$. Defínase $D_{i}$ como la subgráfica de $\textbf{B}_{q}$ inducida por los vértices $V\left(\mathcal{C}_{i}\right) \cup \{v\}$. Por el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}}, cada $q_{D_{i}}$ es de tipo $\DynA$ y, por hipótesis de inducción, cada $D_{i}$ se construye haciendo un ensamble de árbol de $\DynA$-bloques (ningún punto de articulación de $D_{i}$ pertenece a tres o más de sus componentes biconexas). Ahora, mediante el proceso previamente descrito, deshilemos a cada $D_{i}$ para convertirlo en un camino de aristas sólidas que tenga a $v$ como extremo; como en el \hyperref[lemma:2.10]{lema~\ref*{lemma:2.10}}, numerando a $v$ como último vértice, este deshilado no modifica las aristas de $v$ en las otras $D_{j}$ \citep{Barot1999ACO}. Luego, $v$ es el centro de una gráfica de estrella de $\ell$ picos y sin aristas punteadas; si $\ell \geq 3$, esta gráfica es un árbol de aristas sólidas que no es un camino, y por el \hyperref[lema:1.7]{lema~\ref*{lema:1.7}} es de tipo $\DynD$ o $\DynE$ o no es positiva; en cualquier caso, por el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}}, $q$ no sería de tipo $\DynA$. Por lo tanto, $\ell = 2$. Por lo tanto, $v$, que es un punto de articulación cualquiera, solamente puede pertenecer a exactamente dos componentes biconexas.\\
+
+Así tenemos el siguiente teorema:
+\begin{theorem}
+Una forma unitaria $q$ es de tipo $\DynA_{n}$ si y solamente si $\textbf{B}_{q}$ se construye mediante un ensamble de árbol de $\DynA$-bloques.
+\label{teorema:2.12}
+\end{theorem}
+Sin embargo, para los fines de este trabajo es más conveniente reinterpretar este resultado utilizando otras palabras (pero la demostración es la misma):
+\begin{corollary}
+Una forma unitaria $q$ es de tipo $\DynA_{n}$ si y solo si $\textbf{B}_{q}$ es conexa, sus componentes biconexas son $\DynA$-bloques y todo punto de articulación pertenece a exactamente dos de estas componentes.
+\label{corolario:2.13}
+\end{corollary}
+La argumentación de esta sección sigue a \citep{Barot1999ACO} y omite algunos detalles de las sucesiones de inflaciones y deflaciones, sobre todo en el \hyperref[lemma:2.10]{lema~\ref*{lemma:2.10}} y en la dirección ($\Rightarrow$) del \hyperref[teorema:2.12]{teorema~\ref*{teorema:2.12}}; debe leerse como la idea de la demostración. En la sección siguiente se da una demostración completa e independiente del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}} (\hyperref[cor:A-completo]{corolario~\ref*{cor:A-completo}}), con un argumento distinto basado en vectores de $\mathbb{Z}^{N}$, que también se usa en el \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} para el tipo $\DynD$.
+
+\subsubsection{El tipo \texorpdfstring{$\DynA$}{A} mediante vectores}\label{sec:vectores-A}
+
+En esta sección se representa cada vértice de una bigráfica por un vector de $\mathbb{Z}^{N}$ con dos entradas $\pm 1$, de modo que la bigráfica queda descrita por una gráfica auxiliar $\Gamma$, y se muestra que las bigráficas de tipo $\DynA$ son exactamente las que corresponden a los árboles. De ahí se obtiene una demostración completa del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}.
+
+A lo largo de la sección, $\langle \cdot, \cdot \rangle$ es el producto escalar usual de $\mathbb{R}^{N}$ y $\mathbf{e}_{1}, \ldots, \mathbf{e}_{N}$ son los vectores canónicos. Si $G$ es una bigráfica con vértices $v_{1}, \ldots, v_{n}$, $A_{G}$ es su matriz asociada: $2$ en la diagonal, $+1$ en las posiciones de las aristas punteadas, $-1$ en las de las sólidas y $0$ en las demás, de modo que $q_{G}(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}A_{G}\mathbf{x}$. Decir que $q_{G}$ es $\mathbb{Z}$-equivalente a $q_{G'}$ equivale a decir que $A_{G} = P^{T}A_{G'}P$ para alguna matriz $\mathbb{Z}$-invertible $P$.
+
+\minisec{Representación por vectores}
+
+\begin{lemma}\label{lema:raices-ZN}
+Si $\mathbf{w} \in \mathbb{Z}^{N}$ cumple $\langle \mathbf{w}, \mathbf{w} \rangle = 2$, entonces $\mathbf{w} = \alpha\mathbf{e}_{a} + \beta\mathbf{e}_{b}$ con $a \neq b$ y $\alpha, \beta \in \{1, -1\}$.
+\end{lemma}
+\begin{proof}
+$\langle \mathbf{w}, \mathbf{w} \rangle$ es una suma de cuadrados de enteros igual a $2$, así que exactamente dos entradas valen $\pm 1$ y las demás $0$.
+\end{proof}
+
+\begin{definition}\label{def:grafica-signada}
+Una \textbf{gráfica signada} $(\Gamma, \mathbf{w})$ es una multigráfica $\Gamma$ sin lazos, con vértices $\{1, \ldots, N\}$, junto con un vector $\mathbf{w}_{\varepsilon} = \alpha\mathbf{e}_{a} + \beta\mathbf{e}_{b}$, con $\alpha, \beta \in \{1, -1\}$, para cada arista $\varepsilon$ con extremos $a$ y $b$; diremos que $\alpha$ es el \textbf{signo} de $\varepsilon$ en $a$ y $\beta$ su signo en $b$. Si dos aristas paralelas nunca tienen vectores iguales u opuestos, su \textbf{bigráfica de línea} $L(\Gamma, \mathbf{w})$ es la bigráfica cuyos vértices son las aristas de $\Gamma$, en la que dos aristas distintas $\varepsilon$ y $\varepsilon'$ son adyacentes si comparten exactamente un extremo $c$, con una arista punteada si sus signos en $c$ son iguales y sólida si son opuestos.
+\end{definition}
+
+\begin{lemma}\label{lema:gram-linea}
+Sea $(\Gamma, \mathbf{w})$ una gráfica signada en la que dos aristas paralelas nunca tienen vectores iguales u opuestos, y sea $W$ la matriz cuyas columnas son los $\mathbf{w}_{\varepsilon}$. Entonces $W^{T}W = A_{L(\Gamma, \mathbf{w})}$.
+\end{lemma}
+\begin{proof}
+Cada $\mathbf{w}_{\varepsilon}$ tiene norma $2$. Si $\varepsilon \neq \varepsilon'$ no comparten extremos, $\langle \mathbf{w}_{\varepsilon}, \mathbf{w}_{\varepsilon'} \rangle = 0$. Si comparten exactamente el extremo $c$, el producto es el producto de sus signos en $c$, que vale $+1$ o $-1$ según la arista de $L(\Gamma, \mathbf{w})$ sea punteada o sólida. Si son paralelas, con vectores $\alpha\mathbf{e}_{a} + \beta\mathbf{e}_{b}$ y $\alpha'\mathbf{e}_{a} + \beta'\mathbf{e}_{b}$, el producto es $\alpha\alpha' + \beta\beta' \in \{-2, 0, 2\}$; como los vectores no son iguales ni opuestos, vale $0$, y en $L(\Gamma, \mathbf{w})$ no son adyacentes.
+\end{proof}
+
+Cambiar el signo de una coordenada $c$ (es decir, cambiar los signos en $c$ de todas las aristas que inciden en $c$) no cambia $L(\Gamma, \mathbf{w})$, porque los productos de signos en $c$ no cambian. Cambiar el signo del vector $\mathbf{w}_{\varepsilon}$ de una sola arista cambia el estilo de todas las aristas de $L(\Gamma, \mathbf{w})$ que inciden en $\varepsilon$, es decir, es la conmutación $x_{\varepsilon} \mapsto -x_{\varepsilon}$, que es una $\mathbb{Z}$-equivalencia.
+
+\minisec{Árboles y tipo \texorpdfstring{$\DynA$}{A}}
+
+\begin{lemma}\label{lema:tipoA-arbol}
+Sea $F$ una bigráfica conexa con $m \geq 1$ vértices. Entonces $q_{F}$ es de tipo $\DynA_{m}$ si y solo si $F = L(T, \mathbf{w})$ para algún árbol $T$ con $m$ aristas y algún vector de signos $\mathbf{w}$.
+\end{lemma}
+\begin{proof}
+Sea $\Lambda_{A} = \{\mathbf{x} \in \mathbb{Z}^{m+1} : x_{0} + x_{1} + \cdots + x_{m} = 0\}$, donde numeramos las coordenadas de $0$ a $m$. Primero veamos que si $T$ es un árbol con vértices $\{0, \ldots, m\}$ y cada arista $\varepsilon$, con extremos $a$ (más cercano a $0$) y $b$, tiene vector $\mathbf{e}_{a} - \mathbf{e}_{b}$, entonces estos $m$ vectores forman una base de $\Lambda_{A}$. Todos están en $\Lambda_{A}$. La función que borra la coordenada $0$ es un isomorfismo $\Lambda_{A} \to \mathbb{Z}^{m}$, porque $x_{0}$ queda determinada por las demás. Ordenemos los vértices $1, \ldots, m$ por su distancia a $0$ y asociemos a cada uno la arista que lo une con su padre. En la matriz de los vectores sin la coordenada $0$, el renglón del vértice $b$ tiene un $-1$ en la columna de su arista y entradas $+1$ en las columnas de las aristas de sus hijos, que van después; la matriz es triangular con $-1$ en la diagonal, tiene determinante $\pm 1$ y sus columnas forman una base de $\mathbb{Z}^{m}$. Aplicado al camino $0 - 1 - \cdots - m$, esto muestra que $\mathbf{r}_{i} = \mathbf{e}_{i-1} - \mathbf{e}_{i}$, $i = 1, \ldots, m$, es una base de $\Lambda_{A}$; además $\langle \mathbf{r}_{i}, \mathbf{r}_{i+1} \rangle = -1$ y $\langle \mathbf{r}_{i}, \mathbf{r}_{j} \rangle = 0$ si $|i - j| \geq 2$, así que, si $R$ es la matriz de columnas $\mathbf{r}_{i}$, $R^{T}R = A_{\DynA_{m}}$.
+
+($\Leftarrow$) Sea $F = L(T, \mathbf{w})$ y numeremos los vértices de $T$ de $0$ a $m$. Recorramos las aristas de $T$ en orden de distancia a $0$; para la arista $\varepsilon$ que une al vértice $a$ con su hijo $b$, cambiamos, si hace falta, el signo de la coordenada $b$ para que los signos de $\varepsilon$ en $a$ y en $b$ sean opuestos, y luego, si hace falta, el signo de $\mathbf{w}_{\varepsilon}$ para que su signo en $a$ sea $+1$. Cada coordenada $b \neq 0$ cambia solo al procesar la arista de su padre, así que al terminar todo vector es $\mathbf{e}_{a} - \mathbf{e}_{b}$. Por las observaciones anteriores, la bigráfica resultante $F'$ se obtiene de $F$ por conmutaciones, y $q_{F'}$ es $\mathbb{Z}$-equivalente a $q_{F}$. Sea $W$ la matriz de los nuevos vectores. Como $R$ y $W$ son bases de $\Lambda_{A}$, $W = RP$ con $P$ una matriz $\mathbb{Z}$-invertible, y por el \hyperref[lema:gram-linea]{lema~\ref*{lema:gram-linea}}, $A_{F'} = W^{T}W = P^{T}A_{\DynA_{m}}P$. Por lo tanto, $q_{F}$ es de tipo $\DynA_{m}$.
+
+($\Rightarrow$) Si $A_{F} = P^{T}A_{\DynA_{m}}P$, sea $W = RP$, cuyas columnas $\mathbf{w}_{v}$, una por cada vértice $v$ de $F$, están en $\Lambda_{A}$ y cumplen $W^{T}W = A_{F}$. Por el \hyperref[lema:raices-ZN]{lema~\ref*{lema:raices-ZN}} y porque la suma de sus entradas es $0$, cada $\mathbf{w}_{v}$ es de la forma $\pm(\mathbf{e}_{a} - \mathbf{e}_{b})$; sea $\Gamma$ la multigráfica con vértices $\{0, \ldots, m\}$ y una arista $v$ entre $a$ y $b$ por cada vértice $v$ de $F$. Las columnas de $W$ son linealmente independientes, porque $R$ tiene columnas independientes y $P$ es invertible. Por lo tanto, $\Gamma$ no tiene aristas paralelas (darían vectores iguales u opuestos) ni ciclos: si $c_{1}, \ldots, c_{k}$ es un ciclo con aristas $\varepsilon_{i}$ entre $c_{i}$ y $c_{i+1}$, entonces $\mathbf{w}_{\varepsilon_{i}} = s_{i}(\mathbf{e}_{c_{i}} - \mathbf{e}_{c_{i+1}})$ con $s_{i} = \pm 1$ y $\sum_{i} s_{i}\mathbf{w}_{\varepsilon_{i}} = 0$. Así, $\Gamma$ es un bosque con $m$ aristas. Si dos vértices de $F$ son adyacentes, el producto de sus vectores no es cero y las aristas correspondientes comparten un extremo; como $F$ es conexa, las aristas de $\Gamma$ forman un árbol $T$ con $m$ aristas y $m + 1$ vértices. Por el \hyperref[lema:gram-linea]{lema~\ref*{lema:gram-linea}}, $A_{L(T, \mathbf{w})} = W^{T}W = A_{F}$, es decir, $F = L(T, \mathbf{w})$.
+\end{proof}
+
+\begin{lemma}\label{lema:internos}
+Sea $T$ un árbol con al menos dos aristas y $F = L(T, \mathbf{w})$. Una arista $\varepsilon$ de $T$ con extremos $a$ y $b$ es un vértice de corte de $F$ si y solo si $a$ y $b$ tienen grado al menos $2$ en $T$.
+\end{lemma}
+\begin{proof}
+Si $a$ y $b$ tienen grado al menos $2$, $T - \varepsilon$ tiene dos componentes, cada una con al menos una arista, y dos aristas de componentes distintas no comparten extremos; por lo tanto, $F - \varepsilon$ no es conexa. Si, digamos, $a$ tiene grado $1$, entonces $F - \varepsilon = L(T - a, \mathbf{w})$, y la bigráfica de línea de un árbol con al menos una arista es conexa: dos aristas unidas por un camino de $T$ están unidas por un camino de $F$.
+\end{proof}
+
+Con estos dos lemas se obtiene una demostración completa del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}.
+
+\begin{corollary}\label{cor:A-completo}
+Sea $F$ una bigráfica conexa. Entonces $q_{F}$ es de tipo $\DynA$ si y solo si las componentes biconexas de $F$ son $\DynA$-bloques y todo vértice de corte de $F$ pertenece a exactamente dos de ellas.
+\end{corollary}
+\begin{proof}
+Por el \hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}} basta ver que $F$ es de la forma $L(T, \mathbf{w})$ con $T$ un árbol si y solo si se cumplen las dos condiciones. El caso en que $F$ tiene un solo vértice es inmediato, así que supondremos que tiene al menos dos.
+
+Supongamos que $F = L(T, \mathbf{w})$. Para cada vértice $t$ de $T$ de grado al menos $2$, las aristas de $T$ que inciden en $t$ forman en $F$ una gráfica completa $K_{t}$; dos de ellas están unidas por una arista punteada si tienen el mismo signo en $t$ y por una sólida si no, así que $K_{t}$ es un $\DynA$-bloque, con $V_{0}$ y $V_{1}$ formados por las aristas de signo $+1$ y $-1$ en $t$. Cada arista de $F$ está en exactamente un $K_{t}$. Veamos que los $K_{t}$ son las componentes biconexas de $F$. Cada $K_{t}$ es biconexo, así que basta ver que dos aristas $f_{1} \in K_{t}$ y $f_{2} \in K_{t'}$ de $F$, con $t \neq t'$, no están en una misma componente biconexa. Sea $\varepsilon$ la primera arista del camino de $t$ a $t'$ en $T$; sus dos extremos tienen grado al menos $2$, y por la demostración del \hyperref[lema:internos]{lema~\ref*{lema:internos}}, al quitar $\varepsilon$ de $F$ los demás extremos de $f_{1}$ quedan separados de los de $f_{2}$. Una subgráfica biconexa que contuviera a $f_{1}$ y a $f_{2}$ tendría al menos tres vértices y quedaría desconectada al quitar $\varepsilon$, lo cual es imposible. Por último, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}}, los vértices de corte de $F$ son las aristas de $T$ con ambos extremos de grado al menos $2$, y cada una está exactamente en los dos bloques $K_{a}$ y $K_{b}$ de sus extremos.
+
+Recíprocamente, supongamos que se cumplen las dos condiciones, y para cada componente biconexa $B_{j}$ sea $(X_{j}, Y_{j})$ su partición de $\DynA$-bloque. Construimos $T$ con un vértice $b_{j}$ por cada $B_{j}$ y un vértice $\ell_{v}$ por cada vértice $v$ de $F$ que no es de corte. Cada vértice de corte $v$, que está en dos bloques $B_{j}$ y $B_{k}$, da una arista entre $b_{j}$ y $b_{k}$; cada vértice $v$ que no es de corte, y que está en un solo bloque $B_{j}$, da una arista entre $b_{j}$ y $\ell_{v}$. El signo de la arista $v$ en $b_{j}$ es $+1$ si $v \in X_{j}$ y $-1$ si $v \in Y_{j}$, y en $\ell_{v}$ es $+1$. La gráfica $T$ es un árbol: se obtiene del árbol de bloques y vértices de corte de $F$ \citep{harary1971graph} sustituyendo cada vértice de corte, que tiene grado $2$, por una arista, y agregando hojas. Dos vértices distintos $u$ y $v$ de $F$ comparten un extremo en $T$ si y solo si están en un mismo bloque, y en ese caso comparten exactamente uno, porque dos bloques comparten a lo más un vértice. Como los bloques son completos, $u$ y $v$ son adyacentes en $F$ exactamente en ese caso, con una arista punteada si están en la misma parte del bloque, es decir, si sus signos en el extremo común son iguales. Por lo tanto, $F = L(T, \mathbf{w})$.
+\end{proof}

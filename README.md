@@ -6,10 +6,10 @@ Asesor: Dr. Antonio Daniel Rivera López.
 
 ## Versión actual
 
-La versión vigente está en [`Tesis corregida v9/`](Tesis%20corregida%20v9/):
+La versión vigente está en [`Tesis corregida v10/`](Tesis%20corregida%20v10/):
 
-- `tesis/TesisMSc.pdf`: tesis completa, con el apéndice de código (121 páginas).
-- `tesis/TesisMSc_sin_codigo.pdf`: la misma tesis sin el apéndice de código (86 páginas).
+- `tesis/TesisMSc.pdf`: tesis completa, con el apéndice de código (168 páginas).
+- `tesis/TesisMSc_sin_codigo.pdf`: la misma tesis sin el apéndice de código (124 páginas).
 - `tesis/`: fuentes LaTeX (KOMA-Script, LuaLaTeX, natbib).
 - `programa_dn/`: copia del programa que acompaña a la tesis. El apéndice la lee desde
   `../programa_dn/`, por eso está aquí. La versión que se mantiene es la del repositorio
@@ -17,10 +17,13 @@ La versión vigente está en [`Tesis corregida v9/`](Tesis%20corregida%20v9/):
 - `LEEME.md`: cómo compilar y cómo correr el programa.
 - `CAMBIOS*.md`: historial de cambios de cada versión.
 
+La v10 sigue el formato de la guía de la Facultad de Ciencias (Arial 12, doble espacio,
+márgenes de 3 cm, seis capítulos). La v9 se conserva en `Tesis corregida v9/`.
+
 ### Compilar
 
-En `Tesis corregida v9/tesis/`, para cada uno de `TesisMSc_sin_codigo` y `TesisMSc`:
-`lualatex` → `bibtex` → `lualatex` → `lualatex` → `lualatex`. Hay que borrar
+En `Tesis corregida v10/tesis/`, para cada uno de `TesisMSc_sin_codigo` y `TesisMSc`:
+`lualatex` → `bibtex` → `lualatex` → `lualatex` → `lualatex` → `lualatex`. Hay que borrar
 `Kap*/*.aux` y `Resumen/*.aux` entre uno y otro, porque los dos documentos comparten
 esos capítulos.
 

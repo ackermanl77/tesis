@@ -1,0 +1,23 @@
+# Integración continua para GitHub Actions: corre las pruebas en Linux y Windows con cada cambio.
+# Para activarla, copie este archivo a .github/workflows/pruebas.yml en la raíz del repositorio
+# (con programa_dn como raíz).
+name: pruebas
+on: [push, pull_request]
+jobs:
+  pytest:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[pruebas]"
+      - run: python entorno.py
+      - run: python -m pytest -q --cov=dn --cov-report=term-missing
+      - run: python exhaustivo.py 5
+      - run: python verificar_certificados.py 6

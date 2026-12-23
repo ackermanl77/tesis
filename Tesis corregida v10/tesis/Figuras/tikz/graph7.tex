@@ -1,0 +1,24 @@
+% Figura redibujada en TikZ a partir de graph7.png
+\begin{tikzpicture}[
+  v/.style={circle, draw, fill=white, inner sep=0pt, minimum size=0.42cm, font=\footnotesize},
+  vg/.style={v, fill=gray!45},
+  solida/.style={line width=0.6pt},
+  punteada/.style={dotted, line width=0.9pt},
+  burbuja/.style={circle, draw=gray!55, fill=gray!12, line width=0.6pt, inner sep=0pt},
+  arbol/.style={gray!55, line width=2.2pt}]
+\coordinate (n0) at (1,-0.24);
+\coordinate (n1) at (1.96,-0.73);
+\coordinate (n2) at (1.8,-1.8);
+\coordinate (n3) at (0.74,-1.96);
+\coordinate (n4) at (0.24,-1.01);
+\draw[punteada] (n0) -- (n1);
+\draw[solida] (n1) -- (n2);
+\draw[solida] (n2) -- (n3);
+\draw[solida] (n3) -- (n4);
+\draw[solida] (n4) -- (n0);
+\node[v] at (n0) {$x_{n}$};
+\node[v] at (n1) {$x_{1}$};
+\node[v] at (n2) {$x_{2}$};
+\node[v] at (n3) {};
+\node[v] at (n4) {};
+\end{tikzpicture}
