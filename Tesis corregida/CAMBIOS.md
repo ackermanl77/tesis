@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v11) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v12) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V12](#v12-cambios-de-la-v12-respecto-a-la-v11): Cambios de la v12 respecto a la v11
 - [V11](#v11-cambios-de-la-v11-respecto-a-la-v10): Cambios de la v11 respecto a la v10
 - [V10](#v10-cambios-de-la-v10-respecto-a-la-v9): Cambios de la v10 respecto a la v9
 - [V9](#v9-cambios-de-la-v9-respecto-a-la-v8): Cambios de la v9 respecto a la v8
@@ -13,6 +14,52 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V12: Cambios de la v12 respecto a la v11
+
+La tesis no cambia; solo se agrega un cuaderno al programa.
+
+### Cuaderno `programa_dn/Casos_representativos.ipynb`
+- **Catálogo de 19 casos** agrupados por la respuesta correcta:
+  - **tipo D** (8): los tres casos del teorema de pegado (polígono, espejo y espejo
+    degenerado), G1 y G2 de la tesis, ciclos con punteadas, un espejo denso y un D9 al azar;
+  - **positiva de otro tipo** (7): A7, el A-bloque F(4,3), un A8 al azar, E6, E7, el E8 de la
+    tesis y un ciclo con cola que es E7;
+  - **no positiva o no conexa** (4).
+- **Tabla de resultados.** Para cada caso, la respuesta del algoritmo, la del oráculo y el
+  certificado verificado. Los 19 casos coinciden con el oráculo y los 19 certificados se
+  verifican.
+- **Galería** de todos los casos en una figura.
+- **Secciones por caso:**
+  - los pasos del algoritmo en los tres casos del teorema;
+  - las componentes triconexas;
+  - los certificados escritos (matriz P, vector x con q(x) ≤ 0, determinante o
+    componentes);
+  - una animación de flaciones.
+- **«Casos que engañan».** Bigráficas que parecen de tipo D y no lo son. Incluye un
+  experimento que cuelga una arista en cada vértice de G1: en un vértice del núcleo ya no es
+  de tipo D, y en una hoja da D11.
+- **Comparación de cuatro métodos** con tiempos: el lineal, el cúbico, el de inflaciones (más
+  el reconocimiento del diagrama que queda) y el oráculo. Coinciden en los 18 casos conexos.
+- **Explorador interactivo** (ipywidgets). Se elige el caso o una bigráfica al azar con
+  opciones de tipo, n, número de flaciones, semilla y perturbación, y la vista:
+  - resultado;
+  - pasos del algoritmo;
+  - componentes triconexas;
+  - certificado;
+  - comparación de métodos.
+
+  Su función se probó con 125 combinaciones de caso, vista y opciones, sin fallos.
+- **Galería de bigráficas al azar** con opciones, y una celda para escribir bigráficas
+  propias con el mismo formato que la línea de comandos.
+- `Casos_representativos.html` es el cuaderno ya ejecutado, para verlo sin instalar nada.
+- El README del programa enumera los dos archivos nuevos.
+
+### Otros
+- Los registros de cambios de todas las versiones están reunidos en este único `CAMBIOS.md`,
+  igual que en el repositorio de GitHub.
 
 ---
 

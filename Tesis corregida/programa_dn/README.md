@@ -21,6 +21,8 @@ mantener).
 | `dn/visual.py` | Dibujos, secuencias de pasos y animaciones |
 | `Ejemplos_DN.ipynb` | Cuaderno con ejemplos y cuatro opciones de visualización |
 | `Ejemplos_DN.html` | El mismo cuaderno ya ejecutado, para verlo en el navegador |
+| `Casos_representativos.ipynb` | Galería de 19 casos representativos (tipo D, otros tipos, no positivas), certificados, comparación de cuatro métodos y explorador interactivo con opciones |
+| `Casos_representativos.html` | El mismo cuaderno ya ejecutado, para verlo en el navegador |
 | `tests/test_dn.py` | Pruebas con pytest contra el oráculo |
 | `estres.py` | Prueba de estrés con miles de casos aleatorios |
 | `exhaustivo.py` | Todas las bigráficas con n = 4 y n = 5 |
@@ -60,10 +62,10 @@ print(clasificar_D(G))   # Resultado(es_D=True, caso='espejo', nucleo=(3, 4), ..
 ## Cuaderno de ejemplos
 
 ```bash
-jupyter lab Ejemplos_DN.ipynb
+jupyter lab Ejemplos_DN.ipynb             # o Casos_representativos.ipynb
 ```
 
-Sin instalar nada, `Ejemplos_DN.html` se abre en cualquier navegador (las animaciones funcionan; el deslizador de la opción D solo funciona dentro de Jupyter).
+Sin instalar nada, `Ejemplos_DN.html` y `Casos_representativos.html` se abren en cualquier navegador (las animaciones funcionan; el deslizador de la opción D y el explorador de la sección 8 solo funcionan dentro de Jupyter).
 
 ## Verificación
 
