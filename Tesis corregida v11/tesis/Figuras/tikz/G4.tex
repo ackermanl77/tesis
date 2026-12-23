@@ -1,0 +1,22 @@
+% Figura redibujada en TikZ a partir de G4.png (árbol de la búsqueda en profundidad)
+\begin{tikzpicture}[
+  e/.style={ellipse, draw, fill=white, inner sep=0pt, minimum width=1.16cm, minimum height=0.76cm, font=\small},
+  arco/.style={-latex, red!80!black, dashed, line width=0.6pt},
+  fronda/.style={-latex, blue!75!black, line width=0.6pt}]
+\node[e] (v1) at (1.91,-0.46) {1};
+\node[e] (v2) at (1.91,-2.04) {2};
+\node[e] (v3) at (0.86,-3.61) {3};
+\node[e] (v5) at (0.96,-5.22) {5};
+\node[e] (v4) at (2.15,-6.8) {4};
+\node[e] (v6) at (0.96,-8.4) {6};
+\draw[arco] (v1) -- (v2);
+\draw[arco] (v2) -- (v3);
+\draw[arco] (v3) -- (v5);
+\draw[arco] (v5) -- (v4);
+\draw[arco] (v4) -- (v6);
+\draw[fronda] (v3) to[out=80,in=200] (v1);
+\draw[fronda] (v4) -- (v2);
+\draw[fronda] (v4) to[out=70,in=-30] (v1);
+\draw[fronda] (v6) to[out=120,in=230] (v3);
+\draw[fronda] (v6) -- (v5);
+\end{tikzpicture}

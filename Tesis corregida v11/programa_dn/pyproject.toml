@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "programa-dn"
+version = "1.1.0"
+description = "Reconocimiento en tiempo lineal de bigráficas de tipo Dynkin D_n mediante árboles SPQR"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Rey David Gutiérrez Torres" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24,<3",
+    "networkx>=3.0,<4",
+    "passagemath-graphs==10.8.17",
+]
+
+[project.optional-dependencies]
+pruebas = ["pytest>=7", "pytest-cov>=4"]
+notebook = ["matplotlib>=3.7", "ipywidgets>=8", "jupyterlab>=4"]
+
+[project.scripts]
+programa-dn = "dn.__main__:main"
+
+[tool.setuptools]
+packages = ["dn"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

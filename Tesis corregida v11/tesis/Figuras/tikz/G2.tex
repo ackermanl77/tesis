@@ -1,0 +1,43 @@
+% Figura redibujada en TikZ a partir de G2.png (árbol de la búsqueda en profundidad)
+\begin{tikzpicture}[
+  e/.style={ellipse, draw, fill=white, inner sep=0pt, minimum width=1cm, minimum height=0.66cm, font=\small},
+  arco/.style={-latex, red!80!black, dashed, line width=0.6pt},
+  fronda/.style={-latex, blue!75!black, line width=0.6pt}]
+\node[e] (v1) at (3.41,-0.4) {1};
+\node[e] (v2) at (2.36,-1.76) {2};
+\node[e] (v3) at (1.45,-3.12) {3};
+\node[e] (v13) at (2.69,-4.55) {13};
+\node[e] (v4) at (0.95,-4.55) {4};
+\node[e] (v5) at (2,-5.89) {5};
+\node[e] (v6) at (0.95,-7.27) {6};
+\node[e] (v8) at (3.41,-7.27) {8};
+\node[e] (v7) at (0.62,-8.66) {7};
+\node[e] (v9) at (3.41,-8.63) {9};
+\node[e] (v10) at (3.41,-10) {10};
+\node[e] (v11) at (2.36,-11.38) {11};
+\node[e] (v12) at (4.83,-11.38) {12};
+\draw[arco] (v1) -- (v2);
+\draw[arco] (v2) -- (v3);
+\draw[arco] (v3) -- (v4);
+\draw[arco] (v3) -- (v13);
+\draw[arco] (v4) -- (v5);
+\draw[arco] (v5) -- (v6);
+\draw[arco] (v5) -- (v8);
+\draw[arco] (v6) -- (v7);
+\draw[arco] (v8) -- (v9);
+\draw[arco] (v9) -- (v10);
+\draw[arco] (v10) -- (v11);
+\draw[arco] (v10) -- (v12);
+\draw[fronda] (v4) to[out=90,in=200] (v1);
+\draw[fronda] (v13) -- (v2);
+\draw[fronda] (v13) -- (v1);
+\draw[fronda] (v8) to[out=60,in=-80] (v1);
+\draw[fronda] (v6) -- (v4);
+\draw[fronda] (v7) to[out=100,in=250] (v4);
+\draw[fronda] (v7) to[out=20,in=-90] (v5);
+\draw[fronda] (v11) to[out=90,in=230] (v8);
+\draw[fronda] (v11) to[out=80,in=240] (v9);
+\draw[fronda] (v12) to[out=120,in=-30] (v9);
+\draw[fronda] (v12) to[out=100,in=-40] (v8);
+\draw[fronda] (v12) to[out=60,in=-10] (v1);
+\end{tikzpicture}

@@ -1,0 +1,47 @@
+\input{EncabezadoTesisLic}
+\input{simbolos}
+\begin{document}
+\pagenumbering{roman}
+\include{HojaTitulo/HojaTituloLic}
+
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{\textbf{Tabla}}%
+  \renewcommand{\figurename}{\textbf{Figura}}%
+  \renewcommand{\listtablename}{Lista de tablas}%
+  \renewcommand{\listfigurename}{Lista de figuras}%
+  \renewcommand{\contentsname}{Índice general}%
+  \renewcommand{\bibname}{Referencias}%
+  \renewcommand{\refname}{Referencias}}%
+\selectlanguage{spanish}
+
+\hypersetup{linkcolor=black}
+\include{Resumen/Resumen}
+\include{Resumen/Abstract}
+\begingroup\setstretch{1.15}\tableofcontents\endgroup
+\include{Tab_Simbolos/TabSimbolosLic}
+\begingroup\setstretch{1.15}\listoftables\endgroup
+\addcontentsline{toc}{chapter}{\numberline{}Lista de tablas}
+\begingroup\setstretch{1.15}\listoffigures\endgroup
+\addcontentsline{toc}{chapter}{\numberline{}Lista de figuras}
+\clearpage
+\hypersetup{linkcolor=azulenlace}
+\pagenumbering{arabic}
+\include{Kap0/Introduccion}
+\include{Kap1/Kap1}
+\include{Kap2/Kap2}
+\include{Kap3/Kap3}
+\include{Kap4/Kap4}
+\include{Kap5/Kap5}
+\include{Kap6/Kap6}
+\include{Kap7/Kap7}
+\renewcommand{\bibname}{Referencias}
+\renewcommand{\refname}{Referencias}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Referencias}
+\begingroup\setstretch{1}
+\bibliographystyle{plainnat}
+\bibliography{BibliLic}
+\endgroup
+% La versión sin código (TesisLic_sin_codigo.tex) define \sincodigo y omite el apéndice.
+\ifdefined\sincodigo\else\include{Anexos/Anexos}\fi
+\end{document}
