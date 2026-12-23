@@ -1,9 +1,0 @@
-# Versiones exactas con las que se generaron los resultados de la tesis (v8).
-# Python 3.13.18, Linux. Instalar con: pip install -r requirements.lock
-numpy==2.5.3
-networkx==3.7
-passagemath-graphs==10.8.17
-pytest==9.1.1
-pytest-cov==7.1.0
-matplotlib==3.11.2
-ipywidgets==8.1.9
