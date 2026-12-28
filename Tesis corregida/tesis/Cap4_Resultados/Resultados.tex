@@ -4,19 +4,19 @@ El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} se impleme
 
 \section{Implementación}
 
-La implementación usa la biblioteca \texttt{networkx} para los bloques y los vértices de corte, y la clase \texttt{TriconnectivitySPQR} de SageMath \citep{SageTriconexidad} para el árbol SPQR; esta clase implementa el algoritmo de Hopcroft y Tarjan con las correcciones de Gutwenger y Mutzel \citep{HopcroftTarjan1973,Gutwenger2000ALT}. Para no depender de una instalación completa de SageMath se usa el paquete modular \texttt{passagemath-graphs}, que se instala con \texttt{pip}. Los módulos son:
+La implementación usa la biblioteca \texttt{networkx} para los bloques y los puntos de articulación, y la clase \texttt{TriconnectivitySPQR} de SageMath \citep{SageTriconexidad} para el árbol SPQR; esta clase implementa el algoritmo de Hopcroft y Tarjan con las correcciones de Gutwenger y Mutzel \citep{HopcroftTarjan1973,Gutwenger2000ALT}. Para no depender de una instalación completa de SageMath se usa el paquete modular \texttt{passagemath-graphs}, que se instala con \texttt{pip}. Los módulos son:
 
 \begin{center}
 \begin{tabular}{p{4.2cm}p{10cm}}
 \toprule
 Módulo & Contenido \\
 \midrule
-\texttt{bigrafica.py} & Bigráficas, matriz de Cartan y marco $\Phi(G)$. \\
+\texttt{bigrafica.py} & Bigráficas, matriz asociada y marco $\Phi(G)$. \\
 \texttt{abloques.py} & \textsc{EsABloque} y la prueba de tipo $\DynA$ (\hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}). \\
 \texttt{clasificador.py} & El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}: bloques, árbol SPQR, regla de estilos y núcleos. \\
-\texttt{oraculo.py} & Prueba algebraica independiente (\hyperref[sec:oraculo]{sección~\ref*{sec:oraculo}}). \\
+\texttt{oraculo.py} & Criterio algebraico independiente (\hyperref[sec:oraculo]{sección~\ref*{sec:oraculo}}). \\
 \texttt{generador.py} & Bigráficas aleatorias por flaciones y la familia densa \texttt{espejo\_denso}. \\
-\texttt{hopcroft\_tarjan.py} & Búsqueda en profundidad, lowpt, orden $\phi$ y caminos del \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}. \\
+\texttt{hopcroft\_tarjan.py} & Recorrido en profundidad, lowpt, orden $\phi$ y caminos de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}. \\
 \texttt{inflaciones.py} & El \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}, para comparar tiempos. \\
 \texttt{cubico.py} & El algoritmo cúbico de Pérez, Abarca y Rivera, caso simétrico, para comparar tiempos. \\
 \bottomrule
@@ -24,25 +24,25 @@ Módulo & Contenido \\
 \end{center}
 
 El módulo \texttt{hopcroft\_tarjan.py} implementa la primera fase del algoritmo de Hopcroft y Tarjan cuidando dos detalles que es fácil pasar por alto: el orden $\phi$ se calcula con los números de recorrido de los vértices y no con sus etiquetas, y el número 1 se asigna al vértice en el que empieza el recorrido, cualquiera que sea.
-La búsqueda es además iterativa, para que no falle por el límite de recursión de Python en gráficas grandes. Así, el módulo reproduce las tablas de lowpt, el orden $\phi$ y los caminos de $G_{1,1}$ del \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}.
+El recorrido es además iterativo, para que no falle por el límite de recursión de Python en gráficas grandes. Así, el módulo reproduce las tablas de lowpt, el orden $\phi$ y los caminos de $G_{1,1}$ de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}.
 
-\section{Un oráculo independiente}\label{sec:oraculo}
+\section{Un criterio algebraico independiente}\label{sec:oraculo}
 
-Para comprobar el algoritmo hace falta una prueba que no comparta ninguna idea con él. Se usa el siguiente hecho: la matriz de Cartan $A$ de una forma unitaria cambia a $P^{T}AP$ con $\det P = \pm 1$ bajo un cambio de variable entero, así que $\det A$ es un invariante de $\mathbb{Z}$-equivalencia.
+Para comprobar el algoritmo hace falta una prueba que no comparta ninguna idea con él. Se usa el siguiente hecho: la matriz asociada $A$ de una forma unitaria cambia a $P^{T}AP$ con $\det P = \pm 1$ bajo un cambio de variable entero, así que $\det A$ es un invariante de $\mathbb{Z}$-equivalencia.
 Para los diagramas de Dynkin vale $n + 1$ para $\DynA_{n}$, $4$ para $\DynD_{n}$ y $3$, $2$ y $1$ para $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$.
-Por el \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}}, una bigráfica conexa con $n \geq 4$ vértices es de tipo $\DynD_{n}$ si y solo si su matriz de Cartan es definida positiva y tiene determinante $4$.
-El oráculo calcula los menores principales con la eliminación de Bareiss, que usa solo aritmética entera exacta; la matriz es definida positiva si y solo si todos son positivos (criterio de Sylvester).
+Por el \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}}, una bigráfica conexa con $n \geq 4$ vértices es de tipo $\DynD_{n}$ si y solo si su matriz asociada es definida positiva y tiene determinante $4$.
+Este \textbf{criterio algebraico} calcula los menores principales con la eliminación de Bareiss, que usa solo aritmética entera exacta; la matriz es definida positiva si y solo si todos son positivos (criterio de Sylvester).
 
 \section{Verificación}
 
 \subsection{Casos aleatorios}
 
-Los casos de prueba aleatorios se generan partiendo de $\DynA_{n}$, $\DynD_{n}$ o $\DynE_{n}$, aplicando entre 5 y 120 flaciones al azar (descartando las que producen aristas dobles) y permutando los vértices; las flaciones preservan el tipo Dynkin. Para obtener casos negativos se cambia el valor de una o dos entradas de la matriz. En cada caso se compara la respuesta del algoritmo con la del oráculo.
+Los casos de prueba aleatorios se generan partiendo de $\DynA_{n}$, $\DynD_{n}$ o $\DynE_{n}$, aplicando entre 5 y 120 flaciones al azar (descartando las que producen aristas dobles) y permutando los vértices; las flaciones preservan el tipo Dynkin. Para obtener casos negativos se cambia el valor de una o dos entradas de la matriz. En cada caso se compara la respuesta del algoritmo con la del criterio algebraico.
 
 En las pruebas aleatorias aparecen los tres casos del \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}}.
-De las 7\,786 bigráficas de tipo $\DynD$ con $4 \leq n \leq 30$, 3\,746 se reconocieron por un núcleo poligonal, 2\,302 por un núcleo espejo y 1\,738 (22\,\%) por el espejo degenerado, un caso que no aparece en los dos ejemplos del \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} y que es fácil pasar por alto.
+De las 7\,786 bigráficas de tipo $\DynD$ con $4 \leq n \leq 30$, 3\,746 se reconocieron por un núcleo poligonal, 2\,302 por un núcleo espejo y 1\,738 (22\,\%) por el espejo degenerado, un caso que no aparece en los dos ejemplos de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} y que es fácil pasar por alto.
 Los rechazos son 2\,701 bigráficas de tipo $\DynA$, 375 de tipo $\DynE$, 337 no conexas y 8\,801 conexas que no son definidas positivas.
-Las pruebas unitarias incluyen también los ejemplos $G_{1}$ y $G_{2}$, los diagramas $\DynD_{n}$ con $4 \leq n \leq 12$, el contraejemplo de la observación del \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}, la familia densa de la \hyperref[sec:tiempos]{sección~\ref*{sec:tiempos}}, los casos del 4-ciclo de la \hyperref[obs:c4]{observación~\ref*{obs:c4}} (sin hojas, con una hoja en $z_{1}$, con una hoja en $a$ y con hojas en ambos) y una prueba de que la respuesta no cambia al conmutar signos y permutar vértices.
+Las pruebas unitarias incluyen también los ejemplos $G_{1}$ y $G_{2}$, los diagramas $\DynD_{n}$ con $4 \leq n \leq 12$, el contraejemplo de la observación de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}, la familia densa de la \hyperref[sec:tiempos]{sección~\ref*{sec:tiempos}}, los casos del 4-ciclo de la \hyperref[obs:c4]{observación~\ref*{obs:c4}} (sin hojas, con una hoja en $z_{1}$, con una hoja en $a$ y con hojas en ambos) y una prueba de que la respuesta no cambia al conmutar signos y permutar vértices.
 
 \subsection{Comprobación exhaustiva hasta siete vértices}
 
@@ -60,7 +60,7 @@ Como comprobación adicional, a cada representante se le aplicó una conmutació
 \subsection{Negativos difíciles}
 
 Las bigráficas aleatorias que no son de tipo $\DynD$ suelen rechazarse en los primeros pasos del algoritmo, por ejemplo porque tienen dos bloques que no son $\DynA$-bloques.
-Para someter a prueba la parte más delicada, el análisis del árbol SPQR, se generaron 2\,000 casos de cada una de cinco familias de bigráficas que no son de tipo $\DynD$ pero se le parecen (programa \texttt{negativos.py}): positivas de tipo $\DynA_{n}$ con $4 \leq n \leq 30$; positivas de tipo $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$; bigráficas de tipo $\DynD_{n}$ con una sola entrada cambiada; bigráficas de la familia densa con una sola entrada cambiada; y bigráficas que no son definidas positivas pero tienen determinante 4, igual que $\DynD_{n}$, y que por lo tanto engañarían a una prueba que solo mirara el determinante.
+Para someter a prueba la parte más delicada, el análisis del árbol SPQR, se generaron 2\,000 casos de cada una de cinco familias de bigráficas que no son de tipo $\DynD$, pero se le parecen (programa \texttt{negativos.py}): positivas de tipo $\DynA_{n}$ con $4 \leq n \leq 30$; positivas de tipo $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$; bigráficas de tipo $\DynD_{n}$ con una sola entrada cambiada; bigráficas de la familia densa con una sola entrada cambiada; y bigráficas que no son definidas positivas, pero tienen determinante 4, igual que $\DynD_{n}$, y que, por lo tanto, engañarían a una prueba que solo mirara el determinante.
 La \hyperref[tab:negativos]{tabla~\ref*{tab:negativos}} muestra en qué paso las rechaza el algoritmo.
 
 \begin{table}[H]
@@ -105,7 +105,7 @@ Negativos difíciles, $4 \leq n \leq 30$ & 10\,000 & 0 & 0 \\
 Pruebas unitarias (\texttt{pytest}) & 39 & -- & 0 \\
 \bottomrule
 \end{tabular}
-\caption{Comparación del algoritmo con el oráculo algebraico.}
+\caption{Comparación del algoritmo con el criterio algebraico.}
 \label{tab:verificacion}
 \end{table}
 
@@ -118,14 +118,14 @@ Se construye con la demostración del \hyperref[teo:pegado]{teorema~\ref*{teo:pe
 \item Si la respuesta es ``no'', el certificado depende de la causa: las componentes conexas, si $G$ no es conexa; un vector entero $\mathbf{x} \neq \mathbf{0}$ con $q_{G}(\mathbf{x}) \leq 0$, obtenido por eliminación simétrica, si $q_{G}$ no es positiva; o el determinante de $A_{G}$, si $q_{G}$ es positiva y $\det A_{G} \neq 4$, lo que por el \hyperref[lema:tipo-unico]{lema~\ref*{lema:tipo-unico}} excluye el tipo $\DynD_{n}$.
 \end{itemize}
 Se calcularon y verificaron los certificados de todos los representantes módulo isomorfismo y conmutación con $4 \leq n \leq 7$ (18, 193, 4\,316 y 192\,817 bigráficas; programa \texttt{verificar\_certificados.py}): todos se verifican, y los positivos son exactamente los 3, 11, 29 y 70 representantes de tipo $\DynD_{n}$.
-Así, el criterio de la \hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}} funciona como un tercer oráculo, distinto del clasificador combinatorio y del de Cholesky y determinante.
+Así, el criterio de la \hyperref[sec:prueba-pegado]{sección~\ref*{sec:prueba-pegado}} funciona como una tercera verificación, distinta del clasificador combinatorio y del criterio algebraico.
 Las pruebas automáticas verifican además 400 certificados de bigráficas aleatorias con hasta 14 vértices y los de la familia densa.
 Construir el certificado positivo cuesta $O(n^{2})$ operaciones, por el sistema triangular; verificarlo con el producto de matrices cuesta $O(n^{3})$, así que el certificado sirve para dar confianza en una respuesta, no para acelerarla.
 
 \section{Tiempo de ejecución}\label{sec:tiempos}
 
 Se comparan cuatro métodos: el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}; el algoritmo cúbico de Pérez, Abarca y Rivera \citep{PerezAbarcaRivera2018}, en una implementación propia de su caso simétrico (módulo \texttt{cubico.py}: inflaciones con búsqueda de aristas punteadas en $O(n)$, a lo más $\ell(n)$ iteraciones y reconocimiento final del diagrama de Dynkin); la factorización de Cholesky en punto flotante seguida del determinante, que es lo que haría en la práctica una prueba algebraica rápida; y el algoritmo de inflaciones ingenuo.
-La implementación del algoritmo cúbico se comprobó contra el oráculo: da el mismo tipo Dynkin que el oráculo en todos los representantes con $4 \leq n \leq 6$ y en todas las bigráficas conexas de una muestra aleatoria de 5\,000 con $4 \leq n \leq 30$.
+La implementación del algoritmo cúbico se comprobó contra el criterio algebraico: da el mismo tipo Dynkin que este en todos los representantes con $4 \leq n \leq 6$ y en todas las bigráficas conexas de una muestra aleatoria de 5\,000 con $4 \leq n \leq 30$.
 Los tres primeros métodos están escritos en Python con \texttt{numpy}; la factorización de Cholesky se ejecuta en código compilado (LAPACK).
 
 Para cada tamaño $n$ se generaron cinco bigráficas distintas y cada método se ejecutó tres veces sobre cada una; las figuras muestran la media de las quince mediciones y, como barras, su desviación estándar.
@@ -175,13 +175,13 @@ $n$ & $m$ & SPQR (ms) & cúbico (ms) & Cholesky (ms) \\
 
 Entre $n = 640$ y $n = 2\,560$, la pendiente en escala logarítmica es 0.97 para el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}, lo que corresponde a un crecimiento lineal; 2.16 para el algoritmo cúbico, que en estas bigráficas hace bastante menos que el peor caso de $\ell(n) = n(n-1)$ inflaciones; y 2.85 para la factorización de Cholesky.
 Con $n = 2\,560$, el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} es 27 veces más rápido que Cholesky y 272 veces más rápido que el algoritmo cúbico.
-La factorización de Cholesky es más rápida para $n \leq 320$ porque corre en código compilado, y el algoritmo cúbico es más rápido solo con $n = 10$. Las desviaciones estándar son pequeñas frente a estas diferencias, salvo para los tiempos menores de un milisegundo, que dependen más del sistema.
+La factorización de Cholesky es más rápida para $n \leq 320$ porque se ejecuta en código compilado, y el algoritmo cúbico es más rápido solo con $n = 10$. Las desviaciones estándar son pequeñas frente a estas diferencias, salvo para los tiempos menores de un milisegundo, que dependen más del sistema.
 El algoritmo de inflaciones ingenuo tarda $7.4 \pm 0.5$\,s con $n = 160$.
 
 \paragraph{Bigráficas densas.} Una bigráfica de tipo $\DynD_{n}$ puede tener $\Theta(n^{2})$ aristas.
 Por ejemplo, el núcleo espejo $B = (K_{1} \cup K_{2}) - ab$ en el que $K_{1}$ y $K_{2}$ son gráficas completas con $n/2 + 1$ vértices, todas sus aristas son punteadas salvo las de $K_{2}$ que inciden en $a$, que son sólidas, tiene $n(n+2)/4 - 2$ aristas y es de tipo $\DynD_{n}$ por el \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}} (función \texttt{espejo\_denso} del módulo \texttt{generador}); en las mediciones se permutaron sus vértices al azar.
 En esta familia el tamaño de la entrada ya es cuadrático en $n$, de modo que un algoritmo lineal en $n + m$ no tiene ventaja asintótica sobre uno de $O(n^{2})$ operaciones en el número de vértices.
-La \hyperref[fig:tiempos-densas]{figura~\ref*{fig:tiempos-densas}} lo confirma: con $n = 640$ y $m = 102\,718$, el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} tarda $0.85 \pm 0.03$\,s, el algoritmo cúbico $1.70 \pm 0.27$\,s y la factorización de Cholesky, que corre en código compilado, $4.7 \pm 0.4$\,ms.
+La \hyperref[fig:tiempos-densas]{figura~\ref*{fig:tiempos-densas}} lo confirma: con $n = 640$ y $m = 102\,718$, el \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} tarda $0.85 \pm 0.03$\,s, el algoritmo cúbico $1.70 \pm 0.27$\,s y la factorización de Cholesky, que se ejecuta en código compilado, $4.7 \pm 0.4$\,ms.
 Entre $n = 160$ y $n = 640$, el tiempo del \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} crece como $m^{1.18}$, algo más que linealmente, probablemente por el manejo de memoria de las estructuras de Python con cien mil aristas.
 
 \begin{figure}[!htbp]

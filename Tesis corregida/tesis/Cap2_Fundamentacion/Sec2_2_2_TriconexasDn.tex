@@ -13,7 +13,7 @@ Un ciclo de una bigráfica es \textbf{sin cuerdas} (o \textbf{inducido}) si no e
 
 La restricción a ciclos sin cuerdas es esencial.
 En la bigráfica de la \hyperref[fig:condicion-ciclo]{figura~\ref*{fig:condicion-ciclo}}, los dos ciclos sin cuerdas, $1\text{-}2\text{-}3\text{-}4\text{-}5\text{-}6\text{-}1$ y $1\text{-}6\text{-}7\text{-}8\text{-}1$, tienen tres aristas punteadas cada uno, así que la bigráfica cumple la condición de ciclo; en cambio, el ciclo exterior $1\text{-}2\text{-}\cdots\text{-}8\text{-}1$, que tiene la cuerda $1\text{-}6$, tiene cuatro.
-Además, esta bigráfica es definida positiva con matriz de Cartan de determinante $1$, es decir, de tipo $\DynE_{8}$: la condición de ciclo por sí sola no basta para ser de tipo $\DynD_{n}$.
+Además, esta bigráfica es definida positiva con matriz asociada de determinante $1$, es decir, de tipo $\DynE_{8}$: la condición de ciclo por sí sola no basta para ser de tipo $\DynD_{n}$.
 
 \begin{figure}[!htbp]
 \centering
@@ -48,7 +48,7 @@ El \textbf{marco} $\Phi(G)$ de una bigráfica $G$ es su gráfica subyacente, es 
 Sean:
 \begin{itemize}
   \item una bigráfica cíclica $H = x_{1} - x_{2} - \cdots - x_{h} - x_{1}$, con todos los $x_{i}$ distintos y $h \geq 2$, que cumple la condición de ciclo (si $h = 2$, $H$ consiste en dos aristas paralelas entre $x_{1}$ y $x_{2}$, una sólida y una punteada). A $H$ se le llama el \textbf{$\DynD$-núcleo};
-  \item bigráficas $F_{1}, \ldots, F_{h}$ de tipo $\DynA$ tales que $F_{i}$ contiene la arista $x_{i}x_{i+1}$ (con $x_{h+1} = x_{1}$) con el mismo estilo que en $H$, los vértices $x_{i}$ y $x_{i+1}$ son internos en $F_{i}$ (no son vértices de corte de $F_{i}$), y las $F_{i}$ no comparten vértices salvo $V(F_{i}) \cap V(F_{i+1}) = \{x_{i+1}\}$ (índices módulo $h$; si $h = 2$, $V(F_{1}) \cap V(F_{2}) = \{x_{1}, x_{2}\}$).
+  \item bigráficas $F_{1}, \ldots, F_{h}$ de tipo $\DynA$ tales que $F_{i}$ contiene la arista $x_{i}x_{i+1}$ (con $x_{h+1} = x_{1}$) con el mismo estilo que en $H$, los vértices $x_{i}$ y $x_{i+1}$ son internos en $F_{i}$ (no son puntos de articulación de $F_{i}$), y las $F_{i}$ no comparten vértices salvo $V(F_{i}) \cap V(F_{i+1}) = \{x_{i+1}\}$ (índices módulo $h$; si $h = 2$, $V(F_{1}) \cap V(F_{2}) = \{x_{1}, x_{2}\}$).
 \end{itemize}
 La suma de bigráficas $F_{1} + \cdots + F_{h}$, en la que un par de aristas paralelas de estilos opuestos se cancela, es el \textbf{pegado de $\DynD$-núcleo} de $H$ y $F_{1}, \ldots, F_{h}$.
 \end{definition}
@@ -66,7 +66,7 @@ En esta sección se demuestra el \hyperref[teo:pegado]{teorema~\ref*{teo:pegado}
 La demostración es independiente de la de \citep{AbarcaRivera2016}: representa cada vértice de la bigráfica por un vector de $\mathbb{Z}^{N}$ con dos entradas $\pm 1$, de modo que la bigráfica queda descrita por una gráfica auxiliar $\Gamma$, y el tipo Dynkin se lee de la forma de $\Gamma$.
 En la \hyperref[sec:vectores-A]{sección~\ref*{sec:vectores-A}} se vio que las bigráficas de tipo $\DynA$ corresponden a los árboles; aquí se ve que las de tipo $\DynD$ corresponden a las gráficas con un solo ciclo.
 
-Usamos la notación y los resultados de la \hyperref[sec:vectores-A]{sección~\ref*{sec:vectores-A}}: las gráficas signadas $(\Gamma, \mathbf{w})$, sus bigráficas de línea $L(\Gamma, \mathbf{w})$, el \hyperref[lema:raices-ZN]{lema~\ref*{lema:raices-ZN}}, el \hyperref[lema:gram-linea]{lema~\ref*{lema:gram-linea}}, la caracterización del tipo $\DynA$ por árboles (\hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}) y la descripción de sus vértices de corte (\hyperref[lema:internos]{lema~\ref*{lema:internos}}).
+Usamos la notación y los resultados de la \hyperref[sec:vectores-A]{sección~\ref*{sec:vectores-A}}: las gráficas signadas $(\Gamma, \mathbf{w})$, sus bigráficas de línea $L(\Gamma, \mathbf{w})$, el \hyperref[lema:raices-ZN]{lema~\ref*{lema:raices-ZN}}, el \hyperref[lema:gram-linea]{lema~\ref*{lema:gram-linea}}, la caracterización del tipo $\DynA$ por árboles (\hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}) y la descripción de sus puntos de articulación (\hyperref[lema:internos]{lema~\ref*{lema:internos}}).
 
 \minisec{Gráficas con un ciclo y tipo \texorpdfstring{$\DynD$}{D}}
 
@@ -114,7 +114,7 @@ Sea $x_{i} = c_{i}$ y, para cada $i$, sea $\Gamma_{i}$ el árbol formado por las
 Sea $F_{i} = L(\Gamma_{i}, \mathbf{w})$. Veamos que $G$ es el pegado de $\DynD$-núcleo de $F_{1}, \ldots, F_{h}$ y del núcleo $H = x_{1} - \cdots - x_{h} - x_{1}$, en el que la arista $x_{i}x_{i+1}$ es punteada si $\sigma_{i+1} = +1$ y sólida si $\sigma_{i+1} = -1$.
 \begin{itemize}
 \item $H$ cumple la condición de ciclo, porque tiene un número impar de aristas punteadas; si $h = 2$, tiene una punteada y una sólida.
-\item Cada $F_{i}$ es de tipo $\DynA$ por el \hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}. Contiene la arista $x_{i}x_{i+1}$, porque $c_{i}$ y $c_{i+1}$ comparten en $\Gamma_{i}$ exactamente el vértice $p_{i+1}$, con el estilo de $H$. Como $c_{i}$ y $c_{i+1}$ tienen una hoja como extremo en $\Gamma_{i}$, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}} no son vértices de corte de $F_{i}$.
+\item Cada $F_{i}$ es de tipo $\DynA$ por el \hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}. Contiene la arista $x_{i}x_{i+1}$, porque $c_{i}$ y $c_{i+1}$ comparten en $\Gamma_{i}$ exactamente el vértice $p_{i+1}$, con el estilo de $H$. Como $c_{i}$ y $c_{i+1}$ tienen una hoja como extremo en $\Gamma_{i}$, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}} no son puntos de articulación de $F_{i}$.
 \item Como los árboles $T_{j}$ no comparten aristas entre sí ni con el ciclo, $V(F_{i}) \cap V(F_{i+1}) = \{x_{i+1}\}$ si $h \geq 3$, $V(F_{1}) \cap V(F_{2}) = \{x_{1}, x_{2}\}$ si $h = 2$, y las $F_{i}$ no consecutivas no comparten vértices.
 \item $G = F_{1} + \cdots + F_{h}$.
 Si $u$ y $v$ son adyacentes en $G$, comparten exactamente un extremo $p$ en $\Gamma$, que está en un único árbol $T_{j}$; todas las aristas de $\Gamma$ que inciden en $p$ son de $T_{j}$ o son $c_{j-1}$ y $c_{j}$, así que $u$ y $v$ son adyacentes en $F_{j-1}$ con el mismo estilo, y en ninguna otra $F_{i}$.
@@ -125,7 +125,7 @@ Recíprocamente, toda arista de $F_{i}$ proviene de un extremo común en $T_{i+1
 Como cada vértice $x_{i}$ está en exactamente dos de las $F_{j}$ y los demás vértices en una sola, $n = m_{1} + \cdots + m_{h} - h$.
 Por el \hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}}, $F_{i} = L(T_{i}, \mathbf{w}^{i})$ para un árbol $T_{i}$ con $m_{i}$ aristas; tomamos los $T_{i}$ con conjuntos de vértices disjuntos.
 Las aristas $x_{i}$ y $x_{i+1}$ de $T_{i}$ son adyacentes en $F_{i}$, así que comparten un extremo $t_{i}$.
-Como no son vértices de corte de $F_{i}$, que tiene al menos dos vértices, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}} cada una tiene una hoja como otro extremo; sean $\ell_{i}^{-}$ y $\ell_{i}^{+}$ las hojas de $x_{i}$ y de $x_{i+1}$.
+Como no son puntos de articulación de $F_{i}$, que tiene al menos dos vértices, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}} cada una tiene una hoja como otro extremo; sean $\ell_{i}^{-}$ y $\ell_{i}^{+}$ las hojas de $x_{i}$ y de $x_{i+1}$.
 
 Construimos la gráfica signada $\Gamma$ cuyo conjunto de vértices es la unión de los conjuntos $V(T_{i}) \setminus \{\ell_{i}^{-}, \ell_{i}^{+}\}$.
 Un vértice $v$ de $G$ que no está en $H$ está en una sola $F_{i}$ y le corresponde la misma arista de $T_{i}$, con los mismos signos; ninguno de sus extremos es una de las hojas quitadas.
@@ -154,7 +154,7 @@ Para la bigráfica $G_{2}$ de la \hyperref[sec:ejemplos-g]{sección~\ref*{sec:ej
 La gráfica signada $\Gamma$ (\hyperref[figura:gamma-g2]{figura~\ref*{figura:gamma-g2}}) tiene seis vértices y seis aristas, y su único ciclo es el par de aristas paralelas $3$ y $4$ entre los vértices $c_{1}$ y $c_{2}$ (el vértice $c_{i}$ corresponde a la coordenada $\mathbf{e}_{i}$).
 La coordenada $c_{1}$ corresponde al $\DynA$-bloque $K_{1} = \{1, 2, 3, 4\}$: los vértices de signo $+1$ en ella son $3$ y $4$ y los de signo $-1$ son $1$ y $2$, que es la partición de $K_{1}$ (con la copia punteada de la arista $34$).
 La coordenada $c_{2}$ corresponde a $K_{2} = \{3, 4, 5, 6\}$, con partición $\{3, 6\}$ y $\{4, 5\}$ (con la copia sólida de $34$). Las coordenadas $c_{3}$ a $c_{6}$ son hojas.
-En el vértice $c_{1}$ de $\Gamma$ las aristas $3$ y $4$ tienen el mismo signo ($\sigma = +1$) y en el vértice $c_{2}$ signos opuestos ($\sigma = -1$); hay un solo $\sigma_{i} = +1$, de modo que el ciclo es desbalanceado y $\det W = \pm 2$.
+En el vértice $c_{1}$ de $\Gamma$ las aristas $3$ y $4$ tienen el mismo signo ($\sigma = +1$) y en el vértice $c_{2}$ signos opuestos ($\sigma = -1$); hay un solo $\sigma_{i} = +1$, de modo que el ciclo no es balanceado y $\det W = \pm 2$.
 Se comprueba directamente que $\langle \mathbf{w}_{u}, \mathbf{w}_{v} \rangle$ es la entrada $(u, v)$ de $A_{G_{2}}$; por ejemplo, $\langle \mathbf{w}_{3}, \mathbf{w}_{4} \rangle = 1 - 1 = 0$, de acuerdo con que $3$ y $4$ no son adyacentes en $G_{2}$, aunque sí lo son en $F_{1}$ y en $F_{2}$.
 
 \begin{figure}[!htbp]
@@ -190,13 +190,13 @@ Lo que aporta esta sección es una demostración elemental y autocontenida del t
 La demostración es constructiva, y el programa la usa para producir un certificado verificable de cada respuesta positiva (\hyperref[sec:certificados]{sección~\ref*{sec:certificados}}).
 
 \paragraph{Relación con el tipo $\DynE$.} Los vectores de norma $2$ de $\mathbb{Z}^{N}$ generan sistemas de raíces de tipos $\DynA$ y $\DynD$ solamente, y los tipos $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$ solo aparecen con $n \leq 8$.
-Por lo tanto, si $n > 8$, una bigráfica conexa es positiva si y solo si es la bigráfica de línea de un árbol o de una gráfica signada con un ciclo desbalanceado.
+Por lo tanto, si $n > 8$, una bigráfica conexa es positiva si y solo si es la bigráfica de línea de un árbol o de una gráfica signada con un ciclo no balanceado.
 Esta es la razón de fondo de la observación de la \hyperref[sec:comparacion]{sección~\ref*{sec:comparacion}}: para $n > 8$, reconocer los tipos $\DynA$ y $\DynD$ basta para decidir la positividad.
 
 
 \subsubsection{Idea general del reconocimiento con componentes triconexas}\label{sec:idea}
 
-En un pegado de $\DynD$-núcleo, todos los bloques que no contienen al núcleo son bloques de las $F_{i}$, y por lo tanto $\DynA$-bloques. El bloque que contiene al núcleo está formado por el ciclo $H$ y, sobre cada arista $x_{i}x_{i+1}$, el $\DynA$-bloque $K_{i}$ de $F_{i}$ que la contiene. Al calcular las componentes triconexas del marco de ese bloque ocurre lo siguiente:
+En un pegado de $\DynD$-núcleo, todos los bloques que no contienen al núcleo son bloques de las $F_{i}$ y, por lo tanto, $\DynA$-bloques. El bloque que contiene al núcleo está formado por el ciclo $H$ y, sobre cada arista $x_{i}x_{i+1}$, el $\DynA$-bloque $K_{i}$ de $F_{i}$ que la contiene. Al calcular las componentes triconexas del marco de ese bloque ocurre lo siguiente:
 \begin{enumerate}
   \item El núcleo aparece como un \textbf{polígono} (nodo S del árbol SPQR) cuando $h \geq 3$.
   \item Cada $K_{i}$ con al menos tres vértices aparece como una componente aparte (un triángulo o un $K_{m}$ triconexo), unida al polígono a través de un \textbf{enlace} (nodo P) que contiene la arista real $x_{i}x_{i+1}$.
@@ -349,14 +349,14 @@ $G_{1,2}$ y $G_{1,3}$ son $\DynA$-bloques. Los árboles generados por el recorri
 \begin{figure}[!htbp]
 \centering
 \input{Figuras/tikz/G3}
-\caption{Árbol generado por la búsqueda en profundidad en $G_{1, 1}$.}
+\caption{Árbol generado por el recorrido en profundidad en $G_{1, 1}$.}
 \label{figura:recorridoG1}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
 \input{Figuras/tikz/G4}
-\caption{Árbol generado por la búsqueda en profundidad en $G_{2}$.}
+\caption{Árbol generado por el recorrido en profundidad en $G_{2}$.}
 \label{figura:recorridoG2}
 \end{figure}
 
@@ -416,7 +416,7 @@ Los caminos generados en $G_{1, 1}$ son:
 5: $5 \hookrightarrow 2$ & \\
 \end{tabular}\\
 
-En $G_{1, 1}$ la búsqueda detecta solo pares de separación de tipo 1: $\{3, 4\}$, $\{1, 3\}$ y $\{2, 3\}$. El par $\{2, 4\}$ también es de separación, pero no aparece por separado: es el otro par de vértices no consecutivos del polígono $1$-$2$-$3$-$4$ que resulta de mezclar los triángulos $(1, 2, 3)$ y $(1, 3, 4)$, como predice el \hyperref[lema:pares-phi]{lema~\ref*{lema:pares-phi}}.
+En $G_{1, 1}$ el recorrido detecta solo pares de separación de tipo 1: $\{3, 4\}$, $\{1, 3\}$ y $\{2, 3\}$. El par $\{2, 4\}$ también es de separación, pero no aparece por separado: es el otro par de vértices no consecutivos del polígono $1$-$2$-$3$-$4$ que resulta de mezclar los triángulos $(1, 2, 3)$ y $(1, 3, 4)$, como predice el \hyperref[lema:pares-phi]{lema~\ref*{lema:pares-phi}}.
 
 El ordenamiento de $\phi$ en $G_{2}$ da el siguiente resultado:
 \begin{center}
@@ -865,10 +865,10 @@ La copia $C$ entre $1$ y $3$ no aparece en el resultado final porque los polígo
 \end{figure}
 
 Por el \hyperref[lema:2.8]{lema~\ref*{lema:2.8}}, todas estas componentes excepto (e) son $\DynA$-bloques: sus triángulos tienen una o tres aristas punteadas.
-La componente (e) es el polígono $1\text{-}2\text{-}3\text{-}4$, con una sola arista punteada, así que cumple la condición de ciclo y es el $\DynD$-núcleo. Además, ninguno de sus vértices es vértice de corte de $G_{1}$ (los bloques $G_{1,2}$ y $G_{1,3}$ cuelgan de $7$ y de $5$).
+La componente (e) es el polígono $1\text{-}2\text{-}3\text{-}4$, con una sola arista punteada, así que cumple la condición de ciclo y es el $\DynD$-núcleo. Además, ninguno de sus vértices es punto de articulación de $G_{1}$ (los bloques $G_{1,2}$ y $G_{1,3}$ cuelgan de $7$ y de $5$).
 Por el \hyperref[teo:caracterizacion]{teorema~\ref*{teo:caracterizacion}} del \hyperref[cap:algoritmo]{capítulo~\ref*{cap:algoritmo}}, $G_{1}$ es de tipo $\DynD_{10}$.
 
-En $G_{2}$ el par de separación $\{3,4\}$ no tiene arista real: es un núcleo de longitud 2. Las dos copias de la arista virtual llevan estilos opuestos, sólida en (a) y punteada en (b); con ellos ambas componentes son $\DynA$-bloques, $F[\{3,6\},\{4,5\}]$ y $F[\{1,2\},\{3,4\}]$. Por lo tanto, $G_{2}$ es de tipo $\DynD_{6}$. Ambas conclusiones coinciden con el oráculo algebraico: las matrices de Cartan de $G_{1}$ y $G_{2}$ son definidas positivas con determinante 4.
+En $G_{2}$ el par de separación $\{3,4\}$ no tiene arista real: es un núcleo de longitud 2. Las dos copias de la arista virtual llevan estilos opuestos, sólida en (a) y punteada en (b); con ellos ambas componentes son $\DynA$-bloques, $F[\{3,6\},\{4,5\}]$ y $F[\{1,2\},\{3,4\}]$. Por lo tanto, $G_{2}$ es de tipo $\DynD_{6}$. Ambas conclusiones coinciden con el criterio algebraico (\hyperref[sec:oraculo]{sección~\ref*{sec:oraculo}}): las matrices asociadas a $G_{1}$ y $G_{2}$ son definidas positivas con determinante 4.
 
 \begin{figure}[!htbp]
     \begin{subfigure}[b]{0.5\textwidth}

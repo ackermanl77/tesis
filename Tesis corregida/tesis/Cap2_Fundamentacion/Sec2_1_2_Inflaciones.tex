@@ -39,7 +39,7 @@ Consideremos el cambio de variable entero $\mathbf{y} = E_{sr}^{d}\mathbf{x}$, e
     \end{bmatrix}
 \end{equation*}
 
-y por tanto podemos concluir que $T_{sr}^{d}$ como cambio de variable tiene el mismo efecto que sustituir $x_{s}$ por $x_{s} + dx_{r}$.\\ \textquestiondown Qué efecto tiene $T_{sr}^{d}$ sobre una forma unitaria $q$? Supongamos que $q$ tiene matriz asociada $A = \left[a_{ij}\right]$ y sea
+y, por lo tanto, podemos concluir que $T_{sr}^{d}$ como cambio de variable tiene el mismo efecto que sustituir $x_{s}$ por $x_{s} + dx_{r}$.\\ \textquestiondown Qué efecto tiene $T_{sr}^{d}$ sobre una forma unitaria $q$? Supongamos que $q$ tiene matriz asociada $A = \left[a_{ij}\right]$ y sea
 \begin{equation*}
     q'(\mathbf{x}) = \frac{1}{2}\mathbf{x}^{T}\left(E_{sr}^{d}\right)^{T} A E_{sr}^{d}\,\mathbf{x}
 \end{equation*}
@@ -338,7 +338,7 @@ Supongamos que $\mathbf{x}$ es una raíz de $q$, entonces
 \begin{equation*}
 q'\left(T_{rs}^{+}\left(\mathbf{x}\right)\right) = q\left(T_{rs}^{-}\left(T_{rs}^{+} \left(\mathbf{x}\right)\right)\right) = q\left(\mathbf{x}\right) = 1
 \end{equation*}
-y por tanto $T_{rs}^{+}\left(\mathbf{x}\right)$ es una raíz de $q'$. Esto nos dice que de hecho $T_{rs}^{+}$ es una función biyectiva entre los conjuntos $S\left(q\right)$ y $S\left(q'\right)$, e inyectiva en los conjuntos $R\left(q\right)$ y $R\left(q'\right)$. De aquí concluimos que $\left|S\left(q\right)\right| =  \left|S\left(q'\right)\right|$ y que $\left|R\left(q\right)\right| \leq \left|R\left(q'\right)\right|$; mostraremos que esta desigualdad es estricta.
+y, por lo tanto, $T_{rs}^{+}\left(\mathbf{x}\right)$ es una raíz de $q'$. Esto nos dice que, de hecho, $T_{rs}^{+}$ es una función biyectiva entre los conjuntos $S\left(q\right)$ y $S\left(q'\right)$, e inyectiva en los conjuntos $R\left(q\right)$ y $R\left(q'\right)$. De aquí concluimos que $\left|S\left(q\right)\right| =  \left|S\left(q'\right)\right|$ y que $\left|R\left(q\right)\right| \leq \left|R\left(q'\right)\right|$; mostraremos que esta desigualdad es estricta.
 \paragraph{}
 Denotamos con $\mathbf{e_{k}} = \left(d_{1}, d_{2},\dots,d_{n}\right)$ al vector canónico tal que $d_{k} = 1$ y $d_{i} = 0$ para todo $i \neq k$. Sea $\mathbf{z} = \mathbf{e_{s}} - \mathbf{e_{r}} $. Notamos que 
 \begin{equation*}
@@ -352,7 +352,7 @@ Finalmente, si denotamos por $q_{1}, q_{2},q_{3},\ldots$ a la sucesión de valor
 \left|R(q_{1})\right| & < \left|R\left(q_{2}\right)\right| < \left|R\left(q_{3}\right)\right| < \cdots 
 \end{split}
 \end{equation*}
-Si estas sucesiones fuesen infinitas, eventualmente contradiríamos que $R\left(q_{i}\right) \subseteq S\left(q_{i}\right)$; por lo tanto, el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} solamente puede hacer un número finito de iteraciones de ciclo \textbf{mientras}.
+Si estas sucesiones fuesen infinitas, tarde o temprano contradiríamos que $R\left(q_{i}\right) \subseteq S\left(q_{i}\right)$; por lo tanto, el \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} solamente puede hacer un número finito de iteraciones de ciclo \textbf{mientras}.
 Una breve vista al pseudocódigo nos muestra que esto ocurre cuando $\textbf{B}_{q}$ ya no contiene aristas punteadas, por lo que al término de este ciclo $\textbf{B}_{q}$ contiene solamente aristas sólidas.
 Como habíamos supuesto que $q$ es positiva y como cada $q_{i}$ es $\mathbb{Z}$-equivalente a $q$, por el \hyperref[lema:1.3]{lema~\ref*{lema:1.3}} la forma final $q'$ es positiva y, por el \hyperref[lema:1.7]{lema~\ref*{lema:1.7}}, cada componente conexa de $\textbf{B}_{q'}$ es un diagrama de Dynkin.
 Para terminar la demostración del \hyperref[teorema:1.6]{teorema~\ref*{teorema:1.6}} falta ver que $\textbf{B}_{q'}$ es conexa y que el diagrama que se obtiene no depende del camino seguido.
@@ -597,7 +597,7 @@ Por ejemplo, toda gráfica conexa es automáticamente $1$-conexa y toda gráfica
 De hecho, por definición tenemos que si $G$ es una gráfica $k$-conexa, entonces también es $\left(k - 1\right)$-conexa, $\left(k - 2\right)$-conexa, etc. Otro ejemplo: las gráficas circulares son gráficas biconexas ($2$-conexas).
 Ahora supongamos que $\textbf{B}_{q}$ es biconexa y que $q$ es de tipo $\DynA_{n}$; mostraremos que $\textbf{B}_{q}$ es un $\DynA$-bloque.\\
 Primero mostraremos que $\textbf{B}_{q}$ debe ser una gráfica completa. Supongamos que no es así y sea $S$ el conjunto de vértices más pequeño tal que al borrarlos de $\textbf{B}_{q}$ la gráfica se vuelve disconexa y defínase $\kappa = |S|$.
-Sabemos que $\textbf{B}_{q}$ es $2$-conexa, y además que la ausencia de la arista $u \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); v$ porque $\textbf{B}_{q}$ no es completa) nos permite obtener una gráfica disconexa borrando todos los vértices excepto $u$ y $v$; por lo tanto tenemos que $2 \leq \kappa \leq n-2$.
+Sabemos que $\textbf{B}_{q}$ es $2$-conexa, y además que la ausencia de la arista $u \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); v$ porque $\textbf{B}_{q}$ no es completa) nos permite obtener una gráfica disconexa borrando todos los vértices excepto $u$ y $v$; por lo tanto, $2 \leq \kappa \leq n-2$.
 Seleccionamos cualesquiera $\kappa - 2$ vértices del conjunto $S$ y los borramos de la gráfica $\textbf{B}_{q}$ para obtener otra gráfica $\textbf{B}_{q}^{'}$. Por la definición de $S$ sabemos que $\textbf{B}_{q}^{'}$ es una gráfica biconexa pero no triconexa ($3$-conexa).
 Es decir, en $\textbf{B}_{q}^{'}$ existen dos vértices $x$ e $y$ tales que al borrarlos de $B_{q}^{'}$ se obtiene una gráfica con al menos dos componentes conexas; sean $\mathcal{B}_{0}$ y $\mathcal{B}_{1}$ dos de ellas.
 Consideremos el camino más corto $x \leadsto y$ que inicia en $x$, pasa solamente por vértices de $\mathcal{B}_{0}$ y termina en $y$, juntemos este camino con el camino más corto $y \leadsto x$ que inicia en $y$, pasa solamente por vértices de $\mathcal{B}_{1}$ y termina en $x$.
@@ -620,7 +620,7 @@ Si $x$ e $y$ son adyacentes, cada camino forma con la arista $xy$ un ciclo induc
 \end{center}
 Aquí $z \in \mathcal{B}_{0}$, $w \in \mathcal{B}_{1}$ y no existe la arista $z \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); w$ (en otro caso $\textbf{B}_{q}$ seguiría conectada después de quitar los vértices $x$ e $y$).
 Otra vez mediante el uso del \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}} se puede demostrar que no importa cuáles aristas sean sólidas o punteadas, esta gráfica no es de tipo $\DynA_{4}$: en cada uno de los $2^{5}$ casos la forma es no positiva o tiene determinante $4$, es decir, es de tipo $\DynD_{4}$.
-Esto contradice el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}}; por lo tanto tenemos:\\
+Esto contradice el \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}}; por lo tanto, tenemos:\\
 \begin{lemma}
 Si $q:\mathbb{Z}^{n} \rightarrow \mathbb{Z}$ es una forma unitaria de tipo $\DynA_{n}$ y si $\textbf{B}_{q}$ es una bigráfica biconexa, entonces $\textbf{B}_{q}$ es una bigráfica completa.
 \label{lema:2.7}
@@ -655,8 +655,8 @@ Podemos ``deshilar'' a $\textbf{B}_{q}$ en dos etapas: en la primera quitamos to
 Para mostrar que este método de ``deshilado'' funciona, supongamos que $m \ge 0$ y $m^{'} \ge 0$ y sean $V_{0} = \{x_{1}, \ldots, x_{m}\}$ y $V_{1} = \{x_{m+1}, \ldots, x_{m+m'}\}$ los conjuntos que definen a $F_{m,m^{'}}$ . Sea $x_{r}$ incidente en $x_{n-1}$.
 \begin{itemize}
 \item Si $x_{r} = x_{n}$, entonces la arista $x_{n-1} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$ se sustituye por $x_{n-1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$.
-\item Para todos los $x_{r}$ tales que exista una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{1}$ y el arrastre forma una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$; por lo tanto luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista punteada.
-\item Para todos los $x_{r}$ tales que exista una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{0}$ y el arrastre forma una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$; por lo tanto luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista sólida.
+\item Para todos los $x_{r}$ tales que exista una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{1}$ y el arrastre forma una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$; por lo tanto, luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista punteada.
+\item Para todos los $x_{r}$ tales que exista una arista sólida $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n-1}$ se tiene que $x_{r} \in V_{0}$ y el arrastre forma una arista punteada $x_{r} \tikz[baseline=-0.1ex]\draw [dotted] (0,0.05) -- (1,0.05); x_{n}$ que se cancela con la arista $x_{r} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$; por lo tanto, luego de aplicar $T_{n-1 n}^{-}$ en el vértice $x_{n}$ no incide ninguna arista sólida.
 \end{itemize}
 De lo anterior concluimos que al aplicar $T_{n-1 n}^{-}$ a $F_{m, m^{'}}$ se obtiene $F_{m, m^{'}-1}$ unida con una arista sólida $x_{n-1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); x_{n}$; luego, por inducción, la sucesión de inflaciones $\left(T_{i i+1}^{-}\right)_{i=n-1}^{m+1}$ sobre la gráfica $F_{m,m^{'}}$ produce la gráfica $F_{m,1}$ unida con $x_{m+1} \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05);
 \cdots \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05);  x_{n}$.
@@ -854,7 +854,7 @@ Las componentes biconexas de una gráfica particionan al conjunto de aristas.
 \label{lemma:2.11}
 \end{lemma}
 \begin{proof}
-Cada arista es por sí misma una subgráfica biconexa, y por lo tanto pertenece a una subgráfica biconexa maximal; por otro lado, ninguna arista puede pertenecer a dos componentes biconexas, porque, si este fuera el caso, podríamos pegar ambas componentes por medio de la arista que tienen en común, mostrando así que no eran maximales.
+Cada arista es por sí misma una subgráfica biconexa y, por lo tanto, pertenece a una subgráfica biconexa maximal; por otro lado, ninguna arista puede pertenecer a dos componentes biconexas, porque, si este fuera el caso, podríamos pegar ambas componentes por medio de la arista que tienen en común, mostrando así que no eran maximales.
 \end{proof}
 Del \hyperref[teorema:2.5]{teorema~\ref*{teorema:2.5}} y del \hyperref[lemma:2.9]{lema~\ref*{lemma:2.9}} se concluye que si $q$ es de tipo $\DynA_{n}$, entonces las componentes biconexas de $\textbf{B}_{q}$ son $\DynA$-bloques.
 Supongamos que $\mathcal{B}_{1}, \mathcal{B}_{2}, \ldots, \mathcal{B}_{t}$ son las componentes biconexas de $\textbf{B}_{q}$, y formemos una nueva gráfica $T$ de vértices $\{1, 2, \ldots, t\}$, donde cada arista $i \tikz[baseline=-0.1ex]\draw (0,0.05) -- (1,0.05); j$ representa que $\mathcal{B}_{i}$ y $\mathcal{B}_{j}$, con $i \neq j$, tienen un vértice en común (este debe ser un punto de articulación de $\textbf{B}_{q}$).
@@ -884,7 +884,7 @@ Una forma unitaria $q$ es de tipo $\DynA_{n}$ si y solo si $\textbf{B}_{q}$ es c
 \label{corolario:2.13}
 \end{corollary}
 La argumentación de esta sección sigue a \citep{Barot1999ACO} y omite algunos detalles de las sucesiones de inflaciones y deflaciones, sobre todo en el \hyperref[lemma:2.10]{lema~\ref*{lemma:2.10}} y en la dirección ($\Rightarrow$) del \hyperref[teorema:2.12]{teorema~\ref*{teorema:2.12}}; debe leerse como la idea de la demostración.
-En la sección siguiente se da una demostración completa e independiente del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}} (\hyperref[cor:A-completo]{corolario~\ref*{cor:A-completo}}), con un argumento distinto basado en vectores de $\mathbb{Z}^{N}$, que también se usa en el \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} para el tipo $\DynD$.
+En la sección siguiente se da una demostración completa e independiente del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}} (\hyperref[cor:A-completo]{corolario~\ref*{cor:A-completo}}), con un argumento distinto basado en vectores de $\mathbb{Z}^{N}$, que también se usa en la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}} para el tipo $\DynD$.
 
 \subsubsection{El tipo \texorpdfstring{$\DynA$}{A} mediante vectores}\label{sec:vectores-A}
 
@@ -945,7 +945,7 @@ Por el \hyperref[lema:gram-linea]{lema~\ref*{lema:gram-linea}}, $A_{L(T, \mathbf
 \end{proof}
 
 \begin{lemma}\label{lema:internos}
-Sea $T$ un árbol con al menos dos aristas y $F = L(T, \mathbf{w})$. Una arista $\varepsilon$ de $T$ con extremos $a$ y $b$ es un vértice de corte de $F$ si y solo si $a$ y $b$ tienen grado al menos $2$ en $T$.
+Sea $T$ un árbol con al menos dos aristas y $F = L(T, \mathbf{w})$. Una arista $\varepsilon$ de $T$ con extremos $a$ y $b$ es un punto de articulación de $F$ si y solo si $a$ y $b$ tienen grado al menos $2$ en $T$.
 \end{lemma}
 \begin{proof}
 Si $a$ y $b$ tienen grado al menos $2$, $T - \varepsilon$ tiene dos componentes, cada una con al menos una arista, y dos aristas de componentes distintas no comparten extremos; por lo tanto, $F - \varepsilon$ no es conexa. Si, digamos, $a$ tiene grado $1$, entonces $F - \varepsilon = L(T - a, \mathbf{w})$, y la bigráfica de línea de un árbol con al menos una arista es conexa: dos aristas unidas por un camino de $T$ están unidas por un camino de $F$.
@@ -954,7 +954,7 @@ Si $a$ y $b$ tienen grado al menos $2$, $T - \varepsilon$ tiene dos componentes,
 Con estos dos lemas se obtiene una demostración completa del \hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}.
 
 \begin{corollary}\label{cor:A-completo}
-Sea $F$ una bigráfica conexa. Entonces $q_{F}$ es de tipo $\DynA$ si y solo si las componentes biconexas de $F$ son $\DynA$-bloques y todo vértice de corte de $F$ pertenece a exactamente dos de ellas.
+Sea $F$ una bigráfica conexa. Entonces $q_{F}$ es de tipo $\DynA$ si y solo si las componentes biconexas de $F$ son $\DynA$-bloques y todo punto de articulación de $F$ pertenece a exactamente dos de ellas.
 \end{corollary}
 \begin{proof}
 Por el \hyperref[lema:tipoA-arbol]{lema~\ref*{lema:tipoA-arbol}} basta ver que $F$ es de la forma $L(T, \mathbf{w})$ con $T$ un árbol si y solo si se cumplen las dos condiciones. El caso en que $F$ tiene un solo vértice es inmediato, así que supondremos que tiene al menos dos.
@@ -964,12 +964,12 @@ Para cada vértice $t$ de $T$ de grado al menos $2$, las aristas de $T$ que inci
 Cada arista de $F$ está en exactamente un $K_{t}$. Veamos que los $K_{t}$ son las componentes biconexas de $F$. Cada $K_{t}$ es biconexo, así que basta ver que dos aristas $f_{1} \in K_{t}$ y $f_{2} \in K_{t'}$ de $F$, con $t \neq t'$, no están en una misma componente biconexa.
 Sea $\varepsilon$ la primera arista del camino de $t$ a $t'$ en $T$; sus dos extremos tienen grado al menos $2$, y por la demostración del \hyperref[lema:internos]{lema~\ref*{lema:internos}}, al quitar $\varepsilon$ de $F$ los demás extremos de $f_{1}$ quedan separados de los de $f_{2}$.
 Una subgráfica biconexa que contuviera a $f_{1}$ y a $f_{2}$ tendría al menos tres vértices y quedaría desconectada al quitar $\varepsilon$, lo cual es imposible.
-Por último, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}}, los vértices de corte de $F$ son las aristas de $T$ con ambos extremos de grado al menos $2$, y cada una está exactamente en los dos bloques $K_{a}$ y $K_{b}$ de sus extremos.
+Por último, por el \hyperref[lema:internos]{lema~\ref*{lema:internos}}, los puntos de articulación de $F$ son las aristas de $T$ con ambos extremos de grado al menos $2$, y cada una está exactamente en los dos bloques $K_{a}$ y $K_{b}$ de sus extremos.
 
-Recíprocamente, supongamos que se cumplen las dos condiciones, y para cada componente biconexa $B_{j}$ sea $(X_{j}, Y_{j})$ su partición de $\DynA$-bloque. Construimos $T$ con un vértice $b_{j}$ por cada $B_{j}$ y un vértice $\ell_{v}$ por cada vértice $v$ de $F$ que no es de corte.
-Cada vértice de corte $v$, que está en dos bloques $B_{j}$ y $B_{k}$, da una arista entre $b_{j}$ y $b_{k}$; cada vértice $v$ que no es de corte, y que está en un solo bloque $B_{j}$, da una arista entre $b_{j}$ y $\ell_{v}$.
+Recíprocamente, supongamos que se cumplen las dos condiciones, y para cada componente biconexa $B_{j}$ sea $(X_{j}, Y_{j})$ su partición de $\DynA$-bloque. Construimos $T$ con un vértice $b_{j}$ por cada $B_{j}$ y un vértice $\ell_{v}$ por cada vértice $v$ de $F$ que no es punto de articulación.
+Cada punto de articulación $v$, que está en dos bloques $B_{j}$ y $B_{k}$, da una arista entre $b_{j}$ y $b_{k}$; cada vértice $v$ que no es punto de articulación, y que está en un solo bloque $B_{j}$, da una arista entre $b_{j}$ y $\ell_{v}$.
 El signo de la arista $v$ en $b_{j}$ es $+1$ si $v \in X_{j}$ y $-1$ si $v \in Y_{j}$, y en $\ell_{v}$ es $+1$.
-La gráfica $T$ es un árbol: se obtiene del árbol de bloques y vértices de corte de $F$ \citep{harary1971graph} sustituyendo cada vértice de corte, que tiene grado $2$, por una arista, y agregando hojas.
+La gráfica $T$ es un árbol: se obtiene del árbol de bloques y puntos de articulación de $F$ \citep{harary1971graph} sustituyendo cada punto de articulación, que tiene grado $2$, por una arista, y agregando hojas.
 Dos vértices distintos $u$ y $v$ de $F$ comparten un extremo en $T$ si y solo si están en un mismo bloque, y en ese caso comparten exactamente uno, porque dos bloques comparten a lo más un vértice.
 Como los bloques son completos, $u$ y $v$ son adyacentes en $F$ exactamente en ese caso, con una arista punteada si están en la misma parte del bloque, es decir, si sus signos en el extremo común son iguales. Por lo tanto, $F = L(T, \mathbf{w})$.
 \end{proof}

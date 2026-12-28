@@ -1,8 +1,8 @@
 # Tesis corregida — Clasificación algorítmica en gráficas de tipo Dn
 
-Versión vigente de la tesis (v15), para el grado de Licenciado en Ciencias. Sigue el formato de la
+Versión vigente de la tesis (v16), para el grado de Licenciado en Ciencias. Sigue el formato de la
 guía de la Facultad de Ciencias. El historial de cambios de todas las versiones, de la v1 a la
-v15, está en `CAMBIOS.md`.
+v16, está en `CAMBIOS.md`.
 
 ```
 Tesis corregida/
@@ -16,7 +16,7 @@ Tesis corregida/
 │   └── Cap6_Discusion/         Capítulo 6
 ├── programa_dn/      Código en Python (también aparece completo en el Apéndice A) y los cuadernos
 │                     Ejemplos_DN.ipynb y Casos_representativos.ipynb
-├── CAMBIOS.md        Historial de cambios de todas las versiones (v1 a v15)
+├── CAMBIOS.md        Historial de cambios de todas las versiones (v1 a v16)
 └── LEEME.md          Este archivo
 ```
 

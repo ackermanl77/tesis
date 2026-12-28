@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v15) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v16) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V16](#v16-cambios-de-la-v16-respecto-a-la-v15): Cambios de la v16 respecto a la v15
 - [V15](#v15-cambios-de-la-v15-respecto-a-la-v14): Cambios de la v15 respecto a la v14
 - [V14](#v14-cambios-de-la-v14-respecto-a-la-v13): Cambios de la v14 respecto a la v13
 - [V13](#v13-cambios-de-la-v13-respecto-a-la-v12): Cambios de la v13 respecto a la v12
@@ -17,6 +18,76 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V16: Cambios de la v16 respecto a la v15
+
+Revisión de ortografía y de terminología. Se hicieron tres pasadas sobre todos los capítulos,
+el resumen, el abstract y el anexo:
+
+1. **Términos frente a la literatura.** Se compararon contra los artículos y libros de
+   `Libros y articulos`:
+   - Abarca Sotelo (2011), Abarca y Rivera (2014, 2016) y Pérez, Abarca y Rivera (2018).
+   - Pérez y Rivera (2018), Barot, Jiménez y de la Peña (2019), Jiménez González y Mróz (2023)
+     y Mróz y Zając (2025).
+   - Hopcroft y Tarjan (1973), Gutwenger y Mutzel (2001) y Vo (1983).
+   - Las notas manuscritas de componentes triconexas y del recorrido en profundidad.
+2. **Ortografía.** Se usó hunspell con el diccionario es_MX sobre las fuentes y el PDF.
+3. **Gramática y puntuación.** Se usó LanguageTool 6.6 (español). Cada aviso se revisó a mano:
+   la mayoría eran falsos positivos causados por las fórmulas.
+
+No se encontraron palabras mal escritas. Lo que cambió:
+
+### Terminología
+
+| Antes | Ahora | Motivo |
+| --- | --- | --- |
+| «oráculo (algebraico)» (13 veces, incluidos los títulos de la sección 4.2 y del anexo) | «criterio algebraico» o «verificación» | «Oráculo» no aparece en ninguna referencia; la prueba es el criterio de Sylvester más el determinante, que la literatura llama así |
+| «matriz de Cartan» de una bigráfica o forma (7) | «matriz asociada» | Es la matriz $A_q$ definida en la sección 2.1.1. En la literatura «matriz de Cartan» se reserva para los diagramas de Dynkin, y la matriz general se llama «cuasi-Cartan» |
+| «vértice(s) de corte» (26) | «punto(s) de articulación» | Es el término de Abarca Sotelo (2011), de Abarca y Rivera (2014) y de la propia tesis en la sección 2.2.1; antes se usaban los dos |
+| «búsqueda en profundidad» y «la búsqueda» (15) | «recorrido en profundidad» | Es el término de Abarca y Rivera (2014), citado en ese mismo lugar, de Abarca Sotelo (2011) y de las notas; antes se usaban los dos. «Búsqueda de caminos» y «búsqueda de aristas» no cambian |
+| «ciclo desbalanceado» (3) | «ciclo no balanceado» | Se unifica con «no balanceadas», que ya se usaba en el capítulo 3 y en la Discusión |
+| «equivale a la de un diagrama de Dynkin» (Resumen); «is equivalent» (Abstract) | «es $\mathbb{Z}$-equivalente a la forma de…»; «is $\mathbb{Z}$-equivalent» | Es la relación exacta del teorema de Gabriel y Roiter |
+
+Se conservan, porque son las traducciones directas de la literatura:
+- «bigráfica» (*bigraph*);
+- «$\DynA$-bloque» (*A-block*) y «$\DynD$-núcleo» y «pegado» (*D-core gluing*);
+- «marco» (*frame*), «extensión espejo» (*mirror*) y «estilo» de una arista (*style*);
+- «ensamble de árbol» (*tree assemblage*) y «flación»;
+- «par de separación», «arista virtual», «polígono» y «enlace» (*bond*).
+
+«Certificado» viene de la literatura de algoritmos certificadores y también se conserva.
+
+### Ortografía y redacción
+
+- Concordancia: «del/en el \hyperref…{subsección…}» pasa a «de la/en la subsección» (5 lugares,
+  heredados del reagrupamiento de la v10).
+- Anglicismos:
+  - «eventualmente contradiríamos» pasa a «tarde o temprano contradiríamos»;
+  - «corre en código compilado» y «las corre automáticamente» pasan a «se ejecuta» y
+    «las ejecuta»;
+  - «la suma corre sobre» pasa a «la suma recorre».
+- Comas en marcadores del discurso, según la Ortografía de la RAE (unos 20 lugares):
+  - «por lo tanto», «por tanto», «de hecho», «en efecto» y «en particular»;
+  - «Es decir que el lema» pasa a «Es decir, el lema»;
+  - antes de «pero» en el capítulo 4.
+- «agregar a cada una una nueva arista» pasa a «agregar a cada una de ellas una nueva arista».
+
+### No cambian
+
+- Los nombres de los archivos del programa (`oraculo.py` y otros), porque el anexo los cita
+  tal cual.
+- Las etiquetas `\label`.
+
+### Comprobaciones
+
+- `TesisLic` (170 páginas) y `TesisLic_sin_codigo` (126) compilan sin errores ni
+  referencias indefinidas.
+- Ninguno de los 46 teoremas, lemas, proposiciones, corolarios y definiciones queda partido
+  entre dos páginas.
+- Una segunda pasada de LanguageTool sobre la v16 solo deja falsos positivos (fórmulas,
+  nombres de archivo y la hoja del jurado).
 
 ---
 
