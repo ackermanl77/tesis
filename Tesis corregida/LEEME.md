@@ -1,8 +1,8 @@
 # Tesis corregida — Clasificación algorítmica en gráficas de tipo Dn
 
-Versión vigente de la tesis (v16), para el grado de Licenciado en Ciencias. Sigue el formato de la
+Versión vigente de la tesis (v17), para el grado de Licenciado en Ciencias. Sigue el formato de la
 guía de la Facultad de Ciencias. El historial de cambios de todas las versiones, de la v1 a la
-v16, está en `CAMBIOS.md`.
+v17, está en `CAMBIOS.md`.
 
 ```
 Tesis corregida/
@@ -16,7 +16,7 @@ Tesis corregida/
 │   └── Cap6_Discusion/         Capítulo 6
 ├── programa_dn/      Código en Python (también aparece completo en el Apéndice A) y los cuadernos
 │                     Ejemplos_DN.ipynb y Casos_representativos.ipynb
-├── CAMBIOS.md        Historial de cambios de todas las versiones (v1 a v16)
+├── CAMBIOS.md        Historial de cambios de todas las versiones (v1 a v17)
 └── LEEME.md          Este archivo
 ```
 
@@ -45,7 +45,7 @@ Si `passagemath-graphs` no se instala en Windows, usar WSL (Ubuntu) con
 
 - La tesis compila sin errores ni caracteres faltantes con LuaLaTeX (TeX Live 2023): 170 páginas (126 sin el código).
 - 39 pruebas unitarias de pytest (`programa_dn/tests/`), todas aprobadas.
-- Verificación exhaustiva contra el oráculo algebraico (`exhaustivo.py`,
+- Verificación exhaustiva contra el criterio algebraico (`exhaustivo.py`,
   `exhaustivo_conmutacion.py`, `negativos.py`): todas las bigráficas con n = 4 y n = 5
   (59 778 casos), todas las de n = 6 y n = 7 salvo isomorfismo y conmutación
   (197 133 representantes), 10 000 negativos difíciles y 50 000 casos aleatorios con

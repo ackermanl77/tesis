@@ -10,7 +10,7 @@ mantener).
 | Archivo | Qué hace |
 | --- | --- |
 | `dn/bigrafica.py` | Bigráficas, matriz de Cartan y marco Φ(G) |
-| `dn/oraculo.py` | Oráculo algebraico exacto: D_n ⇔ positiva y det = 4 (Bareiss) |
+| `dn/criterio_algebraico.py` | Criterio algebraico exacto: D_n ⇔ positiva y det = 4 (Bareiss) |
 | `dn/generador.py` | Bigráficas aleatorias de tipo A, D, E por flaciones |
 | `dn/abloques.py` | A-bloques y prueba de tipo A (Corolario 2.1.23) |
 | `dn/hopcroft_tarjan.py` | DFS, lowpt1, lowpt2, orden φ y caminos (Subsec. 2.2.1) |
@@ -23,7 +23,7 @@ mantener).
 | `Ejemplos_DN.html` | El mismo cuaderno ya ejecutado, para verlo en el navegador |
 | `Casos_representativos.ipynb` | Galería de 19 casos representativos (tipo D, otros tipos, no positivas), certificados, comparación de cuatro métodos y explorador interactivo con opciones |
 | `Casos_representativos.html` | El mismo cuaderno ya ejecutado, para verlo en el navegador |
-| `tests/test_dn.py` | Pruebas con pytest contra el oráculo |
+| `tests/test_dn.py` | Pruebas con pytest contra el criterio algebraico |
 | `estres.py` | Prueba de estrés con miles de casos aleatorios |
 | `exhaustivo.py` | Todas las bigráficas con n = 4 y n = 5 |
 | `dn/cubico.py` | Algoritmo cúbico de Pérez, Abarca y Rivera (2018), caso simétrico, para comparar |

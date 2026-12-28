@@ -8,7 +8,7 @@ Categorías:
   densa+1  lo mismo a partir de la familia densa espejo_denso;
   det4     no definidas positivas pero con determinante 4, el de D_n: una prueba
            que solo mirara el determinante las aceptaría.
-Para cada caso se comprueba que el oráculo dice "no es D" y que el clasificador
+Para cada caso se comprueba que el criterio algebraico dice "no es D" y que el clasificador
 también; además se cuenta en qué paso lo rechaza el clasificador. Los rechazos
 en la última etapa ("el bloque especial no es un pegado de D-núcleo") son los
 que dependen del árbol SPQR y de la regla de estilos.
@@ -19,7 +19,7 @@ import networkx as nx
 import numpy as np
 from dn import Bigrafica, clasificar_D
 from dn.generador import aleatoria, espejo_denso
-from dn.oraculo import tipo_dynkin_oraculo
+from dn.criterio_algebraico import tipo_dynkin_algebraico
 
 
 def det_entero(A):
@@ -68,9 +68,9 @@ def generar(cat, rng):
             A = aleatoria("D", rng.randint(4, 20), pasos=rng.randint(5, 80), rng=rng)
             for _ in range(rng.randint(1, 4)):
                 A = un_cambio(A, rng)
-            if det_entero(A) != 4 or tipo_dynkin_oraculo(A) != "no positiva":
+            if det_entero(A) != 4 or tipo_dynkin_algebraico(A) != "no positiva":
                 continue
-        if conexa(A) and not tipo_dynkin_oraculo(A).startswith("D"):
+        if conexa(A) and not tipo_dynkin_algebraico(A).startswith("D"):
             return A
 
 

@@ -7,14 +7,14 @@ El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}} se impleme
 La implementación usa la biblioteca \texttt{networkx} para los bloques y los puntos de articulación, y la clase \texttt{TriconnectivitySPQR} de SageMath \citep{SageTriconexidad} para el árbol SPQR; esta clase implementa el algoritmo de Hopcroft y Tarjan con las correcciones de Gutwenger y Mutzel \citep{HopcroftTarjan1973,Gutwenger2000ALT}. Para no depender de una instalación completa de SageMath se usa el paquete modular \texttt{passagemath-graphs}, que se instala con \texttt{pip}. Los módulos son:
 
 \begin{center}
-\begin{tabular}{p{4.2cm}p{10cm}}
+\begin{tabular}{p{4.9cm}p{9.3cm}}
 \toprule
 Módulo & Contenido \\
 \midrule
 \texttt{bigrafica.py} & Bigráficas, matriz asociada y marco $\Phi(G)$. \\
 \texttt{abloques.py} & \textsc{EsABloque} y la prueba de tipo $\DynA$ (\hyperref[corolario:2.13]{corolario~\ref*{corolario:2.13}}). \\
 \texttt{clasificador.py} & El \hyperref[alg:clasificacionD]{algoritmo~\ref*{alg:clasificacionD}}: bloques, árbol SPQR, regla de estilos y núcleos. \\
-\texttt{oraculo.py} & Criterio algebraico independiente (\hyperref[sec:oraculo]{sección~\ref*{sec:oraculo}}). \\
+\texttt{criterio\_algebraico.py} & Criterio algebraico independiente (\hyperref[sec:criterio-algebraico]{sección~\ref*{sec:criterio-algebraico}}). \\
 \texttt{generador.py} & Bigráficas aleatorias por flaciones y la familia densa \texttt{espejo\_denso}. \\
 \texttt{hopcroft\_tarjan.py} & Recorrido en profundidad, lowpt, orden $\phi$ y caminos de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}. \\
 \texttt{inflaciones.py} & El \hyperref[alg:algoritmoInflaciones]{algoritmo~\ref*{alg:algoritmoInflaciones}}, para comparar tiempos. \\
@@ -26,7 +26,7 @@ Módulo & Contenido \\
 El módulo \texttt{hopcroft\_tarjan.py} implementa la primera fase del algoritmo de Hopcroft y Tarjan cuidando dos detalles que es fácil pasar por alto: el orden $\phi$ se calcula con los números de recorrido de los vértices y no con sus etiquetas, y el número 1 se asigna al vértice en el que empieza el recorrido, cualquiera que sea.
 El recorrido es además iterativo, para que no falle por el límite de recursión de Python en gráficas grandes. Así, el módulo reproduce las tablas de lowpt, el orden $\phi$ y los caminos de $G_{1,1}$ de la \hyperref[cap:clasificacion]{subsección~\ref*{cap:clasificacion}}.
 
-\section{Un criterio algebraico independiente}\label{sec:oraculo}
+\section{Un criterio algebraico independiente}\label{sec:criterio-algebraico}
 
 Para comprobar el algoritmo hace falta una prueba que no comparta ninguna idea con él. Se usa el siguiente hecho: la matriz asociada $A$ de una forma unitaria cambia a $P^{T}AP$ con $\det P = \pm 1$ bajo un cambio de variable entero, así que $\det A$ es un invariante de $\mathbb{Z}$-equivalencia.
 Para los diagramas de Dynkin vale $n + 1$ para $\DynA_{n}$, $4$ para $\DynD_{n}$ y $3$, $2$ y $1$ para $\DynE_{6}$, $\DynE_{7}$ y $\DynE_{8}$.

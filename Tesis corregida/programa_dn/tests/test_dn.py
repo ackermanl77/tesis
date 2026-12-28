@@ -1,18 +1,18 @@
-"""Pruebas del clasificador contra el oráculo algebraico (pytest)."""
+"""Pruebas del clasificador contra el criterio algebraico (pytest)."""
 import random
 import pytest
-from dn import Bigrafica, clasificar_D, es_tipo_D, tipo_dynkin_oraculo
+from dn import Bigrafica, clasificar_D, es_tipo_D, tipo_dynkin_algebraico
 from dn.generador import aleatoria, perturbar, cartan_dynkin
-from dn.oraculo import es_tipo_D_oraculo
+from dn.criterio_algebraico import es_tipo_D_algebraico
 
 
 def _comparar(A):
     try:
         bg = Bigrafica.desde_matriz(A)
     except ValueError:  # aristas dobles: la forma no es positiva
-        assert not es_tipo_D_oraculo(A) if abs(A).max() <= 2 else True
+        assert not es_tipo_D_algebraico(A) if abs(A).max() <= 2 else True
         return
-    assert es_tipo_D(bg) == es_tipo_D_oraculo(A), (tipo_dynkin_oraculo(A), bg)
+    assert es_tipo_D(bg) == es_tipo_D_algebraico(A), (tipo_dynkin_algebraico(A), bg)
 
 
 def test_ejemplos_de_la_tesis():
@@ -28,7 +28,7 @@ def test_ejemplos_de_la_tesis():
 def test_contraejemplo_regla_de_paridad():
     G = Bigrafica(range(1, 6), solidas=[(1, 2), (2, 3), (3, 4), (4, 1), (2, 5)], punteadas=[(1, 5)])
     assert not es_tipo_D(G)
-    assert tipo_dynkin_oraculo(G.matriz()) == "no positiva"
+    assert tipo_dynkin_algebraico(G.matriz()) == "no positiva"
 
 
 @pytest.mark.parametrize("n", range(4, 13))
@@ -49,24 +49,24 @@ def test_aleatorias(semilla):
 
 def test_espejo_denso():
     from dn.generador import espejo_denso
-    from dn.oraculo import es_tipo_D_oraculo
+    from dn.criterio_algebraico import es_tipo_D_algebraico
     for n in range(6, 17, 2):
         bg = espejo_denso(n)
         assert bg.G.number_of_edges() == n * (n + 2) // 4 - 2
-        assert es_tipo_D(bg) and es_tipo_D_oraculo(bg.matriz())
+        assert es_tipo_D(bg) and es_tipo_D_algebraico(bg.matriz())
 
 
-def test_cubico_coincide_con_oraculo():
+def test_cubico_coincide_con_criterio_algebraico():
     from dn.cubico import tipo_dynkin_cubico
     from exhaustivo_conmutacion import representantes
     for n in (4, 5):
         for A in representantes(n):
-            assert tipo_dynkin_cubico(A) == tipo_dynkin_oraculo(A)
+            assert tipo_dynkin_cubico(A) == tipo_dynkin_algebraico(A)
     rng = random.Random(7)
     for _ in range(200):
         n = rng.randint(4, 20)
         A = aleatoria(rng.choice("AD"), n, pasos=rng.randint(5, 80), rng=rng)
-        assert tipo_dynkin_cubico(A) == tipo_dynkin_oraculo(A)
+        assert tipo_dynkin_cubico(A) == tipo_dynkin_algebraico(A)
 
 
 def _c4_con_hojas(hojas):
@@ -88,7 +88,7 @@ def test_cuatro_ciclo():
     for hojas, (caso, tipo) in casos.items():
         bg = _c4_con_hojas(hojas)
         r = clasificar_D(bg)
-        assert tipo_dynkin_oraculo(bg.matriz()) == tipo
+        assert tipo_dynkin_algebraico(bg.matriz()) == tipo
         assert r.es_D == (caso is not None)
         if caso:
             assert r.caso == caso
@@ -116,9 +116,9 @@ def test_invariancia_conmutacion_y_permutacion():
 # --- Certificados (dn/certificado.py) -----------------------------------------
 def test_certificados_aleatorios():
     """Todo certificado, positivo o negativo, se verifica con aritmética entera, y
-    la respuesta coincide con el oráculo de Cholesky + determinante."""
+    la respuesta coincide con el criterio algebraico de Cholesky + determinante."""
     from dn.certificado import certificado, verificar
-    from dn.oraculo import es_tipo_D_oraculo
+    from dn.criterio_algebraico import es_tipo_D_algebraico
     rng = random.Random(5)
     for _ in range(400):
         n = rng.randint(4, 14)
@@ -130,7 +130,7 @@ def test_certificados_aleatorios():
         bg = Bigrafica.desde_matriz(A)
         c = certificado(bg)
         assert verificar(bg, c)
-        assert c["tipo_D"] == es_tipo_D_oraculo(bg.matriz())
+        assert c["tipo_D"] == es_tipo_D_algebraico(bg.matriz())
 
 
 def test_certificado_positivo_casos():

@@ -17,7 +17,7 @@ from math import lcm
 import networkx as nx
 
 from .clasificador import clasificar_D
-from .oraculo import det_entero, es_definida_positiva
+from .criterio_algebraico import det_entero, es_definida_positiva
 
 
 # ---------------------------------------------------------------------------

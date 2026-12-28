@@ -2,7 +2,7 @@
 import itertools, sys
 import numpy as np
 from dn import Bigrafica, es_tipo_D
-from dn.oraculo import tipo_dynkin_oraculo
+from dn.criterio_algebraico import tipo_dynkin_algebraico
 
 def main(n):
     pares = list(itertools.combinations(range(n), 2))
@@ -11,7 +11,7 @@ def main(n):
         A = 2 * np.eye(n, dtype=int)
         for (i, j), a in zip(pares, valores):
             A[i, j] = A[j, i] = a
-        o = tipo_dynkin_oraculo(A).startswith("D")
+        o = tipo_dynkin_algebraico(A).startswith("D")
         r = es_tipo_D(Bigrafica.desde_matriz(A))
         total += 1; D += o; mal += (o != r)
     print(f"n={n}: {total} bigráficas, {D} de tipo D, {mal} discrepancias")

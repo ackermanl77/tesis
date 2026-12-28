@@ -24,7 +24,7 @@ import networkx as nx
 import numpy as np
 from networkx.generators.atlas import graph_atlas_g
 from dn import Bigrafica, clasificar_D
-from dn.oraculo import tipo_dynkin_oraculo
+from dn.criterio_algebraico import tipo_dynkin_algebraico
 
 
 def representantes(n):
@@ -58,7 +58,7 @@ def main(n, semilla=2026):
     total = mal = no_inv = 0
     cuenta = Counter()
     for A in representantes(n):
-        o = tipo_dynkin_oraculo(A)
+        o = tipo_dynkin_algebraico(A)
         r = clasificar_D(Bigrafica.desde_matriz(A))
         r2 = clasificar_D(Bigrafica.desde_matriz(transformar(A, rng)))
         total += 1
@@ -70,10 +70,10 @@ def main(n, semilla=2026):
                 print("DISCREPANCIA", o, r, A.tolist())
         if r2.es_D != r.es_D:
             no_inv += 1
-    print(f"n={n}: {total} representantes, {mal} discrepancias con el oráculo, "
+    print(f"n={n}: {total} representantes, {mal} discrepancias con el criterio algebraico, "
           f"{no_inv} respuestas que cambian al conmutar y permutar, {time.time() - t0:.0f} s")
     for k, v in sorted(cuenta.items()):
-        print(f"  oráculo {k[0]:12s} clasificador {k[1]:12s} {v}")
+        print(f"  criterio algebraico {k[0]:12s} clasificador {k[1]:12s} {v}")
     return mal + no_inv
 
 

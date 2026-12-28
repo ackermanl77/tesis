@@ -11,7 +11,7 @@ algoritmo 3.1 (dn/certificado.py) y se verifica con aritmética entera:
 * si es «no», un vector x != 0 con q_G(x) <= 0, o el determinante de una forma
   positiva distinto de 4.
 
-Así el criterio de la sección 2.2.2.2 funciona como un tercer oráculo, distinto del
+Así el criterio de la sección 2.2.2.2 funciona como un tercer criterio algebraico, distinto del
 clasificador combinatorio y del de Cholesky + determinante.
 
 Uso: python verificar_certificados.py [n_max]

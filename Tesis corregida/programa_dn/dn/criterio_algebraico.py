@@ -1,4 +1,4 @@
-"""Oráculo algebraico, independiente del algoritmo combinatorio.
+"""Criterio algebraico algebraico, independiente del algoritmo combinatorio.
 
 Una forma unitaria conexa q con n >= 4 variables es de tipo D_n si y solo si su
 matriz de Cartan simétrica A es definida positiva y det(A) = 4. El determinante
@@ -59,7 +59,7 @@ def es_definida_positiva(A) -> bool:
     return len(m) == len(A) and all(x > 0 for x in m)
 
 
-def tipo_dynkin_oraculo(A) -> str:
+def tipo_dynkin_algebraico(A) -> str:
     """Tipo Dynkin de una matriz de Cartan simétrica conexa, o 'no positiva'."""
     A = np.asarray(A)
     n = len(A)
@@ -79,5 +79,5 @@ def tipo_dynkin_oraculo(A) -> str:
     raise AssertionError("determinante imposible para una forma positiva")
 
 
-def es_tipo_D_oraculo(A) -> bool:
-    return tipo_dynkin_oraculo(A).startswith("D")
+def es_tipo_D_algebraico(A) -> bool:
+    return tipo_dynkin_algebraico(A).startswith("D")

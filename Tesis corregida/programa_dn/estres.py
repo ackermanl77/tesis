@@ -1,9 +1,9 @@
-"""Prueba de estrés: compara el clasificador con el oráculo en muchos casos."""
+"""Prueba de estrés: compara el clasificador con el criterio algebraico en muchos casos."""
 import random, sys, time
 from collections import Counter
 from dn import Bigrafica, clasificar_D
 from dn.generador import aleatoria, perturbar
-from dn.oraculo import tipo_dynkin_oraculo
+from dn.criterio_algebraico import tipo_dynkin_algebraico
 
 def main(N=20000, semilla=12345, nmax=30):
     rng = random.Random(semilla)
@@ -17,7 +17,7 @@ def main(N=20000, semilla=12345, nmax=30):
             A = perturbar(A, rng)
         bg = Bigrafica.desde_matriz(A)
         r = clasificar_D(bg)
-        o = tipo_dynkin_oraculo(A)
+        o = tipo_dynkin_algebraico(A)
         esperado = o.startswith("D")
         casos[(o[0] if o[0] in "ADE" else o, r.caso if r.es_D else "rechazo")] += 1
         if r.es_D != esperado:

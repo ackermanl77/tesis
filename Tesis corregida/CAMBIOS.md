@@ -1,7 +1,8 @@
 # Historial de cambios de la tesis
 
-Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v16) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
+Este archivo reúne en uno solo los registros de cambios de todas las versiones, de la más reciente (v17) a la primera (v1). Cada sección conserva el texto original de su registro; los nombres de archivo y la numeración de capítulos que menciona cada sección son los de esa versión.
 
+- [V17](#v17-cambios-de-la-v17-respecto-a-la-v16): Cambios de la v17 respecto a la v16
 - [V16](#v16-cambios-de-la-v16-respecto-a-la-v15): Cambios de la v16 respecto a la v15
 - [V15](#v15-cambios-de-la-v15-respecto-a-la-v14): Cambios de la v15 respecto a la v14
 - [V14](#v14-cambios-de-la-v14-respecto-a-la-v13): Cambios de la v14 respecto a la v13
@@ -18,6 +19,43 @@ Este archivo reúne en uno solo los registros de cambios de todas las versiones,
 - [V3](#v3-cambios-de-la-versión-3-respecto-a-tesis-corregida-v2): Cambios de la versión 3 (respecto a `Tesis corregida v2`)
 - [V2](#v2-cambios-de-la-versión-2-respecto-a-tesis-corregida-v1): Cambios de la versión 2 (respecto a `Tesis corregida`, v1)
 - [V1](#v1-cambios-respecto-a-la-versión-original-5-de-marzo-de-2024): Cambios respecto a la versión original (5 de marzo de 2024)
+
+---
+
+## V17: Cambios de la v17 respecto a la v16
+
+Termina de quitar el término «oráculo», ahora también del programa.
+
+### Programa
+
+- `dn/oraculo.py` pasa a llamarse `dn/criterio_algebraico.py`.
+- Funciones renombradas:
+  - `tipo_dynkin_oraculo` pasa a `tipo_dynkin_algebraico`;
+  - `es_tipo_D_oraculo` pasa a `es_tipo_D_algebraico`.
+- Se actualizaron todas las importaciones y menciones:
+  - `dn/__init__.py` y `dn/certificado.py`;
+  - `exhaustivo.py`, `exhaustivo_conmutacion.py`, `estres.py`, `negativos.py` y
+    `verificar_certificados.py`;
+  - las pruebas, `README.md` y los textos de `resultados/`.
+- En los dos cuadernos (`Ejemplos_DN` y `Casos_representativos`), la clave `'oraculo'` pasa a
+  `'algebraico'`. Se volvieron a ejecutar los dos y se regeneró su `.html`.
+
+### Tesis
+
+- Tabla de módulos (sección 4.1), anexo A.4 y etiqueta `sec:oraculo`, que pasa a
+  `sec:criterio-algebraico`.
+- La primera columna de la tabla de módulos se ensanchó (de 4.2 a 4.9 cm) para que quepa
+  `criterio_algebraico.py`.
+
+### Comprobaciones
+
+- Las 39 pruebas pasan.
+- `verificar_certificados.py` da los mismos resultados que antes.
+- `exhaustivo.py 5` cubre 59 049 bigráficas y no encuentra discrepancias.
+- Los dos cuadernos se ejecutan sin errores.
+- `TesisLic` (170 páginas) y `TesisLic_sin_codigo` (126) compilan sin errores ni
+  referencias indefinidas.
+- Ningún enunciado queda partido entre dos páginas.
 
 ---
 
